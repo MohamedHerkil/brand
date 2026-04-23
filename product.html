@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product — Herabella</title>
+  <meta name="description" content="Luxury handcrafted pyjama set — premium comfort, sustainable fabrics." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="nav scrolled" id="main-nav">
+    <div class="nav__inner">
+      <a href="/" class="nav__logo">HERABELLA</a>
+      <div class="nav__links">
+        <a href="/shop.html" class="nav__link">Shop</a>
+        <a href="/#story" class="nav__link">Our Story</a>
+        <a href="/#testimonials" class="nav__link">Reviews</a>
+        <a href="/#contact" class="nav__link">Contact</a>
+      </div>
+      <div class="nav__actions">
+        <button class="nav__auth" id="auth-btn" aria-label="Account">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+        </button>
+        <button class="nav__cart" id="cart-btn" aria-label="Shopping cart">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 01-8 0"></path>
+          </svg>
+          <span class="nav__cart-count">0</span>
+        </button>
+        <button class="nav__menu-btn" id="menu-btn" aria-label="Toggle menu">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="/shop.html" class="mobile-menu__link">Shop</a>
+    <a href="/#story" class="mobile-menu__link">Our Story</a>
+    <a href="/#testimonials" class="mobile-menu__link">Reviews</a>
+    <a href="/#contact" class="mobile-menu__link">Contact</a>
+  </div>
+
+  <!-- Breadcrumb -->
+  <div class="breadcrumb" id="breadcrumb">
+    <div class="breadcrumb__inner">
+      <a href="/">Home</a>
+      <span class="breadcrumb__sep">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </span>
+      <a href="/shop.html">Shop</a>
+      <span class="breadcrumb__sep">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </span>
+      <span class="breadcrumb__current" id="breadcrumb-name">Product</span>
+    </div>
+  </div>
+
+  <!-- Product Detail -->
+  <section class="pdp" id="pdp">
+    <div class="pdp__inner">
+      <!-- Image Column — Gallery -->
+      <div class="pdp__images" id="pdp-images">
+        <div class="pdp__thumbs" id="pdp-thumbs">
+          <!-- JS-populated thumbnails -->
+        </div>
+        <div class="pdp__main-image" id="pdp-main-image">
+          <img src="" alt="" id="pdp-img" class="pdp__img-current" />
+          <img src="" alt="" id="pdp-img-next" class="pdp__img-next" />
+          <span class="pdp__badge" id="pdp-badge"></span>
+        </div>
+      </div>
+
+      <!-- Info Column -->
+      <div class="pdp__info" id="pdp-info">
+        <span class="pdp__category" id="pdp-category"></span>
+        <h1 class="pdp__name" id="pdp-name"></h1>
+
+        <div class="pdp__rating" id="pdp-rating">
+          <div class="pdp__stars" id="pdp-stars"></div>
+          <span class="pdp__review-count" id="pdp-review-count"></span>
+        </div>
+
+        <div class="pdp__price-row" id="pdp-price-row">
+          <span class="pdp__price" id="pdp-price"></span>
+          <span class="pdp__price-old" id="pdp-price-old"></span>
+          <span class="pdp__price-saved" id="pdp-price-saved"></span>
+        </div>
+
+        <p class="pdp__description" id="pdp-description"></p>
+
+        <!-- Color -->
+        <div class="pdp__option">
+          <label class="pdp__option-label">Color: <span id="pdp-color-name"></span></label>
+          <div class="pdp__color-swatches" id="pdp-colors">
+            <!-- Dynamic color swatch -->
+          </div>
+        </div>
+
+        <!-- Size -->
+        <div class="pdp__option">
+          <label class="pdp__option-label">Size</label>
+          <div class="pdp__sizes" id="pdp-sizes">
+            <!-- Dynamic sizes -->
+          </div>
+          <a href="#" class="pdp__size-guide">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16v16H4z"/><path d="M4 12h4m4 0h4m-8-4v8m4-8v8"/></svg>
+            Size Guide
+          </a>
+        </div>
+
+        <!-- Add to bag -->
+        <div class="pdp__add-row">
+          <div class="pdp__qty-selector">
+            <button class="pdp__qty-btn" id="qty-decrease" aria-label="Decrease">−</button>
+            <span class="pdp__qty-value" id="qty-value">1</span>
+            <button class="pdp__qty-btn" id="qty-increase" aria-label="Increase">+</button>
+          </div>
+          <button class="btn btn--primary pdp__add-btn" id="pdp-add-btn">
+            Add to Bag — <span id="pdp-add-price"></span>
+          </button>
+        </div>
+
+        <!-- Trust badges -->
+        <div class="pdp__trust-row">
+          <div class="pdp__trust-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
+            <span>Free Shipping</span>
+          </div>
+          <div class="pdp__trust-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            <span>30-Day Returns</span>
+          </div>
+          <div class="pdp__trust-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <span>Secure Payment</span>
+          </div>
+        </div>
+
+        <!-- Features -->
+        <div class="pdp__features-wrap">
+          <span class="pdp__features-label">Why You'll Love It</span>
+          <div class="pdp__features" id="pdp-features">
+            <!-- Dynamic features -->
+          </div>
+        </div>
+
+        <!-- Accordions -->
+        <div class="pdp__accordions">
+          <div class="pdp__accordion">
+            <button class="pdp__accordion-trigger" data-target="acc-details">
+              <span>Details & Material</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="pdp__accordion-content" id="acc-details">
+              <p id="pdp-material"></p>
+              <p id="pdp-care"></p>
+            </div>
+          </div>
+          <div class="pdp__accordion">
+            <button class="pdp__accordion-trigger" data-target="acc-shipping">
+              <span>Shipping & Returns</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="pdp__accordion-content" id="acc-shipping">
+              <p>Free standard shipping on all orders over $200. Express shipping available at checkout.</p>
+              <p>Free returns within 30 days. See our return policy for details.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Frequently Bought Together -->
+  <section class="upsell-bundle" id="upsell-bundle">
+    <div class="upsell-bundle__inner">
+      <div class="upsell-bundle__header">
+        <span class="section-tag">BETTER TOGETHER</span>
+        <h3 class="upsell-bundle__title">Frequently Bought <em>Together</em></h3>
+      </div>
+      <div class="upsell-bundle__card" id="bundle-card">
+        <div class="upsell-bundle__items" id="bundle-items">
+          <!-- JS: current product + suggested product -->
+        </div>
+        <div class="upsell-bundle__summary" id="bundle-summary">
+          <!-- JS: combined price + savings -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Free Shipping Progress -->
+  <div class="shipping-progress" id="shipping-progress">
+    <div class="shipping-progress__inner">
+      <div class="shipping-progress__icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 5v4h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+      </div>
+      <div class="shipping-progress__text">
+        <span id="shipping-msg">Add <strong>$75</strong> more for <strong>FREE shipping</strong></span>
+      </div>
+      <div class="shipping-progress__bar">
+        <div class="shipping-progress__fill" id="shipping-fill" style="width: 62%"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Complete Your Set -->
+  <section class="upsell-addons" id="upsell-addons">
+    <div class="upsell-addons__inner">
+      <div class="upsell-addons__header">
+        <span class="section-tag">ADD-ONS</span>
+        <h3 class="upsell-addons__title">Complete Your <em>Set</em></h3>
+        <p class="upsell-addons__desc">Hand-picked extras that pair perfectly.</p>
+      </div>
+      <div class="upsell-addons__track" id="addon-track">
+        <!-- JS-populated addon cards -->
+      </div>
+    </div>
+  </section>
+
+  <!-- You May Also Like -->
+  <section class="related" id="related">
+    <div class="related__inner">
+      <span class="section-tag">YOU MAY ALSO LIKE</span>
+      <h2 class="section-title related__title">Discover<br><em>More</em></h2>
+      <div class="related__grid" id="related-grid">
+        <!-- Dynamic related products -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="new-footer" id="footer">
+    <div class="new-footer__divider footer-reveal"><span></span></div>
+    <div class="new-footer__main">
+      <div class="new-footer__grid">
+        <div class="footer-reveal new-footer__brand-col">
+          <a href="/" class="new-footer__brand-logo">HERABELLA</a>
+          <p class="new-footer__brand-desc">Handcrafted luxury sleepwear, made in Italy with the world's finest sustainable fabrics.</p>
+        </div>
+        <div class="footer-reveal new-footer__nav-col">
+          <h4>Shop</h4>
+          <ul>
+            <li><a href="/shop.html">Shop All</a></li>
+            <li><a href="/#new-arrivals">New Arrivals</a></li>
+            <li><a href="/#bestsellers">Bestsellers</a></li>
+          </ul>
+        </div>
+        <div class="footer-reveal new-footer__nav-col">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="tel:+212522000000">+212 522 000 000</a></li>
+            <li><a href="mailto:hello@herabella.com">hello@herabella.com</a></li>
+          </ul>
+          <div class="new-footer__address">
+            <p>Twin Center</p>
+            <p>Casablanca, Morocco</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="new-footer__bottom-bar" style="position:relative; bottom:auto;">
+      <div class="new-footer__bottom-inner">
+        <div class="new-footer__bottom-left">
+          <span class="new-footer__copyright">© 2024 HERABELLA</span>
+        </div>
+        <div class="new-footer__bottom-right">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="/src/product.js"></script>
+</body>
+</html>

@@ -1,0 +1,172 @@
+-- ============================================
+-- HERABELLA — Full Product Seed SQL
+-- Run this in Supabase Dashboard SQL Editor
+-- ============================================
+
+-- Step 0: Ensure images column exists
+ALTER TABLE public.products ADD COLUMN IF NOT EXISTS images text[] DEFAULT '{}';
+
+-- Step 1: Clear existing products (fresh start)
+DELETE FROM public.products;
+
+-- Step 2: Insert all products
+INSERT INTO public.products (id, name, category, price, "originalPrice", image, images, color, "colorHex", description, features, sizes, rating, reviews, badge, material, care)
+VALUES
+
+-- =============================================
+-- PYJAMAS
+-- =============================================
+
+('pink-striped-satin-set', 'Pink Striped Satin Set', 'Satin', 125, 150, '/images/a.png',
+  ARRAY['/images/a.png', '/images/a3.png', '/images/a5.png'],
+  'Pink/White', '#ffb6c1',
+  'Classic and elegant pink and white striped satin pajamas. Features a button-down short sleeve top and matching shorts for a comfortable and chic night''s sleep.',
+  ARRAY['Premium Satin Blend', 'Button-down Front', 'Contrast Piping', 'Elastic Waistband'],
+  ARRAY['S', 'M', 'L', 'XL'],
+  4.8, 124, 'Bestseller', '95% Polyester, 5% Spandex', 'Machine wash cold on delicate, lay flat to dry'),
+
+('flamingo-print-cotton-set', 'Flamingo Print Cotton Set', 'Cotton', 95, NULL, '/images/b.png',
+  ARRAY['/images/b.png', '/images/b1.png', '/images/b3.png', '/images/b4.jpeg', '/images/b5.png', '/images/b6.png', '/images/b7.png'],
+  'Pink Flamingo', '#ff99aa',
+  'A fun and playful pink flamingo print set. Made from soft, breathable cotton, perfect for warm nights and lazy weekend lounging.',
+  ARRAY['100% Breathable Cotton', 'Playful Print', 'Relaxed Fit', 'Short Sleeves'],
+  ARRAY['XS', 'S', 'M', 'L', 'XL'],
+  4.9, 210, 'Popular', '100% Cotton', 'Machine wash warm, tumble dry low'),
+
+('cactus-desert-short-set', 'Cactus Desert Short Set', 'Cotton', 85, NULL, '/images/d.png',
+  ARRAY['/images/d.png', '/images/d2.jpeg', '/images/d3.jpeg', '/images/d4.png'],
+  'Pink/Green', '#e3c7c7',
+  'Stay cool with our quirky cactus and floral print short set. Lightweight and breezy, designed for maximum comfort during the warmer seasons.',
+  ARRAY['Lightweight Cotton Blend', 'Desert Print', 'Adjustable Drawstring', 'V-Neck Collar'],
+  ARRAY['S', 'M', 'L'],
+  4.7, 88, 'New', '100% Cotton', 'Machine wash cold'),
+
+('crimson-triangles-pant-set', 'Crimson Triangles Pant Set', 'Cotton', 110, 135, '/images/f.png',
+  ARRAY['/images/f.png'],
+  'Pink/Red', '#d18c94',
+  'A modern geometric take on classic pajamas. This soft pink set features a dark red triangle pattern, bringing a touch of contemporary style to your sleepwear.',
+  ARRAY['Soft Touch Cotton', 'Geometric Pattern', 'Full-length Pants', 'Notched Collar'],
+  ARRAY['XS', 'S', 'M', 'L'],
+  4.6, 56, 'Sale', '100% Cotton', 'Machine wash cold, tumble dry low'),
+
+('leopard-print-satin-set', 'Leopard Print Satin Set', 'Satin', 130, NULL, '/images/g.png',
+  ARRAY['/images/g.png'],
+  'Leopard', '#c59b6d',
+  'Unleash your wild side with our luxurious leopard print satin short set. Glossy, smooth, and incredibly comfortable.',
+  ARRAY['Silky Smooth Finish', 'Leopard Print', 'Black Piping Details', 'Comfortable Fit'],
+  ARRAY['S', 'M', 'L', 'XL'],
+  4.9, 142, 'Trending', '95% Polyester, 5% Spandex', 'Hand wash recommended'),
+
+('lavender-botanicals-pant-set', 'Lavender Botanicals Pant Set', 'Cotton', 115, NULL, '/images/j.png',
+  ARRAY['/images/j.png', '/images/l.png'],
+  'White/Lavender', '#e6e6fa',
+  'Breathe in the calm with this delicate lavender botanical print. Designed with long pants and short sleeves for the perfect transitional weather set.',
+  ARRAY['Botanical Print', 'Soft Cotton Weave', 'Relaxed Trousers', 'Chest Pocket'],
+  ARRAY['XS', 'S', 'M', 'L'],
+  4.8, 95, NULL, '100% Cotton', 'Machine wash warm'),
+
+('casablanca-silk-pant-set', 'Casablanca Silk Pant Set', 'Silk', 245, 280, '/images/p1.jpeg',
+  ARRAY['/images/p1.jpeg', '/images/p2.jpeg', '/images/p3.jpeg', '/images/p4.jpeg', '/images/p5.jpeg', '/images/p6.jpeg', '/images/p7.jpeg'],
+  'Orange/Teal', '#d97843',
+  'Travel to exotic locales from the comfort of your bedroom. This premium silk set features a stunning, intricate Casablanca-inspired architectural print.',
+  ARRAY['100% Mulberry Silk', 'Vibrant Exotic Print', 'Thermoregulating', 'Luxurious Drape'],
+  ARRAY['S', 'M', 'L'],
+  5.0, 42, 'Exclusive', '100% Mulberry Silk', 'Dry clean only'),
+
+('sage-leaf-bamboo-set', 'Sage Leaf Short Set', 'Bamboo', 105, NULL, '/images/z.jpeg',
+  ARRAY['/images/z.jpeg'],
+  'Sage Green', '#9caf93',
+  'Ultra-breathable bamboo viscose decorated with a subtle white leaf pattern. Perfect for hot sleepers.',
+  ARRAY['Moisture Wicking Bamboo', 'Cooling Fabric', 'Leaf Motif', 'Elastic Waist'],
+  ARRAY['XS', 'S', 'M', 'L', 'XL'],
+  4.7, 118, NULL, '95% Bamboo Viscose, 5% Spandex', 'Machine wash cold'),
+
+('sky-blue-leaf-bamboo-set', 'Sky Blue Leaf Short Set', 'Bamboo', 105, NULL, '/images/v.jpeg',
+  ARRAY['/images/v.jpeg'],
+  'Sky Blue', '#a8c0d8',
+  'A serene sky blue variant of our cooling bamboo short set, featuring a delicate white leaf pattern.',
+  ARRAY['Hypoallergenic Bamboo', 'Soft Touch', 'Breathable', 'Relaxed Fit'],
+  ARRAY['XS', 'S', 'M', 'L', 'XL'],
+  4.8, 76, 'New', '95% Bamboo Viscose, 5% Spandex', 'Machine wash cold'),
+
+('amethyst-arrows-short-set', 'Amethyst Arrows Short Set', 'Cotton', 90, NULL, '/images/x.png',
+  ARRAY['/images/x.png'],
+  'White/Purple', '#d5c5e8',
+  'Crisp white cotton accented with light purple arrow motifs and matching purple piping. Simple, fresh, and comfortable.',
+  ARRAY['Crisp Cotton', 'Purple Piping', 'Short Sleeves', 'Lightweight'],
+  ARRAY['S', 'M', 'L'],
+  4.5, 64, NULL, '100% Cotton', 'Machine wash warm'),
+
+('blush-satin-sleep-set', 'Blush Satin Sleep Set', 'Satin', 140, NULL, '/images/yy.png',
+  ARRAY['/images/yy.png'],
+  'Blush Pink', '#ffdfdf',
+  'The ultimate pampering experience. This delicate blush pink satin set brings pure luxury to your nighttime routine.',
+  ARRAY['Lustrous Satin', 'Soft Blush Tone', 'Delicate Lace Trims', 'Comfortable Fit'],
+  ARRAY['S', 'M', 'L'],
+  4.9, 135, 'Bestseller', '95% Polyester, 5% Spandex', 'Machine wash delicate'),
+
+-- =============================================
+-- NUISETTES (Lingerie)
+-- =============================================
+
+('midnight-lace-sheer-dress', 'Midnight Lace Sheer Dress', 'Silk', 85, 110, '/images/Under-a.png',
+  ARRAY['/images/Under-a.png'],
+  'Black', '#000000',
+  'Dare to Dazzle. Unleash your confident and feminine side with our lightweight lace mesh collection. Elegantly detailed for a romantic touch.',
+  ARRAY['Delicate Lace Details', 'Sheer & Sexy Mesh', 'Thong Included', 'Floor Length'],
+  ARRAY['One Size'],
+  4.9, 215, 'Limited Stock', 'Mesh & Lace', 'Hand wash cold only'),
+
+('midnight-satin-robe-set', 'Midnight Satin Robe Set', 'Satin', 165, NULL, '/images/Under-b.png',
+  ARRAY['/images/Under-b.png'],
+  'Black', '#1a1a1a',
+  'Sleek, mysterious, and beautifully crafted. A stunning black satin robe paired with a matching lace-trimmed bralette and shorts.',
+  ARRAY['3-Piece Set', 'Matching Robe', 'Lace Accents', 'Adjustable Straps'],
+  ARRAY['S', 'M', 'L'],
+  4.8, 178, 'Exclusive', '95% Polyester, 5% Spandex', 'Machine wash delicate, hang dry'),
+
+-- =============================================
+-- PANTOUFLES (Slippers)
+-- =============================================
+
+('warm-steps-grey-slippers', 'Warm Steps Grey Slippers', 'Cotton', 45, NULL, '/images/sh-a.png',
+  ARRAY['/images/sh-a.png'],
+  'Grey', '#808080',
+  'Warm steps, soft life. Step into comfort every day with our ultra-soft plush wool-like slippers. Your new go-to indoor footwear.',
+  ARRAY['Ultra Soft Wool-like Fabric', 'Warm & Cozy', 'Non-slip Sole', 'Lightweight'],
+  ARRAY['One Size Fits Most'],
+  4.7, 340, 'Bestseller', 'Plush Fabric', 'Spot clean only'),
+
+('premium-charcoal-slippers', 'Premium Charcoal Slippers', 'Linen', 55, 65, '/images/Sh-b.png',
+  ARRAY['/images/Sh-b.png'],
+  'Charcoal', '#36454f',
+  'Élégance & confort au quotidien. Premium charcoal slippers offering an elegant design with maximum warmth. Comme à la maison, partout.',
+  ARRAY['Léger et Confortable', 'Matières Respirantes', 'Semelle Antidérapante', 'Design Épuré'],
+  ARRAY['One Size Fits Most'],
+  4.8, 185, 'Sale', 'Premium Wool Blend', 'Spot clean only'),
+
+('polar-fleece-beige-slippers', 'Polar Fleece Beige Slippers', 'Cotton', 50, NULL, '/images/Sh-c.png',
+  ARRAY['/images/Sh-c.png'],
+  'Beige Speckled', '#e2d6c8',
+  'Confort Polaire. Designed for those ultra-soft moments. Keeps your feet warm even on the coldest winter days.',
+  ARRAY['Douceur Polaire', 'Chaleur Garantie', 'Légères à Porter', 'Semelle Sécurisée'],
+  ARRAY['One Size Fits Most'],
+  4.9, 260, 'Popular', 'Polar Fleece', 'Spot clean only')
+
+ON CONFLICT (id) DO UPDATE SET
+  name = EXCLUDED.name,
+  category = EXCLUDED.category,
+  price = EXCLUDED.price,
+  "originalPrice" = EXCLUDED."originalPrice",
+  image = EXCLUDED.image,
+  images = EXCLUDED.images,
+  color = EXCLUDED.color,
+  "colorHex" = EXCLUDED."colorHex",
+  description = EXCLUDED.description,
+  features = EXCLUDED.features,
+  sizes = EXCLUDED.sizes,
+  rating = EXCLUDED.rating,
+  reviews = EXCLUDED.reviews,
+  badge = EXCLUDED.badge,
+  material = EXCLUDED.material,
+  care = EXCLUDED.care;

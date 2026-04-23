@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout — Herabella</title>
+  <meta name="description" content="Finalisez votre commande. Livraison gratuite et paiement à la livraison." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="nav scrolled" id="main-nav">
+    <div class="nav__inner">
+      <a href="/" class="nav__logo">HERABELLA</a>
+      <div class="nav__links">
+        <a href="/shop.html" class="nav__link">Shop</a>
+        <a href="/#story" class="nav__link">Our Story</a>
+        <a href="/#testimonials" class="nav__link">Reviews</a>
+        <a href="/#contact" class="nav__link">Contact</a>
+      </div>
+      <div class="nav__actions">
+        <button class="nav__auth" id="auth-btn" aria-label="Account">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+        </button>
+        <button class="nav__cart" id="cart-btn" aria-label="Shopping cart">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 01-8 0"></path>
+          </svg>
+          <span class="nav__cart-count">0</span>
+        </button>
+        <button class="nav__menu-btn" id="menu-btn" aria-label="Toggle menu">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="/shop.html" class="mobile-menu__link">Shop</a>
+    <a href="/#story" class="mobile-menu__link">Our Story</a>
+    <a href="/#testimonials" class="mobile-menu__link">Reviews</a>
+    <a href="/#contact" class="mobile-menu__link">Contact</a>
+  </div>
+
+  <!-- Breadcrumb -->
+  <div class="breadcrumb" id="breadcrumb">
+    <div class="breadcrumb__inner">
+      <a href="/">Accueil</a>
+      <span class="breadcrumb__sep">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </span>
+      <span class="breadcrumb__current">Checkout</span>
+    </div>
+  </div>
+
+  <!-- Checkout -->
+  <section class="checkout" id="checkout">
+    <div class="checkout__inner">
+
+      <!-- Left Column — Form -->
+      <div class="checkout__form-col">
+
+        <!-- Progress Stepper (2 steps) -->
+        <div class="checkout__stepper" id="checkout-stepper">
+          <div class="checkout__step-item active" data-step="1">
+            <div class="checkout__step-circle">
+              <span>1</span>
+              <svg class="checkout__step-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </div>
+            <span class="checkout__step-label">Informations</span>
+          </div>
+          <div class="checkout__step-line"><div class="checkout__step-line-fill"></div></div>
+          <div class="checkout__step-item" data-step="2">
+            <div class="checkout__step-circle">
+              <span>2</span>
+              <svg class="checkout__step-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </div>
+            <span class="checkout__step-label">Confirmation</span>
+          </div>
+        </div>
+
+        <!-- Step 1: Info -->
+        <div class="checkout__panel active" id="step-shipping" data-step="1">
+          <div class="checkout__panel-header">
+            <h2 class="checkout__panel-title">Vos <em>Informations</em></h2>
+            <p class="checkout__panel-desc">Où devons-nous envoyer votre commande ?</p>
+          </div>
+
+          <form class="checkout__fields" id="form-shipping" novalidate>
+            <div class="checkout__row checkout__row--half">
+              <div class="checkout__field">
+                <label for="ship-first">Prénom</label>
+                <input type="text" id="ship-first" placeholder="Fatima" required />
+              </div>
+              <div class="checkout__field">
+                <label for="ship-last">Nom</label>
+                <input type="text" id="ship-last" placeholder="Benani" required />
+              </div>
+            </div>
+            <div class="checkout__row">
+              <div class="checkout__field">
+                <label for="ship-phone">Téléphone</label>
+                <input type="tel" id="ship-phone" placeholder="06 XX XX XX XX" required />
+              </div>
+            </div>
+            <div class="checkout__row">
+              <div class="checkout__field">
+                <label for="ship-address">Adresse</label>
+                <input type="text" id="ship-address" placeholder="Rue, Quartier, Immeuble..." required />
+              </div>
+            </div>
+            <div class="checkout__row checkout__row--half">
+              <div class="checkout__field">
+                <label for="ship-city">Ville</label>
+                <select id="ship-city" required>
+                  <option value="">Choisir une ville</option>
+                  <option value="Casablanca">Casablanca</option>
+                  <option value="Rabat">Rabat</option>
+                  <option value="Marrakech">Marrakech</option>
+                  <option value="Fès">Fès</option>
+                  <option value="Tanger">Tanger</option>
+                  <option value="Agadir">Agadir</option>
+                  <option value="Meknès">Meknès</option>
+                  <option value="Oujda">Oujda</option>
+                  <option value="Kénitra">Kénitra</option>
+                  <option value="Tétouan">Tétouan</option>
+                  <option value="Salé">Salé</option>
+                  <option value="Mohammedia">Mohammedia</option>
+                  <option value="El Jadida">El Jadida</option>
+                  <option value="Beni Mellal">Beni Mellal</option>
+                  <option value="Nador">Nador</option>
+                  <option value="Taza">Taza</option>
+                  <option value="Settat">Settat</option>
+                  <option value="Berrechid">Berrechid</option>
+                  <option value="Khemisset">Khemisset</option>
+                  <option value="Safi">Safi</option>
+                  <option value="Autre">Autre</option>
+                </select>
+              </div>
+              <div class="checkout__field" id="field-other-city" style="display: none;">
+                <label for="ship-other-city">Préciser la ville</label>
+                <input type="text" id="ship-other-city" placeholder="Votre ville" />
+              </div>
+            </div>
+
+            <!-- Payment (COD) -->
+            <div class="checkout__shipping-methods">
+              <h3 class="checkout__sub-heading">Paiement</h3>
+              <label class="checkout__radio-card active" data-method="cod">
+                <input type="radio" name="payment-method" value="cod" checked />
+                <div class="checkout__radio-dot"></div>
+                <div class="checkout__radio-info">
+                  <span class="checkout__radio-title">Paiement à la livraison</span>
+                  <span class="checkout__radio-meta">Payez en cash à la réception de votre colis</span>
+                </div>
+                <span class="checkout__radio-price" style="display:flex;align-items:center;">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M6 12h.01M18 12h.01"/></svg>
+                </span>
+              </label>
+            </div>
+
+            <!-- Shipping -->
+            <div class="checkout__shipping-methods">
+              <h3 class="checkout__sub-heading">Livraison</h3>
+              <label class="checkout__radio-card active" data-method="standard">
+                <input type="radio" name="shipping-method" value="standard" checked />
+                <div class="checkout__radio-dot"></div>
+                <div class="checkout__radio-info">
+                  <span class="checkout__radio-title">Livraison Standard</span>
+                  <span class="checkout__radio-meta">3–5 jours ouvrables</span>
+                </div>
+                <span class="checkout__radio-price">Gratuit</span>
+              </label>
+              <label class="checkout__radio-card" data-method="express">
+                <input type="radio" name="shipping-method" value="express" />
+                <div class="checkout__radio-dot"></div>
+                <div class="checkout__radio-info">
+                  <span class="checkout__radio-title">Livraison Express</span>
+                  <span class="checkout__radio-meta">24–48 heures</span>
+                </div>
+                <span class="checkout__radio-price">30 MAD</span>
+              </label>
+            </div>
+
+            <div class="checkout__nav-buttons">
+              <a href="/shop.html" class="btn btn--ghost checkout__back-btn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                Continuer les achats
+              </a>
+              <button type="submit" class="btn btn--primary checkout__next-btn">
+                Vérifier la commande
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Step 2: Review -->
+        <div class="checkout__panel" id="step-review" data-step="2">
+          <div class="checkout__panel-header">
+            <h2 class="checkout__panel-title">Confirmer <em>la Commande</em></h2>
+            <p class="checkout__panel-desc">Vérifiez vos informations avant de commander.</p>
+          </div>
+
+          <div class="checkout__review-section">
+            <div class="checkout__review-card">
+              <div class="checkout__review-card-header">
+                <h3>Livraison</h3>
+                <button class="checkout__review-edit" data-edit-step="1">Modifier</button>
+              </div>
+              <div class="checkout__review-card-body" id="review-shipping">
+                <!-- Filled by JS -->
+              </div>
+            </div>
+
+            <div class="checkout__review-card">
+              <div class="checkout__review-card-header">
+                <h3>Paiement</h3>
+              </div>
+              <div class="checkout__review-card-body" id="review-payment">
+                <div class="checkout__review-pay-row">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M6 12h.01M18 12h.01"/></svg>
+                  <div>
+                    <p>Paiement à la livraison</p>
+                    <p class="checkout__review-meta">Cash à la réception</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="checkout__review-card">
+              <div class="checkout__review-card-header">
+                <h3>Articles</h3>
+                <span class="checkout__review-count" id="review-item-count"></span>
+              </div>
+              <div class="checkout__review-items" id="review-items">
+                <!-- Filled by JS -->
+              </div>
+            </div>
+          </div>
+
+          <div class="checkout__nav-buttons">
+            <button type="button" class="btn btn--ghost checkout__back-btn" id="review-back">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
+              Modifier
+            </button>
+            <button type="button" class="btn btn--primary checkout__place-btn" id="place-order-btn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              Confirmer la commande
+            </button>
+          </div>
+        </div>
+
+        <!-- Success State -->
+        <div class="checkout__success" id="checkout-success" style="display: none;">
+          <!-- Confetti canvas -->
+          <canvas id="confetti-canvas" class="checkout__confetti"></canvas>
+
+          <!-- Animated checkmark -->
+          <div class="checkout__success-badge">
+            <div class="checkout__success-glow"></div>
+            <div class="checkout__success-icon">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="8 12 11 15 16 9" class="check-path"></polyline>
+              </svg>
+            </div>
+          </div>
+
+          <span class="checkout__success-tag">COMMANDE CONFIRMÉE</span>
+          <h2 class="checkout__success-title">Merci pour votre <em>commande</em></h2>
+          <p class="checkout__success-desc">Votre commande a été enregistrée avec succès. Notre équipe vous contactera bientôt pour confirmer la livraison.</p>
+
+          <!-- Order info cards -->
+          <div class="checkout__success-cards">
+            <div class="checkout__success-card">
+              <div class="checkout__success-card-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+              </div>
+              <div class="checkout__success-card-info">
+                <span class="checkout__success-card-label">Téléphone</span>
+                <span class="checkout__success-card-value" id="success-phone"></span>
+              </div>
+            </div>
+            <div class="checkout__success-card">
+              <div class="checkout__success-card-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              </div>
+              <div class="checkout__success-card-info">
+                <span class="checkout__success-card-label">Livraison estimée</span>
+                <span class="checkout__success-card-value" id="success-delivery"></span>
+              </div>
+            </div>
+            <div class="checkout__success-card">
+              <div class="checkout__success-card-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M6 12h.01M18 12h.01"/></svg>
+              </div>
+              <div class="checkout__success-card-info">
+                <span class="checkout__success-card-label">Paiement</span>
+                <span class="checkout__success-card-value">À la livraison</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="checkout__success-order-badge">
+            <span>Commande</span>
+            <strong id="success-order-id"></strong>
+          </div>
+
+          <div class="checkout__success-divider"><span></span></div>
+
+          <div class="checkout__success-actions">
+            <a href="/shop.html" class="btn btn--primary checkout__success-btn">
+              Continuer les achats
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </a>
+            <a href="https://api.whatsapp.com/send/?phone=212657365555&text=Salut+Je+Veux+Passer+Une+Commande&type=phone_number&app_absent=0" target="_blank" class="btn btn--ghost checkout__success-btn checkout__success-btn--wa">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+              Nous contacter
+            </a>
+          </div>
+        </div>
+
+        <!-- Empty Cart State -->
+        <div class="checkout__empty" id="checkout-empty" style="display: none;">
+          <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+            <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 01-8 0"></path>
+          </svg>
+          <h2 class="checkout__empty-title">Votre panier est <em>vide</em></h2>
+          <p class="checkout__empty-desc">On dirait que vous n'avez encore rien ajouté.</p>
+          <a href="/shop.html" class="btn btn--primary">Découvrir la collection</a>
+        </div>
+      </div>
+
+      <!-- Right Column — Order Summary -->
+      <aside class="checkout__summary" id="checkout-summary">
+        <div class="checkout__summary-inner">
+          <h3 class="checkout__summary-title">Récapitulatif</h3>
+          <div class="checkout__summary-items" id="summary-items">
+            <!-- Filled by JS -->
+          </div>
+
+          <!-- Promo Code -->
+          <div class="checkout__promo">
+            <div class="checkout__promo-input-wrap">
+              <input type="text" id="promo-code" placeholder="Code promo" class="checkout__promo-input" />
+              <button type="button" id="promo-apply" class="checkout__promo-btn">Appliquer</button>
+            </div>
+          </div>
+
+          <div class="checkout__summary-totals">
+            <div class="checkout__summary-row">
+              <span>Sous-total</span>
+              <span id="summary-subtotal">0 MAD</span>
+            </div>
+            <div class="checkout__summary-row">
+              <span>Livraison</span>
+              <span id="summary-shipping">Gratuit</span>
+            </div>
+            <div class="checkout__summary-row checkout__summary-row--total">
+              <span>Total</span>
+              <span id="summary-total">0 MAD</span>
+            </div>
+          </div>
+
+          <div class="checkout__trust-badges">
+            <div class="checkout__trust-badge">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M6 12h.01M18 12h.01"/></svg>
+              <span>Paiement à la livraison</span>
+            </div>
+            <div class="checkout__trust-badge">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+              <span>Livraison partout au Maroc</span>
+            </div>
+            <div class="checkout__trust-badge">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+              <span>Retours gratuits sous 30 jours</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="new-footer" id="footer">
+    <div class="new-footer__divider footer-reveal"><span></span></div>
+    <div class="new-footer__main">
+      <div class="new-footer__grid">
+        <div class="footer-reveal new-footer__brand-col">
+          <a href="/" class="new-footer__brand-logo">HERABELLA</a>
+          <p class="new-footer__brand-desc">Handcrafted luxury sleepwear, made in Italy with the world's finest sustainable fabrics.</p>
+        </div>
+        <div class="footer-reveal new-footer__nav-col">
+          <h4>Shop</h4>
+          <ul>
+            <li><a href="/shop.html">Shop All</a></li>
+            <li><a href="/#new-arrivals">New Arrivals</a></li>
+            <li><a href="/#bestsellers">Bestsellers</a></li>
+          </ul>
+        </div>
+        <div class="footer-reveal new-footer__nav-col">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="tel:+212522000000">+212 522 000 000</a></li>
+            <li><a href="mailto:hello@herabella.com">hello@herabella.com</a></li>
+          </ul>
+          <div class="new-footer__address">
+            <p>Twin Center</p>
+            <p>Casablanca, Morocco</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="new-footer__bottom-bar">
+      <div class="new-footer__bottom-inner">
+        <div class="new-footer__bottom-left">
+          <span class="new-footer__copyright">© 2024 HERABELLA</span>
+        </div>
+        <div class="new-footer__bottom-right">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="/src/checkout.js"></script>
+</body>
+</html>

@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HERABELLA — Luxury You Sleep In</title>
+  <meta name="description"
+    content="Shop premium handcrafted pyjamas made from the finest sustainable fabrics. Silk, satin, cotton, linen & cashmere collections." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+
+<body>
+  <!-- Navigation -->
+  <nav class="nav" id="main-nav">
+    <div class="nav__inner">
+      <a href="/" class="nav__logo">HERABELLA</a>
+      <div class="nav__links">
+        <a href="/shop.html" class="nav__link">Shop All</a>
+        <a href="#new-arrivals" class="nav__link">New Arrivals</a>
+        <a href="#bestsellers" class="nav__link">Bestsellers</a>
+        <a href="#categories" class="nav__link">Collections</a>
+        <a href="#about" class="nav__link">About</a>
+      </div>
+      <div class="nav__actions">
+        <button class="nav__search" id="search-btn" aria-label="Search">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+        <button class="nav__cart" id="cart-btn" aria-label="Shopping cart">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 01-8 0"></path>
+          </svg>
+          <span class="nav__cart-count">0</span>
+        </button>
+        <button class="nav__menu-btn" id="menu-btn" aria-label="Toggle menu">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="/shop.html" class="mobile-menu__link">Shop All</a>
+    <a href="#new-arrivals" class="mobile-menu__link">New Arrivals</a>
+    <a href="#bestsellers" class="mobile-menu__link">Bestsellers</a>
+    <a href="#categories" class="mobile-menu__link">Collections</a>
+    <a href="#about" class="mobile-menu__link">About</a>
+  </div>
+
+  <!-- Announcement Bar -->
+  <div class="announcement" id="announcement">
+    <div class="announcement__track" id="announcement-track">
+      <p class="announcement__msg announcement__msg--active">Complimentary Shipping on Orders Over $200 · <a href="/shop.html">Shop Now</a></p>
+      <p class="announcement__msg">The Summer Edit — 30% Off Select Styles · <a href="/shop.html">Shop the Edit</a></p>
+      <p class="announcement__msg">New Season, New Comfort — SS25 Collection · <a href="/shop.html">Discover</a></p>
+    </div>
+  </div>
+
+  <!-- Hero — Italian Manifesto -->
+  <section class="manifesto" id="manifesto-container">
+    <div class="manifesto__trigger" id="manifesto-trigger">
+      <!-- Circle Mask -->
+      <div class="manifesto__mask" id="manifesto-mask">
+        <!-- Image Layer Stack — swapped via GSAP scroll scrub -->
+        <div class="manifesto__bg-image manifesto__bg-image--1" id="manifesto-bg-1"></div>
+        <div class="manifesto__bg-image manifesto__bg-image--2" id="manifesto-bg-2"></div>
+        <div class="manifesto__bg-image manifesto__bg-image--3" id="manifesto-bg-3"></div>
+        <div class="manifesto__bg-overlay" id="manifesto-bg-overlay"></div>
+      </div>
+
+      <!-- Content -->
+      <div class="manifesto__content-layer">
+        <div class="manifesto__content-center">
+
+          <!-- Phrase 1 -->
+          <div class="manifesto__phrase" id="m-phrase1">
+            <p class="manifesto__eyebrow">
+              <span class="mw-clip"><span data-word class="mw">The Art of Rest</span></span>
+            </p>
+            <h1 class="manifesto__title">
+              <span class="mw-clip"><span data-word class="mw"><span class="manifesto__bold">Wrapped</span></span></span>
+              &nbsp;
+              <span class="mw-visible"><span data-word class="mw mw--visible">
+                <span class="manifesto__ul-wrap">
+                  <span class="manifesto__light">in comfort.</span>
+                  <svg class="manifesto__ul-svg" viewBox="0 0 310 40" fill="none" preserveAspectRatio="none">
+                    <path id="underline-1" d="M5 20.9999C26.7762 16.2245 49.5532 11.5572 71.7979 14.6666C84.9553 16.5057 97.0392 21.8432 109.987 24.3888C116.413 25.6523 123.012 25.5143 129.042 22.6388C135.981 19.3303 142.586 15.1422 150.092 13.3333C156.799 11.7168 161.702 14.6225 167.887 16.8333C181.562 21.7212 194.975 22.6234 209.252 21.3888C224.678 20.0548 239.912 17.991 255.42 18.3055C272.027 18.6422 288.409 18.867 305 17.9999" stroke="rgba(255,255,255,0.8)" stroke-width="10" stroke-linecap="round" fill="none"/>
+                  </svg>
+                </span>
+              </span></span>
+            </h1>
+          </div>
+
+          <!-- Phrase 2 -->
+          <div class="manifesto__phrase" id="m-phrase2">
+            <p class="manifesto__eyebrow">
+              <span class="mw-clip"><span data-word class="mw">Crafted with Purpose</span></span>
+            </p>
+            <h1 class="manifesto__title">
+              <span class="mw-clip"><span data-word class="mw"><span class="manifesto__bold">Built</span></span></span>
+              &nbsp;
+              <span class="mw-visible"><span data-word class="mw mw--visible">
+                <span class="manifesto__ul-wrap">
+                  <span class="manifesto__grad-purple">for sharing.</span>
+                  <svg class="manifesto__ul-svg" viewBox="0 0 310 40" fill="none" preserveAspectRatio="none">
+                    <defs>
+                      <linearGradient id="ulGrad2" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#e0c4c8"/>
+                        <stop offset="100%" stop-color="#c4929b"/>
+                      </linearGradient>
+                    </defs>
+                    <path id="underline-2" d="M5 24.2592C26.233 20.2879 47.7083 16.9968 69.135 13.8421C98.0469 9.5853 128.407 4.02322 158.059 5.14674C172.583 5.69708 187.686 8.66104 201.598 11.9696C207.232 13.3093 215.437 14.9471 220.137 18.3619C224.401 21.4596 220.737 25.6575 217.184 27.6168C208.309 32.5097 197.199 34.281 186.698 34.8486C183.159 35.0399 147.197 36.2657 155.105 26.5837C158.11 22.9053 162.993 20.6229 167.764 18.7924C178.386 14.7164 190.115 12.1115 201.624 10.3984C218.367 7.90626 235.528 7.06127 252.521 7.49276C258.455 7.64343 264.389 7.92791 270.295 8.41825C280.321 9.25056 296 10.8932 305 13.0242" stroke="url(#ulGrad2)" stroke-width="10" stroke-linecap="round" fill="none"/>
+                  </svg>
+                </span>
+              </span></span>
+            </h1>
+          </div>
+
+          <!-- Phrase 3 -->
+          <div class="manifesto__phrase" id="m-phrase3">
+            <p class="manifesto__eyebrow">
+              <span class="mw-clip"><span data-word class="mw">Made in Italy</span></span>
+            </p>
+            <h1 class="manifesto__title manifesto__title--final">
+              <span class="mw-clip"><span data-word class="mw"><span class="manifesto__bold">Exclusively</span></span></span>
+              <br>
+              <span class="mw-visible"><span data-word class="mw mw--visible">
+                <span class="manifesto__ul-wrap manifesto__ul-wrap--finale">
+                  <span class="manifesto__grad-gold">for you.</span>
+                  <svg class="manifesto__ul-svg manifesto__ul-svg--finale" viewBox="0 0 310 40" fill="none" preserveAspectRatio="none">
+                    <defs>
+                      <linearGradient id="ulGrad3" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#d4a373"/>
+                        <stop offset="100%" stop-color="#a3747e"/>
+                      </linearGradient>
+                    </defs>
+                    <path id="underline-3" d="M5 29.5014C9.61174 24.4515 12.9521 17.9873 20.9532 17.5292C23.7742 17.3676 27.0987 17.7897 29.6575 19.0014C33.2644 20.7093 35.6481 24.0004 39.4178 25.5014C48.3911 29.0744 55.7503 25.7731 63.3048 21.0292C67.9902 18.0869 73.7668 16.1366 79.3721 17.8903C85.1682 19.7036 88.2173 26.2464 94.4121 27.2514C102.584 28.5771 107.023 25.5064 113.276 20.6125C119.927 15.4067 128.83 12.3333 137.249 15.0014C141.418 16.3225 143.116 18.7528 146.581 21.0014C149.621 22.9736 152.78 23.6197 156.284 24.2514C165.142 25.8479 172.315 17.5185 179.144 13.5014C184.459 10.3746 191.785 8.74853 195.868 14.5292C199.252 19.3205 205.597 22.9057 211.621 22.5014C215.553 22.2374 220.183 17.8356 222.979 15.5569C225.4 13.5845 227.457 11.1105 230.742 10.5292C232.718 10.1794 234.784 12.9691 236.164 14.0014C238.543 15.7801 240.717 18.4775 243.356 19.8903C249.488 23.1729 255.706 21.2551 261.079 18.0014C266.571 14.6754 270.439 11.5202 277.146 13.6125C280.725 14.7289 283.221 17.209 286.393 19.0014C292.321 22.3517 298.255 22.5014 305 22.5014" stroke="url(#ulGrad3)" stroke-width="10" stroke-linecap="round" fill="none"/>
+                  </svg>
+                </span>
+              </span></span>
+            </h1>
+            <div class="manifesto__cta" data-cta>
+              <a href="/shop.html" class="manifesto__cta-btn">
+                <span>Explore Collection</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Exit Text -->
+          <div class="manifesto__phrase manifesto__phrase--exit" id="m-exit-text">
+            <p class="manifesto__eyebrow manifesto__eyebrow--exit">
+              <span class="mw-clip"><span data-word class="mw">Discover the Collection</span></span>
+            </p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Scroll Indicator -->
+      <div class="manifesto__scroll">
+        <span>Scroll</span>
+        <div class="manifesto__scroll-capsule">
+          <div class="manifesto__scroll-dot"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trust Bar -->
+  <div class="trust-bar" id="trust-bar">
+    <div class="trust-bar__inner">
+      <div class="trust-bar__item">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M5 12h14" />
+          <path d="M12 5l7 7-7 7" />
+        </svg>
+        <span>Free Shipping $200+</span>
+      </div>
+      <div class="trust-bar__item">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          <path d="M9 12l2 2 4-4" />
+        </svg>
+        <span>30-Day Returns</span>
+      </div>
+      <div class="trust-bar__item">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+        </svg>
+        <span>Secure Checkout</span>
+      </div>
+      <div class="trust-bar__item">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path
+            d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z" />
+        </svg>
+        <span>Ethically Made</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Category Navigation -->
+  <section class="categories" id="categories">
+    <div class="categories__inner">
+      <div class="categories__header">
+        <span class="section-tag">CURATED COLLECTIONS</span>
+        <h2 class="section-title categories__title">Shop by <em>Collection</em></h2>
+        <p class="categories__subtitle">Five distinct fabrics, one philosophy — uncompromising comfort.</p>
+      </div>
+      <div class="categories-wrapper" id="categories-wrapper">
+        <div class="categories-track" id="categories-track">
+          <a href="/shop.html?category=Silk" class="category-tile" id="cat-silk">
+            <div class="category-tile__image">
+              <img src="/images/p1.jpeg" alt="Silk Collection" loading="lazy" />
+            </div>
+            <div class="category-tile__overlay">
+              <span class="category-tile__index">01</span>
+              <h3 class="category-tile__name">Silk</h3>
+              <p class="category-tile__desc">Lustrous mulberry silk — cool, breathable, timeless.</p>
+              <span class="category-tile__cta">Explore Collection →</span>
+            </div>
+          </a>
+          <a href="/shop.html?category=Cotton" class="category-tile" id="cat-cotton">
+            <div class="category-tile__image">
+              <img src="/images/b.png" alt="Cotton Collection" loading="lazy" />
+            </div>
+            <div class="category-tile__overlay">
+              <span class="category-tile__index">02</span>
+              <h3 class="category-tile__name">Cotton</h3>
+              <p class="category-tile__desc">Egyptian long-staple cotton — soft, durable, everyday luxury.</p>
+              <span class="category-tile__cta">Explore Collection →</span>
+            </div>
+          </a>
+          <a href="/shop.html?category=Silk" class="category-tile" id="cat-linen">
+            <div class="category-tile__image">
+              <img src="/images/Under-a.png" alt="Nuisettes Collection" loading="lazy" />
+            </div>
+            <div class="category-tile__overlay">
+              <span class="category-tile__index">03</span>
+              <h3 class="category-tile__name">Nuisettes</h3>
+              <p class="category-tile__desc">Delicate lace & sheer mesh — romantic, confident, daring.</p>
+              <span class="category-tile__cta">Explore Collection →</span>
+            </div>
+          </a>
+          <a href="/shop.html?category=Satin" class="category-tile" id="cat-cashmere">
+            <div class="category-tile__image">
+              <img src="/images/yy.png" alt="Satin Collection" loading="lazy" />
+            </div>
+            <div class="category-tile__overlay">
+              <span class="category-tile__index">04</span>
+              <h3 class="category-tile__name">Satin</h3>
+              <p class="category-tile__desc">Lustrous satin finish — smooth, elegant, irresistibly soft.</p>
+              <span class="category-tile__cta">Explore Collection →</span>
+            </div>
+          </a>
+          <a href="/shop.html?category=Cotton" class="category-tile" id="cat-bamboo">
+            <div class="category-tile__image">
+              <img src="/images/sh-a.png" alt="Pantoufles Collection" loading="lazy" />
+            </div>
+            <div class="category-tile__overlay">
+              <span class="category-tile__index">05</span>
+              <h3 class="category-tile__name">Pantoufles</h3>
+              <p class="category-tile__desc">Ultra-soft plush slippers — warm, cozy, non-slip comfort.</p>
+              <span class="category-tile__cta">Explore Collection →</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- New Arrivals -->
+  <section class="product-section" id="new-arrivals">
+    <div class="product-section__inner">
+      <div class="product-section__header">
+        <div>
+          <span class="section-tag">JUST DROPPED</span>
+          <h2 class="section-title">New <em>Arrivals</em></h2>
+        </div>
+        <a href="/shop.html" class="product-section__view-all">View All →</a>
+      </div>
+      <div class="product-section__grid" id="new-arrivals-grid">
+        <!-- Injected by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Urgency Countdown Strip -->
+  <section class="urgency-strip" id="urgency-strip">
+    <div class="urgency-strip__inner">
+      <div class="urgency-strip__badge">
+        <span class="urgency-strip__dot"></span>
+        ENDS SOON
+      </div>
+      <p class="urgency-strip__text">Summer Edit — <strong>30% Off</strong> select styles ends in</p>
+      <div class="urgency-strip__countdown" id="countdown-timer">
+        <div class="urgency-strip__unit">
+          <span class="urgency-strip__num" id="countdown-hours">00</span>
+          <span class="urgency-strip__label">HRS</span>
+        </div>
+        <span class="urgency-strip__sep">:</span>
+        <div class="urgency-strip__unit">
+          <span class="urgency-strip__num" id="countdown-mins">00</span>
+          <span class="urgency-strip__label">MIN</span>
+        </div>
+        <span class="urgency-strip__sep">:</span>
+        <div class="urgency-strip__unit">
+          <span class="urgency-strip__num" id="countdown-secs">00</span>
+          <span class="urgency-strip__label">SEC</span>
+        </div>
+      </div>
+      <a href="/shop.html" class="urgency-strip__cta">Shop the Sale →</a>
+    </div>
+  </section>
+
+  <!-- Promo Banner -->
+  <section class="promo-banner" id="promo-banner">
+    <div class="promo-banner__inner">
+      <div class="promo-banner__text">
+        <span class="promo-banner__tag">SELLING FAST — LIMITED STOCK</span>
+        <h2 class="promo-banner__title">The Cashmere<br><em>Experience</em></h2>
+        <p class="promo-banner__desc">Mongolian cashmere blended with silk — our most coveted set, handcrafted in limited quantities. Once it's gone, it's gone.</p>
+        <a href="/product.html?id=heritage-cashmere-camel" class="btn btn--primary">Shop Now — $299</a>
+      </div>
+      <div class="promo-banner__image">
+        <img src="/images/h2.png" alt="Heritage Cashmere Set" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Bestsellers -->
+  <section class="product-section" id="bestsellers">
+    <div class="product-section__inner">
+      <div class="product-section__header">
+        <div>
+          <span class="section-tag">MOST LOVED</span>
+          <h2 class="section-title">Best<em>sellers</em></h2>
+        </div>
+        <a href="/shop.html" class="product-section__view-all">View All →</a>
+      </div>
+      <div class="product-section__grid" id="bestsellers-grid">
+        <!-- Injected by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Last Chance Promo -->
+  <section class="last-chance" id="last-chance">
+    <div class="last-chance__inner">
+      <div class="last-chance__image">
+        <img src="/images/d.png" alt="Silk Luxe Set" loading="lazy" />
+        <div class="last-chance__image-badge">Only 12 Left</div>
+      </div>
+      <div class="last-chance__content">
+        <span class="last-chance__eyebrow">EXCLUSIVE ONLINE</span>
+        <h2 class="last-chance__title">The Silk Luxe<br><em>Collection</em></h2>
+        <p class="last-chance__desc">100% Grade-A mulberry silk, hand-finished in our Milan atelier. This limited run won't be restocked.</p>
+        <div class="last-chance__perks">
+          <div class="last-chance__perk">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 6L9 17l-5-5"/></svg>
+            <span>Complimentary gift wrapping</span>
+          </div>
+          <div class="last-chance__perk">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 6L9 17l-5-5"/></svg>
+            <span>Free express shipping</span>
+          </div>
+          <div class="last-chance__perk">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 6L9 17l-5-5"/></svg>
+            <span>Numbered certificate of craft</span>
+          </div>
+        </div>
+        <a href="/shop.html" class="btn btn--primary">Shop Silk — From $189</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Family & Brands Section -->
+  <section id="brand-section" class="brand-section">
+    <header class="brand-header">
+      <p id="brand-eyebrow" class="brand-eyebrow">Family & Brands</p>
+      <h2 id="brand-title" class="brand-title">
+        A legacy of Italian excellence.
+      </h2>
+      <p id="brand-subtitle" class="brand-subtitle">
+        Eight distinctive collections, one unified vision.
+      </p>
+    </header>
+
+    <div class="brand-marquee">
+      <div id="parallax-row-1" class="marquee-row">
+        <div id="track-1" class="marquee-track">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <div id="parallax-row-2" class="marquee-row">
+        <div id="track-2" class="marquee-track">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </div>
+
+    <p class="brand-caption">Est. 1962</p>
+  </section>
+
+
+  <!-- Reviews -->
+  <section class="reviews" id="reviews">
+    <div class="reviews__inner">
+
+      <!-- Header with aggregate stats -->
+      <div class="reviews__header">
+        <span class="section-tag">CLIENT STORIES</span>
+        <h2 class="section-title">Loved by <em>Thousands</em></h2>
+        <div class="reviews__stats">
+          <div class="reviews__rating-big">
+            <span class="reviews__score">4.9</span>
+            <div class="reviews__rating-detail">
+              <div class="reviews__stars-row">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              </div>
+              <span class="reviews__count">Based on 2,847 reviews</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Featured Quote -->
+      <div class="reviews__featured" id="reviews-featured">
+        <div class="reviews__featured-quote">
+          <svg class="reviews__quote-mark" viewBox="0 0 24 24" fill="none"><path d="M10 8H6a2 2 0 00-2 2v4a2 2 0 002 2h4v1a3 3 0 01-3 3H6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M22 8h-4a2 2 0 00-2 2v4a2 2 0 002 2h4v1a3 3 0 01-3 3h-.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <p class="reviews__featured-text">I've tried luxury sleepwear from every brand imaginable. Nothing compares to HERABELLA. The silk set feels like it was tailored specifically for me — and the packaging alone is worth the experience.</p>
+          <div class="reviews__featured-author">
+            <div class="reviews__featured-avatar">A</div>
+            <div>
+              <span class="reviews__featured-name">Amelia Laurent</span>
+              <span class="reviews__featured-role">Fashion Editor, Vogue Italia</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Review Cards Grid -->
+      <div class="reviews__grid" id="reviews-grid">
+        <!-- Review 1 -->
+        <div class="review-card">
+          <div class="review-card__quote-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M10 8H6a2 2 0 00-2 2v4a2 2 0 002 2h4v1a3 3 0 01-3 3H6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M22 8h-4a2 2 0 00-2 2v4a2 2 0 002 2h4v1a3 3 0 01-3 3h-.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </div>
+          <div class="review-card__stars">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <p class="review-card__text">"These are without a doubt the softest pyjamas I've ever owned. The attention to detail is evident in every stitch. It feels like wearing a cloud."</p>
+          <span class="review-card__product">Silk Luxe Set — Ivory</span>
+          <div class="review-card__author">
+            <div class="review-card__avatar">S</div>
+            <div class="review-card__author-info">
+              <span class="review-card__name">Sarah M.</span>
+              <span class="review-card__verified">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+                Verified Buyer
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 2 -->
+        <div class="review-card">
+          <div class="review-card__quote-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M10 8H6a2 2 0 00-2 2v4a2 2 0 002 2h4v1a3 3 0 01-3 3H6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M22 8h-4a2 2 0 00-2 2v4a2 2 0 002 2h4v1a3 3 0 01-3 3h-.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </div>
+          <div class="review-card__stars">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <p class="review-card__text">"The silk is incredible. I was hesitant about the price, but after one night I'm completely converted. This is true luxury — not marketing, not hype. Just perfect."</p>
+          <span class="review-card__product">Heritage Cashmere — Camel</span>
+          <div class="review-card__author">
+            <div class="review-card__avatar">J</div>
+            <div class="review-card__author-info">
+              <span class="review-card__name">James C.</span>
+              <span class="review-card__verified">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+                Verified Buyer
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 3 -->
+        <div class="review-card">
+          <div class="review-card__quote-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M10 8H6a2 2 0 00-2 2v4a2 2 0 002 2h4v1a3 3 0 01-3 3H6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M22 8h-4a2 2 0 00-2 2v4a2 2 0 002 2h4v1a3 3 0 01-3 3h-.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </div>
+          <div class="review-card__stars">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <p class="review-card__text">"Bought the cashmere set as an anniversary gift — and then immediately ordered one for myself. The packaging, the weight of the fabric, the finish — everything whispers quality."</p>
+          <span class="review-card__product">Cashmere Blend — Rose</span>
+          <div class="review-card__author">
+            <div class="review-card__avatar">E</div>
+            <div class="review-card__author-info">
+              <span class="review-card__name">Elena R.</span>
+              <span class="review-card__verified">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+                Verified Buyer
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Store Location -->
+  <section class="store-location" id="location">
+    <div class="store-location__inner">
+
+      <div class="store-location__header">
+        <span class="section-tag">VISIT US</span>
+        <h2 class="section-title">The Casablanca <em>Boutique</em></h2>
+        <p class="store-location__subtitle">Step inside and experience the world of HERABELLA — where every detail is crafted for comfort.</p>
+      </div>
+
+      <div class="store-location__grid">
+        <div class="store-location__info" id="location-info">
+
+          <div class="store-location__details">
+            <div class="store-location__detail">
+              <div class="store-location__detail-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <div>
+                <h4>Address</h4>
+                <p>Twin Center, Casablanca<br>20640, Morocco</p>
+              </div>
+            </div>
+            <div class="store-location__detail">
+              <div class="store-location__detail-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </div>
+              <div>
+                <h4>Opening Hours</h4>
+                <p>Monday – Saturday: 10:00 – 20:00<br>Sunday: 11:00 – 19:00</p>
+              </div>
+            </div>
+            <div class="store-location__detail">
+              <div class="store-location__detail-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+              </div>
+              <div>
+                <h4>Contact</h4>
+                <p>+212 522 000 000<br>hello@herabella.com</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="store-location__actions">
+            <a href="https://www.google.com/maps/place/HeraBella,+twin+center,+Casablanca+20640" target="_blank" rel="noopener noreferrer" class="btn btn--primary">Get Directions</a>
+            <a href="mailto:hello@herabella.com?subject=Boutique%20Appointment" class="btn btn--outline">Book an Appointment</a>
+          </div>
+        </div>
+        
+        <div class="store-location__map" id="location-map">
+          <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3323.8!2d-7.6279!3d33.5891!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xda7d30011bb3dd1%3A0x548fe1fdd127e303!2sHeraBella!5e0!3m2!1sen!2sma!4v1700000000000!5m2!1sen!2sma" 
+            width="100%" 
+            height="100%" 
+            style="border:0;" 
+            allowfullscreen="" 
+            loading="lazy" 
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+          <div class="store-location__map-badge">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            HERABELLA — Twin Center
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="new-footer" id="footer">
+    <!-- Top CTA Area -->
+    <div class="new-footer__top-cta footer-reveal">
+      <div class="new-footer__top-cta-inner">
+        <p class="new-footer__cta-eyebrow">The Art of Rest</p>
+        <h2 class="new-footer__cta-headline">
+          Let's create your<br>
+          <em>perfect night.</em>
+        </h2>
+        <a href="/shop.html" class="new-footer__cta-btn">
+          <span>Explore the Collection</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M5 12h14M12 5l7 7-7 7" />
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- Divider -->
+    <div class="new-footer__divider footer-reveal"><span></span></div>
+
+    <!-- Main Grid -->
+    <div class="new-footer__main">
+      <div class="new-footer__grid">
+        <!-- Brand Column -->
+        <div class="footer-reveal new-footer__brand-col">
+          <a href="/" class="new-footer__brand-logo">HERABELLA</a>
+          <p class="new-footer__brand-desc">Handcrafted luxury sleepwear, made in Italy with the world's finest sustainable fabrics.</p>
+          <div class="new-footer__social-row">
+            <a href="#" class="new-footer__social-icon" aria-label="Instagram" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg>
+            </a>
+            <a href="#" class="new-footer__social-icon" aria-label="Pinterest" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M8 21c1-3 2-5 2.5-7.5.5-2.5-.5-3-1-4s0-3 2-3 2.5 2 2 3.5-1.5 4-1 5.5 2.5 2 4 1.5 2.5-2 3-3.5"/></svg>
+            </a>
+            <a href="#" class="new-footer__social-icon" aria-label="Twitter / X" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4l6.5 8L4 20h2l5.5-6.8L16 20h4l-7-8.5L19.5 4H18l-5 6.2L9 4H4z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Navigation Columns -->
+        <div class="footer-reveal new-footer__nav-col">
+          <h4>Shop</h4>
+          <ul>
+            <li><a href="/shop.html">Shop All</a></li>
+            <li><a href="#new-arrivals">New Arrivals</a></li>
+            <li><a href="#bestsellers">Bestsellers</a></li>
+            <li><a href="#categories">Collections</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-reveal new-footer__nav-col">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="tel:+212522000000">+212 522 000 000</a></li>
+            <li><a href="mailto:hello@herabella.com">hello@herabella.com</a></li>
+          </ul>
+          <div class="new-footer__address">
+            <p>Twin Center</p>
+            <p>Casablanca, Morocco</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BOTTOM BAR -->
+    <div class="new-footer__bottom-bar">
+      <div class="new-footer__bottom-inner">
+        <div class="footer-reveal new-footer__bottom-left">
+          <span class="new-footer__copyright">© 2024 HERABELLA</span>
+          <span class="new-footer__dot">·</span>
+          <span id="footer-clock" class="mono-time">--:--:--</span>
+          <span class="new-footer__dot">·</span>
+          <span>Casablanca</span>
+        </div>
+        
+        <div class="footer-reveal new-footer__bottom-right">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- GIANT LOGO -->
+    <div class="new-footer__giant-logo-wrap">
+      <div class="new-footer__giant-logo-fade"></div>
+      <div class="new-footer__giant-logo">
+        <h2>HERABELLA<sup>®</sup></h2>
+      </div>
+    </div>
+
+    <!-- Scroll to top -->
+    <button class="new-footer__scroll-top" id="scroll-top-btn" aria-label="Scroll to top">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M12 19V5M5 12l7-7 7 7"/>
+      </svg>
+    </button>
+  </footer>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>

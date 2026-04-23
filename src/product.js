@@ -1,0 +1,444 @@
+/* ============================================
+   HERABELLA — Product Detail Page JS
+   ============================================ */
+
+import './style.css';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import Lenis from 'lenis';
+import { products, getProductById } from './data.js';
+import { addToCart, initCartDrawer } from './cart.js';
+import { initAuth } from './auth.js';
+import './analytics.js';
+
+initAuth();
+
+gsap.registerPlugin(ScrollTrigger);
+
+// --- Lenis ---
+const lenis = new Lenis({ lerp: 0.06, duration: 1.8, smoothWheel: true, wheelMultiplier: 0.7, touchMultiplier: 1.5 });
+lenis.on('scroll', ScrollTrigger.update);
+gsap.ticker.add((time) => lenis.raf(time * 1000));
+gsap.ticker.lagSmoothing(0);
+
+// --- Init cart drawer ---
+initCartDrawer();
+
+// --- Mobile menu ---
+const menuBtn = document.getElementById('menu-btn');
+const mobileMenu = document.getElementById('mobile-menu');
+let menuOpen = false;
+menuBtn.addEventListener('click', () => {
+  menuOpen = !menuOpen;
+  mobileMenu.classList.toggle('active', menuOpen);
+  if (menuOpen) lenis.stop(); else lenis.start();
+});
+
+// --- Get product from URL ---
+const params = new URLSearchParams(window.location.search);
+const productId = params.get('id');
+const product = getProductById(productId);
+
+if (!product) {
+  window.location.href = '/shop.html';
+}
+
+// --- State ---
+let selectedSize = product.sizes[Math.floor(product.sizes.length / 2)]; // Default to middle size
+let quantity = 1;
+let currentImageIndex = 0;
+let isAnimating = false;
+
+// --- Populate page ---
+function populatePage() {
+  document.title = `${product.name} — Herabella`;
+
+  // Breadcrumb
+  document.getElementById('breadcrumb-name').textContent = product.name;
+
+  // Gallery images
+  const images = product.images;
+  document.getElementById('pdp-img').src = images[0];
+  document.getElementById('pdp-img').alt = product.name;
+
+  // Render thumbnails
+  const thumbsContainer = document.getElementById('pdp-thumbs');
+  const imagesContainer = document.getElementById('pdp-images');
+  if (images.length > 1) {
+    thumbsContainer.innerHTML = images.map((img, i) => `
+      <button class="pdp__thumb ${i === 0 ? 'active' : ''}" data-index="${i}" aria-label="View image ${i + 1}">
+        <img src="${img}" alt="${product.name} - View ${i + 1}" loading="lazy" />
+      </button>
+    `).join('');
+    thumbsContainer.style.display = 'flex';
+  } else {
+    thumbsContainer.style.display = 'none';
+    imagesContainer.style.gridTemplateColumns = '1fr';
+  }
+
+  // Badge
+  const badgeEl = document.getElementById('pdp-badge');
+  if (product.badge) {
+    badgeEl.textContent = product.badge;
+    badgeEl.className = `pdp__badge pdp__badge--${product.badge.toLowerCase()}`;
+    badgeEl.style.display = 'block';
+  } else {
+    badgeEl.style.display = 'none';
+  }
+
+  // Info
+  document.getElementById('pdp-category').textContent = `${product.category} Collection`;
+  document.getElementById('pdp-name').textContent = product.name;
+  document.getElementById('pdp-description').textContent = product.description;
+
+  // Rating
+  const starsHTML = Array.from({ length: 5 }, (_, i) => {
+    const filled = i < Math.round(product.rating);
+    return `<svg width="16" height="16" viewBox="0 0 24 24" fill="${filled ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.5">
+      <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+    </svg>`;
+  }).join('');
+  document.getElementById('pdp-stars').innerHTML = starsHTML;
+  document.getElementById('pdp-review-count').textContent = `${product.rating} (${product.reviews} reviews)`;
+
+  // Price
+  document.getElementById('pdp-price').textContent = `$${product.price}`;
+  const oldPrice = document.getElementById('pdp-price-old');
+  const savedEl = document.getElementById('pdp-price-saved');
+  if (product.originalPrice) {
+    oldPrice.textContent = `$${product.originalPrice}`;
+    oldPrice.style.display = 'inline';
+    const savings = product.originalPrice - product.price;
+    if (savedEl && savings > 0) {
+      savedEl.textContent = `SAVE $${savings}`;
+      savedEl.style.display = 'inline-block';
+    }
+  } else {
+    oldPrice.style.display = 'none';
+    if (savedEl) savedEl.style.display = 'none';
+  }
+
+  // Color
+  document.getElementById('pdp-color-name').textContent = product.color;
+  document.getElementById('pdp-colors').innerHTML = `
+    <button class="pdp__color-swatch active" style="background: ${product.colorHex};" aria-label="${product.color}"></button>
+  `;
+
+  // Sizes
+  document.getElementById('pdp-sizes').innerHTML = product.sizes.map(size => `
+    <button class="pdp__size-btn ${size === selectedSize ? 'active' : ''}" data-size="${size}">${size}</button>
+  `).join('');
+
+  // Features
+  document.getElementById('pdp-features').innerHTML = product.features.map(f => `
+    <div class="pdp__feature-item">
+      <span class="pdp__feature-icon">✦</span>
+      <span>${f}</span>
+    </div>
+  `).join('');
+
+  // Details accordion
+  document.getElementById('pdp-material').textContent = `Material: ${product.material}`;
+  document.getElementById('pdp-care').textContent = `Care: ${product.care}`;
+
+  // Add button price
+  updateAddButtonPrice();
+}
+
+function updateAddButtonPrice() {
+  document.getElementById('pdp-add-price').textContent = `$${product.price * quantity}`;
+}
+
+// --- Size selector ---
+document.getElementById('pdp-sizes').addEventListener('click', (e) => {
+  const btn = e.target.closest('.pdp__size-btn');
+  if (!btn) return;
+  selectedSize = btn.dataset.size;
+  document.querySelectorAll('.pdp__size-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  gsap.fromTo(btn, { scale: 0.9 }, { scale: 1, duration: 0.2, ease: 'back.out(2)' });
+});
+
+// --- Quantity ---
+document.getElementById('qty-decrease').addEventListener('click', () => {
+  if (quantity > 1) {
+    quantity--;
+    document.getElementById('qty-value').textContent = quantity;
+    updateAddButtonPrice();
+    updateShippingProgress();
+  }
+});
+
+document.getElementById('qty-increase').addEventListener('click', () => {
+  quantity++;
+  document.getElementById('qty-value').textContent = quantity;
+  updateAddButtonPrice();
+  updateShippingProgress();
+});
+
+// --- Add to bag ---
+document.getElementById('pdp-add-btn').addEventListener('click', () => {
+  addToCart(product.id, selectedSize, quantity);
+
+  const btn = document.getElementById('pdp-add-btn');
+  btn.innerHTML = 'Added to Bag ✓';
+  btn.classList.add('added');
+  gsap.fromTo(btn, { scale: 0.95 }, { scale: 1, duration: 0.3, ease: 'back.out(2)' });
+
+  setTimeout(() => {
+    btn.innerHTML = `Add to Bag — <span id="pdp-add-price">$${product.price * quantity}</span>`;
+    btn.classList.remove('added');
+  }, 2000);
+});
+
+// --- Accordions ---
+document.querySelectorAll('.pdp__accordion-trigger').forEach(trigger => {
+  trigger.addEventListener('click', () => {
+    const target = document.getElementById(trigger.dataset.target);
+    const isOpen = trigger.classList.contains('open');
+
+    if (isOpen) {
+      gsap.to(target, { height: 0, opacity: 0, duration: 0.3, ease: 'power2.in' });
+      trigger.classList.remove('open');
+    } else {
+      gsap.set(target, { height: 'auto', opacity: 1 });
+      const h = target.offsetHeight;
+      gsap.fromTo(target, { height: 0, opacity: 0 }, { height: h, opacity: 1, duration: 0.4, ease: 'power2.out' });
+      trigger.classList.add('open');
+    }
+  });
+});
+
+// --- Gallery: Thumbnail Click Handler ---
+document.getElementById('pdp-thumbs').addEventListener('click', (e) => {
+  const thumb = e.target.closest('.pdp__thumb');
+  if (!thumb || isAnimating) return;
+
+  const index = parseInt(thumb.dataset.index);
+  if (index === currentImageIndex) return;
+
+  isAnimating = true;
+  currentImageIndex = index;
+
+  // Update active thumb
+  document.querySelectorAll('.pdp__thumb').forEach(t => t.classList.remove('active'));
+  thumb.classList.add('active');
+  gsap.fromTo(thumb, { scale: 0.9 }, { scale: 1, duration: 0.25, ease: 'back.out(2)' });
+
+  // Crossfade main image
+  const currentImg = document.getElementById('pdp-img');
+  const nextImg = document.getElementById('pdp-img-next');
+  const newSrc = product.images[index];
+
+  nextImg.src = newSrc;
+  nextImg.alt = `${product.name} - View ${index + 1}`;
+  gsap.set(nextImg, { opacity: 0 });
+
+  const crossfadeTl = gsap.timeline({
+    onComplete: () => {
+      currentImg.src = newSrc;
+      currentImg.alt = nextImg.alt;
+      gsap.set(currentImg, { opacity: 1 });
+      gsap.set(nextImg, { opacity: 0 });
+      isAnimating = false;
+    }
+  });
+
+  crossfadeTl
+    .to(currentImg, { opacity: 0, duration: 0.3, ease: 'power2.in' }, 0)
+    .to(nextImg, { opacity: 1, duration: 0.35, ease: 'power2.out' }, 0.1);
+});
+
+// --- Related Products ---
+function renderRelated() {
+  const related = products.filter(p => p.id !== product.id).slice(0, 4);
+  const grid = document.getElementById('related-grid');
+
+  grid.innerHTML = related.map(p => `
+    <a href="/product.html?id=${p.id}" class="shop-card">
+      <div class="shop-card__image-wrap">
+        <img src="${p.images[0]}" alt="${p.name}" class="shop-card__image" loading="lazy" />
+        ${p.badge ? `<span class="shop-card__badge shop-card__badge--${p.badge.toLowerCase()}">${p.badge}</span>` : ''}
+      </div>
+      <div class="shop-card__info">
+        <div class="shop-card__top-row">
+          <span class="shop-card__category">${p.category}</span>
+          <div class="shop-card__rating">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+            <span>${p.rating}</span>
+          </div>
+        </div>
+        <h3 class="shop-card__name">${p.name}</h3>
+        <div class="shop-card__price-row">
+          ${p.originalPrice ? `<span class="shop-card__price-old">$${p.originalPrice}</span>` : ''}
+          <span class="shop-card__price">$${p.price}</span>
+        </div>
+      </div>
+    </a>
+  `).join('');
+
+  // Animate related
+  gsap.from(grid.querySelectorAll('.shop-card'), {
+    opacity: 0,
+    y: 40,
+    stagger: 0.1,
+    scrollTrigger: {
+      trigger: '#related',
+      start: 'top 75%',
+      end: 'top 40%',
+      scrub: 1,
+    }
+  });
+}
+
+// --- Frequently Bought Together ---
+function renderBundle() {
+  const bundleItems = document.getElementById('bundle-items');
+  const bundleSummary = document.getElementById('bundle-summary');
+  if (!bundleItems || !bundleSummary) return;
+
+  // Pick a complementary product (different category preferred)
+  const complementary = products.find(p => p.id !== product.id && p.category !== product.category)
+    || products.find(p => p.id !== product.id);
+  if (!complementary) return;
+
+  const bundleTotal = product.price + complementary.price;
+  const bundleDiscount = Math.round(bundleTotal * 0.1); // 10% bundle discount
+  const bundleFinal = bundleTotal - bundleDiscount;
+
+  bundleItems.innerHTML = `
+    <a href="/product.html?id=${product.id}" class="upsell-bundle__product">
+      <div class="upsell-bundle__product-img">
+        <img src="${product.images[0]}" alt="${product.name}" />
+      </div>
+      <div>
+        <div class="upsell-bundle__product-name">${product.name}</div>
+        <div class="upsell-bundle__product-price">$${product.price}</div>
+      </div>
+    </a>
+    <div class="upsell-bundle__plus">+</div>
+    <a href="/product.html?id=${complementary.id}" class="upsell-bundle__product">
+      <div class="upsell-bundle__product-img">
+        <img src="${complementary.images[0]}" alt="${complementary.name}" />
+      </div>
+      <div>
+        <div class="upsell-bundle__product-name">${complementary.name}</div>
+        <div class="upsell-bundle__product-price">$${complementary.price}</div>
+      </div>
+    </a>
+  `;
+
+  bundleSummary.innerHTML = `
+    <div class="upsell-bundle__total">
+      <div class="upsell-bundle__total-label">Bundle Price</div>
+      <div>
+        <span class="upsell-bundle__total-price">$${bundleFinal}</span>
+        <span class="upsell-bundle__total-old">$${bundleTotal}</span>
+      </div>
+    </div>
+    <span class="upsell-bundle__savings">SAVE $${bundleDiscount}</span>
+    <button class="upsell-bundle__add-btn" id="bundle-add-btn">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+      Add Both to Bag
+    </button>
+  `;
+
+  // Bundle add-to-bag
+  document.getElementById('bundle-add-btn').addEventListener('click', () => {
+    addToCart(product.id, selectedSize, 1);
+    addToCart(complementary.id, complementary.sizes[Math.floor(complementary.sizes.length / 2)], 1);
+    const btn = document.getElementById('bundle-add-btn');
+    btn.innerHTML = 'Added Both ✓';
+    gsap.fromTo(btn, { scale: 0.95 }, { scale: 1, duration: 0.3, ease: 'back.out(2)' });
+    setTimeout(() => {
+      btn.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg> Add Both to Bag`;
+    }, 2000);
+  });
+
+  // Animate bundle
+  gsap.from('#upsell-bundle', {
+    opacity: 0, y: 30, duration: 0.7,
+    scrollTrigger: { trigger: '#upsell-bundle', start: 'top 85%' }
+  });
+}
+
+// --- Free Shipping Progress ---
+function updateShippingProgress() {
+  const threshold = 200;
+  const currentTotal = product.price * quantity;
+  const remaining = Math.max(0, threshold - currentTotal);
+  const percent = Math.min(100, (currentTotal / threshold) * 100);
+
+  const msgEl = document.getElementById('shipping-msg');
+  const fillEl = document.getElementById('shipping-fill');
+  if (!msgEl || !fillEl) return;
+
+  if (remaining <= 0) {
+    msgEl.innerHTML = `🎉 You've unlocked <strong>FREE shipping!</strong>`;
+  } else {
+    msgEl.innerHTML = `Add <strong>$${remaining}</strong> more for <strong>FREE shipping</strong>`;
+  }
+  fillEl.style.width = `${percent}%`;
+}
+
+// --- Complete Your Set (Addons) ---
+function renderAddons() {
+  const track = document.getElementById('addon-track');
+  if (!track) return;
+
+  // Pick 4 products from different categories
+  const addons = products
+    .filter(p => p.id !== product.id)
+    .sort(() => Math.random() - 0.5)
+    .slice(0, 5);
+
+  track.innerHTML = addons.map(p => `
+    <div class="addon-card">
+      <a href="/product.html?id=${p.id}" class="addon-card__image">
+        <img src="${p.images[0]}" alt="${p.name}" loading="lazy" />
+      </a>
+      <div class="addon-card__info">
+        <div class="addon-card__name">${p.name}</div>
+        <div class="addon-card__price">$${p.price}</div>
+        <button class="addon-card__add" data-id="${p.id}" data-size="${p.sizes[Math.floor(p.sizes.length / 2)]}">+ Add to Bag</button>
+      </div>
+    </div>
+  `).join('');
+
+  // Addon add-to-bag
+  track.querySelectorAll('.addon-card__add').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      addToCart(btn.dataset.id, btn.dataset.size, 1);
+      btn.textContent = 'Added ✓';
+      btn.classList.add('added');
+      gsap.fromTo(btn, { scale: 0.9 }, { scale: 1, duration: 0.25, ease: 'back.out(2)' });
+      setTimeout(() => {
+        btn.textContent = '+ Add to Bag';
+        btn.classList.remove('added');
+      }, 1800);
+    });
+  });
+
+  // Animate addons
+  gsap.from('.addon-card', {
+    opacity: 0, y: 20, stagger: 0.08, duration: 0.6,
+    scrollTrigger: { trigger: '#upsell-addons', start: 'top 80%' }
+  });
+}
+
+// --- Entry animations ---
+gsap.from('#pdp-images', {
+  opacity: 0, x: -40, duration: 0.8, delay: 0.2, ease: 'power3.out'
+});
+gsap.from('#pdp-info', {
+  opacity: 0, x: 40, duration: 0.8, delay: 0.3, ease: 'power3.out'
+});
+
+// --- Init ---
+populatePage();
+renderRelated();
+renderBundle();
+updateShippingProgress();
+renderAddons();
+window.addEventListener('load', () => ScrollTrigger.refresh());
