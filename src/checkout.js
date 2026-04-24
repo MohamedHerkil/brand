@@ -8,13 +8,11 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 import { getCart, getCartTotal, getCartCount, initCartDrawer } from './cart.js';
 import { getProductById } from './data.js';
-import { initAuth, getUser } from './auth.js';
 import { supabase } from './supabase.js';
 import { escapeHTML } from './security.js';
 import './analytics.js';
 
 gsap.registerPlugin(ScrollTrigger);
-initAuth();
 
 // --- Lenis smooth scroll ---
 const lenis = new Lenis({ lerp: 0.06, duration: 1.8, smoothWheel: true, wheelMultiplier: 0.7, touchMultiplier: 1.5 });

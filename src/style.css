@@ -330,8 +330,6 @@ button {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 28px;
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.4s var(--ease-out);
@@ -340,6 +338,15 @@ button {
 .mobile-menu.active {
   opacity: 1;
   pointer-events: all;
+}
+
+.mobile-menu__nav {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  flex: 1;
+  justify-content: center;
 }
 
 .mobile-menu__link {
@@ -353,6 +360,60 @@ button {
 .mobile-menu__link:active {
   color: var(--accent);
   transform: translateX(4px);
+}
+
+/* Developer Footer in Mobile Menu */
+.mobile-menu__footer {
+  padding-bottom: 40px;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.4s var(--ease-out) 0.2s, transform 0.4s var(--ease-out) 0.2s;
+}
+
+.mobile-menu.active .mobile-menu__footer {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.mobile-menu__dev-by {
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.mobile-menu__dev-name {
+  color: var(--text);
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  letter-spacing: 0.05em;
+  font-style: italic;
+}
+
+.mobile-menu__dev-social {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  color: var(--accent);
+  transition: color var(--transition), transform 0.3s ease;
+  text-decoration: none;
+}
+
+.mobile-menu__dev-social svg {
+  color: var(--text-muted);
+  transition: color var(--transition);
+}
+
+.mobile-menu__dev-social:hover {
+  color: var(--text);
+  transform: scale(1.05);
+}
+
+.mobile-menu__dev-social:hover svg {
+  color: var(--text);
 }
 
 /* ============================================
@@ -7364,12 +7425,10 @@ button {
 
 /* ---- Bottom Bar ---- */
 .new-footer__bottom-bar {
-  position: absolute;
-  bottom: clamp(80px, 15vw, 180px);
-  left: 0;
-  right: 0;
+  position: relative;
   border-top: 1px solid var(--footer-border);
   z-index: 20;
+  margin-top: 2rem;
 }
 
 .new-footer__bottom-inner {
@@ -7379,6 +7438,8 @@ button {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
 }
 
 .new-footer__bottom-left {
@@ -7413,14 +7474,15 @@ button {
 }
 
 .new-footer__bottom-right {
-  display: none;
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 2rem;
+  gap: 1rem;
 }
 
 @media (min-width: 768px) {
   .new-footer__bottom-right {
-    display: flex;
+    gap: 2rem;
   }
 }
 
@@ -7435,55 +7497,7 @@ button {
   color: var(--footer-text-muted);
 }
 
-/* ---- Giant Logo ---- */
-.new-footer__giant-logo-wrap {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: clamp(120px, 20vw, 250px);
-  overflow: hidden;
-  pointer-events: none;
-  user-select: none;
-  border-radius: 0;
-}
 
-.new-footer__giant-logo-fade {
-  position: absolute;
-  inset: 0;
-  z-index: 10;
-  background: linear-gradient(to bottom, var(--footer-bg) 0%, transparent 35%, transparent 65%, var(--footer-bg) 100%);
-}
-
-.new-footer__giant-logo {
-  position: absolute;
-  left: 0;
-  right: 0;
-  display: flex;
-  justify-content: center;
-  bottom: clamp(-60px, -8vw, -100px);
-}
-
-.new-footer__giant-logo h2 {
-  font-family: var(--font-heading);
-  font-size: clamp(8rem, 22vw, 20rem);
-  font-weight: 400;
-  font-style: italic;
-  color: var(--footer-text);
-  line-height: 0.85;
-  opacity: 0.04;
-  letter-spacing: -0.02em;
-  white-space: nowrap;
-  margin: 0;
-}
-
-.new-footer__giant-logo sup {
-  font-weight: 400;
-  opacity: 0.4;
-  font-size: 0.12em;
-  vertical-align: super;
-  margin-left: 0.1em;
-}
 
 /* ---- Scroll to Top Button ---- */
 .new-footer__scroll-top {

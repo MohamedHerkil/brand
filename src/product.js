@@ -8,11 +8,8 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 import { products, getProductById } from './data.js';
 import { addToCart, initCartDrawer, isInCart, showAlreadyInBagModal } from './cart.js';
-import { initAuth } from './auth.js';
 
 import './analytics.js';
-
-initAuth();
 
 
 gsap.registerPlugin(ScrollTrigger);
