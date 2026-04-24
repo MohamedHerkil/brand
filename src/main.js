@@ -5,12 +5,13 @@
 import './style.css';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { DrawSVGPlugin } from 'gsap/DrawSVGPlugin';
 import Lenis from 'lenis';
 import { products } from './data.js';
 import { addToCart, initCartDrawer } from './cart.js';
 
 // --- Register GSAP Plugins ---
-gsap.registerPlugin(ScrollTrigger);
+gsap.registerPlugin(ScrollTrigger, DrawSVGPlugin);
 
 // --- Lenis Smooth Scroll ---
 const lenis = new Lenis({
@@ -210,10 +211,10 @@ if (mWords2) gsap.set(mWords2, { y: heroWordY, opacity: 0, rotateX: isMobile ? -
 if (mWords3) gsap.set(mWords3, { y: heroWordY, opacity: 0, rotateX: isMobile ? -8 : -15 });
 if (mCta) gsap.set(mCta, { y: 30, opacity: 0 });
 if (mExitWords) gsap.set(mExitWords, { y: 30, opacity: 0 });
-// DrawSVG replaced with opacity fade (DrawSVGPlugin requires GSAP Club)
-if (mUl1) gsap.set(mUl1, { opacity: 0 });
-if (mUl2) gsap.set(mUl2, { opacity: 0 });
-if (mUl3) gsap.set(mUl3, { opacity: 0 });
+// DrawSVG Initial State (hidden)
+if (mUl1) gsap.set(mUl1, { drawSVG: "0%" });
+if (mUl2) gsap.set(mUl2, { drawSVG: "0%" });
+if (mUl3) gsap.set(mUl3, { drawSVG: "0%" });
 
 // ── AUTO-PLAY INTRO — Cinematic twixtor speed-ramp on page load ──
 // Runs BEFORE any scroll. Circle expands + Phrase 1 appears with ease ramp.
@@ -252,9 +253,9 @@ if (mWords1) {
   }, 1.1);  // starts midway through circle expansion
 }
 
-// Underline 1 fades in after text lands
+// Underline 1 draws in after text lands
 if (mUl1) {
-  introTl.to(mUl1, { opacity: 1, duration: 0.7, ease: 'power2.inOut' }, 1.8);
+  introTl.to(mUl1, { drawSVG: "100%", duration: 0.7, ease: 'power2.inOut' }, 1.8);
 }
 
 // ── SCROLL-DRIVEN TIMELINE — picks up from Phrase 1 exit ──
@@ -272,7 +273,7 @@ const heroTl = gsap.timeline({
 
 // ── PHASE 1 (scroll): Exit Phrase 1, begin expanding (0 → 1.3)
 if (mWords1) heroTl.to(mWords1, { y: -60, opacity: 0, stagger: 0.04, duration: 0.4, ease: 'power2.in' }, 0);
-if (mUl1) heroTl.to(mUl1, { opacity: 0, duration: 0.3, ease: 'power2.in' }, 0);
+if (mUl1) heroTl.to(mUl1, { drawSVG: "0%", duration: 0.3, ease: 'power2.in' }, 0);
 
 // ── PHASE 2: Expand + Cross-Fade to Image 2 (0.4 → 2)
 heroTl.to(mMask, { clipPath: isMobile ? 'circle(50% at 50% 50%)' : 'circle(35% at 50% 50%)', duration: 0.8, ease: 'power2.inOut' }, 0.3);
@@ -282,12 +283,12 @@ heroTl.to(mImage1, { scale: 1.15, filter: 'brightness(0.2)', duration: 0.7, ease
 heroTl.to(mImage2, { scale: 1.04, filter: 'brightness(0.55)', duration: 1.2, ease: 'power2.out' }, 0.3);
 if (mWords2) heroTl.to(mWords2, { y: 0, opacity: 1, rotateX: 0, stagger: 0.08, duration: 0.5, ease: 'power3.out' }, 0.6);
 if (mUl2) {
-  heroTl.to(mUl2, { opacity: 1, duration: 0.5, ease: 'power2.inOut' }, 0.9);
+  heroTl.to(mUl2, { drawSVG: "100%", duration: 0.5, ease: 'power2.inOut' }, 0.9);
 }
 
 // ── PHASE 3: Full Reveal + Cross-Fade to Image 3 (2 → 3.5)
 if (mWords2) heroTl.to(mWords2, { y: -60, opacity: 0, stagger: 0.04, duration: 0.4, ease: 'power2.in' }, 1.7);
-if (mUl2) heroTl.to(mUl2, { opacity: 0, duration: 0.3, ease: 'power2.in' }, 1.7);
+if (mUl2) heroTl.to(mUl2, { drawSVG: "0%", duration: 0.3, ease: 'power2.in' }, 1.7);
 heroTl.to(mMask, { clipPath: 'circle(100% at 50% 50%)', duration: 1, ease: 'power2.inOut' }, 1.8);
 // Fade Image 3 in over Image 2 (cross-dissolve) — warmest, most intimate shot
 heroTl.to(mImage3, { opacity: 1, duration: 0.8, ease: 'power2.inOut' }, 1.8);
@@ -296,7 +297,7 @@ heroTl.to(mImage3, { scale: 1.0, filter: 'brightness(0.4)', duration: 1.0, ease:
 heroTl.to(mOverlay, { opacity: 0.3, duration: 0.8 }, 1.9);
 if (mWords3) heroTl.to(mWords3, { y: 0, opacity: 1, rotateX: 0, stagger: 0.1, duration: 0.6, ease: 'power3.out' }, 2.1);
 if (mUl3) {
-  heroTl.to(mUl3, { opacity: 1, duration: 0.6, ease: 'power2.inOut' }, 2.4);
+  heroTl.to(mUl3, { drawSVG: "100%", duration: 0.6, ease: 'power2.inOut' }, 2.4);
 }
 if (mCta) heroTl.to(mCta, { y: 0, opacity: 1, duration: 0.5, ease: 'power3.out' }, 2.5);
 heroTl.to({}, { duration: 0.4 }); // Hold
@@ -304,7 +305,7 @@ heroTl.to({}, { duration: 0.4 }); // Hold
 // ── PHASE 4: Exit — Reverse Circle Close (3.5 → 5)
 if (mCta) heroTl.to(mCta, { y: -30, opacity: 0, duration: 0.3, ease: 'power2.in' }, 3.1);
 if (mWords3) heroTl.to(mWords3, { y: -40, opacity: 0, stagger: 0.03, duration: 0.4, ease: 'power2.in' }, 3.2);
-if (mUl3) heroTl.to(mUl3, { opacity: 0, duration: 0.4, ease: 'power2.in' }, 3.2);
+if (mUl3) heroTl.to(mUl3, { drawSVG: "0%", duration: 0.4, ease: 'power2.in' }, 3.2);
 if (mExitWords) heroTl.to(mExitWords, { y: 0, opacity: 1, stagger: 0.1, duration: 0.5, ease: 'power3.out' }, 3.4);
 heroTl.to({}, { duration: 0.4 }); // Hold on exit text
 if (mExitWords) heroTl.to(mExitWords, { y: -30, opacity: 0, stagger: 0.05, duration: 0.4, ease: 'power2.in' }, 3.9);
