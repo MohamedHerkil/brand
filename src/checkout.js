@@ -455,6 +455,20 @@ async function placeOrder() {
     console.error('Order save error:', orderError.message, orderError);
   } else {
     console.log('Order saved successfully:', orderId);
+    
+    // Auto-open WhatsApp for the customer
+    const waPhone = '212631123578';
+    const waMsg = `Bonjour, je viens de passer une commande sur Herabella.\n\n` +
+      `📦 Réf: *${orderId}*\n` +
+      `👤 Nom: ${first} ${last}\n` +
+      `📞 Tél: ${phone}\n` +
+      `📍 Ville: ${city}\n\n` +
+      `💰 Total: *${total} MAD*\n\n` +
+      `Merci de confirmer ma commande.`;
+    
+    const waUrl = `https://api.whatsapp.com/send/?phone=${waPhone}&text=${encodeURIComponent(waMsg)}&type=phone_number&app_absent=0`;
+    // Open in new tab (might be blocked by popup blocker, but usually allowed after a click event)
+    window.open(waUrl, '_blank', 'noopener,noreferrer');
   }
 
   // Show success after brief delay for UX feel
