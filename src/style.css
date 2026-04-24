@@ -8868,3 +8868,12 @@ button {
 .already-in-bag-modal__cancel-btn:hover {
   color: var(--text);
 }
+/* --- WhatsApp Modal --- */
+.checkout__wa-modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 999; display: flex; align-items: center; justify-content: center; padding: 20px; backdrop-filter: blur(4px); opacity: 0; }
+.checkout__wa-modal { background: var(--bg-card); border-radius: 24px; padding: 32px; max-width: 420px; width: 100%; text-align: center; border: 1px solid var(--border); box-shadow: 0 20px 40px rgba(0,0,0,0.2); transform: translateY(20px) scale(0.95); opacity: 0; }
+.checkout__wa-modal-icon { width: 56px; height: 56px; background: rgba(37,211,102,0.1); color: #25D366; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; }
+.checkout__wa-modal-title { font-family: var(--font-heading); font-size: 1.3rem; margin-bottom: 12px; color: var(--text); }
+.checkout__wa-modal-desc { font-size: 0.9rem; color: var(--text-dim); line-height: 1.5; margin-bottom: 24px; }
+.checkout__wa-modal-actions { display: flex; flex-direction: column; gap: 12px; }
+.checkout__wa-modal-btn { background: #25D366 !important; border-color: #25D366 !important; color: #fff !important; display: flex; justify-content: center; }
+.checkout__wa-modal-btn:hover { background: #20bd5a !important; border-color: #20bd5a !important; transform: translateY(-2px); }
