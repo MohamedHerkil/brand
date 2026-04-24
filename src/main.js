@@ -8,7 +8,8 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { DrawSVGPlugin } from 'gsap/DrawSVGPlugin';
 import Lenis from 'lenis';
 import { products } from './data.js';
-import { addToCart, initCartDrawer } from './cart.js';
+import { addToCart, initCartDrawer, isInCart, showAlreadyInBagModal } from './cart.js';
+
 
 // --- Register GSAP Plugins ---
 gsap.registerPlugin(ScrollTrigger, DrawSVGPlugin);
@@ -32,6 +33,8 @@ const isSmallMobile = window.matchMedia('(max-width: 480px)').matches;
 
 // --- Init cart drawer ---
 initCartDrawer();
+
+
 
 // --- Announcement bar rotation ---
 const announceMsgs = document.querySelectorAll('.announcement__msg');
@@ -97,21 +100,25 @@ document.querySelectorAll('.nav__link').forEach(link => {
 // ============================================
 
 function renderProductCard(product) {
+  const priceDisplay = product.price > 0 ? `${product.price} MAD` : 'Bientôt Disponible';
+  const hasPromo = product.originalPrice && product.originalPrice > product.price && product.price > 0;
+  const discountPercent = hasPromo ? Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100) : 0;
+
   return `
     <a href="/product.html?id=${product.id}" class="shop-card" data-product-id="${product.id}">
       <div class="shop-card__image-wrap">
         <img src="${product.image}" alt="${product.name}" class="shop-card__image" loading="lazy" />
-        ${product.badge ? `<span class="shop-card__badge shop-card__badge--${product.badge.toLowerCase()}">${product.badge}</span>` : ''}
-        <div class="shop-card__actions">
+        ${product.badge ? `<span class="shop-card__badge shop-card__badge--${product.badge.toLowerCase().replace(/\s+/g, '-')}">${product.badge}</span>` : ''}
+        ${product.price > 0 ? `<div class="shop-card__actions">
           <button class="shop-card__quick-add" data-id="${product.id}" aria-label="Add ${product.name} to bag">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
               <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"></path>
               <line x1="3" y1="6" x2="21" y2="6"></line>
               <path d="M16 10a4 4 0 01-8 0"></path>
             </svg>
-            <span>Add to Bag</span>
+            <span>Ajouter au Panier</span>
           </button>
-        </div>
+        </div>` : ''}
       </div>
       <div class="shop-card__info">
         <div class="shop-card__top-row">
@@ -124,12 +131,15 @@ function renderProductCard(product) {
         </div>
         <h3 class="shop-card__name">${product.name}</h3>
         <div class="shop-card__price-row">
-          ${product.originalPrice ? `<span class="shop-card__price-old">${product.originalPrice} MAD</span>` : ''}
-          <span class="shop-card__price">${product.price} MAD</span>
+          ${hasPromo ? `<span class="shop-card__price-old">${product.originalPrice} MAD</span>` : ''}
+          <span class="shop-card__price ${hasPromo ? 'shop-card__price--sale' : ''}">${priceDisplay}</span>
+          ${hasPromo ? `<span class="shop-card__discount-tag">-${discountPercent}%</span>` : ''}
         </div>
+                ${hasPromo ? `<div class="shop-card__promo-label"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Offre limitée</div>` : ''}
       </div>
     </a>
   `;
+
 }
 
 function attachQuickAddListeners(container) {
@@ -138,10 +148,22 @@ function attachQuickAddListeners(container) {
       e.preventDefault();
       e.stopPropagation();
       const id = btn.dataset.id;
+      const existing = isInCart(id, 'M');
+
+      if (existing) {
+        const product = products.find(p => p.id === id);
+        if (product) {
+          showAlreadyInBagModal(product, 'M', existing.quantity, () => {
+            addToCart(id, 'M', 1);
+          });
+        }
+        return;
+      }
+
       addToCart(id, 'M', 1);
       const span = btn.querySelector('span');
       const original = span.textContent;
-      span.textContent = 'Added ✓';
+      span.textContent = 'Ajouté ✓';
       btn.classList.add('added');
       gsap.fromTo(btn, { scale: 0.9 }, { scale: 1, duration: 0.3, ease: 'back.out(2)' });
       setTimeout(() => {
@@ -169,6 +191,53 @@ const bestsellers = [...products]
 const bestsellersGrid = document.getElementById('bestsellers-grid');
 bestsellersGrid.innerHTML = bestsellers.map(renderProductCard).join('');
 attachQuickAddListeners(bestsellersGrid);
+
+// ============================================
+// BLUR REVEAL — Scroll entrance animation
+// ============================================
+
+// Elements that get the blur-reveal entrance
+const blurTargets = [
+  '.trust-bar__item',
+  '.product-section__header',
+  '.product-section__header ~ .product-section__grid .shop-card',
+  '.categories__header',
+  '.promo-banner__inner',
+  '.urgency-strip__inner',
+  '.last-chance__inner',
+  '.brand-header',
+  '.brand-strip__pillar',
+  '.reviews__header',
+  '.reviews__featured',
+  '.review-card',
+  '.store-location__header',
+  '.store-location__info',
+  '.new-footer .footer-reveal',
+].join(', ');
+
+document.querySelectorAll(blurTargets).forEach(el => {
+  // Skip elements inside the manifesto (it has its own animation)
+  if (el.closest('#manifesto-trigger')) return;
+  el.classList.add('blur-reveal');
+});
+
+// Batch reveal with GSAP ScrollTrigger
+ScrollTrigger.batch('.blur-reveal', {
+  onEnter: (batch) => {
+    gsap.to(batch, {
+      opacity: 1,
+      filter: 'blur(0px)',
+      y: 0,
+      duration: 0.9,
+      ease: 'power3.out',
+      stagger: 0.08,
+      overwrite: true,
+    });
+  },
+  start: 'top 88%',
+  once: true,  // only animate once — don't re-blur on scroll back
+});
+
 
 // ============================================
 // HERO — Italian Manifesto Scroll Animation
@@ -200,11 +269,11 @@ const heroScrollDistance = isMobile ? 2800 : 4000;
 const heroWordY = isMobile ? 40 : 60;
 
 gsap.set(mMask, { clipPath: heroInitCircle });
-// Image 1 — active from the start
-gsap.set(mImage1, { scale: 1.3, filter: 'brightness(0.15)', opacity: 1 });
-// Image 2 & 3 — hidden, ready to cross-fade in
-gsap.set(mImage2, { scale: 1.1, filter: 'brightness(0.45)', opacity: 0 });
-gsap.set(mImage3, { scale: 1.05, filter: 'brightness(0.35)', opacity: 0 });
+// Image 1 — active from the start, starts blurry
+gsap.set(mImage1, { scale: 1.3, filter: 'brightness(0.15) blur(16px)', opacity: 1 });
+// Image 2 & 3 — hidden, start blurry
+gsap.set(mImage2, { scale: 1.1, filter: 'brightness(0.45) blur(16px)', opacity: 0 });
+gsap.set(mImage3, { scale: 1.05, filter: 'brightness(0.35) blur(16px)', opacity: 0 });
 gsap.set(mOverlay, { opacity: 1 });
 if (mWords1) gsap.set(mWords1, { y: heroWordY, opacity: 0, rotateX: isMobile ? -8 : -15 });
 if (mWords2) gsap.set(mWords2, { y: heroWordY, opacity: 0, rotateX: isMobile ? -8 : -15 });
@@ -233,10 +302,10 @@ introTl.to(mMask, {
   ease: 'power4.out',   // fast burst → smooth deceleration = twixtor feel
 }, 0);
 
-// Image 1 Ken Burns: zoom + brighten with the same ramp
+// Image 1 Ken Burns: zoom + brighten + unblur with the same ramp
 introTl.to(mImage1, {
   scale: 1.08,
-  filter: 'brightness(0.45)',
+  filter: 'brightness(0.45) blur(0px)',
   duration: 2.2,
   ease: 'power4.out',
 }, 0);
@@ -279,8 +348,8 @@ if (mUl1) heroTl.to(mUl1, { drawSVG: "0%", duration: 0.3, ease: 'power2.in' }, 0
 heroTl.to(mMask, { clipPath: isMobile ? 'circle(50% at 50% 50%)' : 'circle(35% at 50% 50%)', duration: 0.8, ease: 'power2.inOut' }, 0.3);
 // Fade Image 2 in over Image 1 (cross-dissolve)
 heroTl.to(mImage2, { opacity: 1, duration: 0.7, ease: 'power2.inOut' }, 0.25);
-heroTl.to(mImage1, { scale: 1.15, filter: 'brightness(0.2)', duration: 0.7, ease: 'power2.in' }, 0.25);
-heroTl.to(mImage2, { scale: 1.04, filter: 'brightness(0.55)', duration: 1.2, ease: 'power2.out' }, 0.3);
+heroTl.to(mImage1, { scale: 1.15, filter: 'brightness(0.2) blur(12px)', duration: 0.7, ease: 'power2.in' }, 0.25);
+heroTl.to(mImage2, { scale: 1.04, filter: 'brightness(0.55) blur(0px)', duration: 1.2, ease: 'power2.out' }, 0.3);
 if (mWords2) heroTl.to(mWords2, { y: 0, opacity: 1, rotateX: 0, stagger: 0.08, duration: 0.5, ease: 'power3.out' }, 0.6);
 if (mUl2) {
   heroTl.to(mUl2, { drawSVG: "100%", duration: 0.5, ease: 'power2.inOut' }, 0.9);
@@ -292,8 +361,8 @@ if (mUl2) heroTl.to(mUl2, { drawSVG: "0%", duration: 0.3, ease: 'power2.in' }, 1
 heroTl.to(mMask, { clipPath: 'circle(100% at 50% 50%)', duration: 1, ease: 'power2.inOut' }, 1.8);
 // Fade Image 3 in over Image 2 (cross-dissolve) — warmest, most intimate shot
 heroTl.to(mImage3, { opacity: 1, duration: 0.8, ease: 'power2.inOut' }, 1.8);
-heroTl.to(mImage2, { scale: 1.12, filter: 'brightness(0.25)', duration: 0.8, ease: 'power2.in' }, 1.8);
-heroTl.to(mImage3, { scale: 1.0, filter: 'brightness(0.4)', duration: 1.0, ease: 'power2.out' }, 1.8);
+heroTl.to(mImage2, { scale: 1.12, filter: 'brightness(0.25) blur(12px)', duration: 0.8, ease: 'power2.in' }, 1.8);
+heroTl.to(mImage3, { scale: 1.0, filter: 'brightness(0.4) blur(0px)', duration: 1.0, ease: 'power2.out' }, 1.8);
 heroTl.to(mOverlay, { opacity: 0.3, duration: 0.8 }, 1.9);
 if (mWords3) heroTl.to(mWords3, { y: 0, opacity: 1, rotateX: 0, stagger: 0.1, duration: 0.6, ease: 'power3.out' }, 2.1);
 if (mUl3) {
@@ -311,7 +380,7 @@ heroTl.to({}, { duration: 0.4 }); // Hold on exit text
 if (mExitWords) heroTl.to(mExitWords, { y: -30, opacity: 0, stagger: 0.05, duration: 0.4, ease: 'power2.in' }, 3.9);
 heroTl.to(mMask, { clipPath: isMobile ? 'circle(50% at 50% 50%)' : 'circle(35% at 50% 50%)', duration: 0.6, ease: 'power2.inOut' }, 4.1);
 heroTl.to(mMask, { clipPath: 'circle(0% at 50% 50%)', duration: 0.8, ease: 'power3.inOut' }, 4.5);
-heroTl.to(mImage3, { scale: 1.18, duration: 1.2, ease: 'power2.inOut' }, 4.1);
+heroTl.to(mImage3, { scale: 1.18, filter: 'brightness(0.15) blur(16px)', duration: 1.2, ease: 'power2.inOut' }, 4.1);
 heroTl.to(mOverlay, { opacity: 0.6, duration: 1, ease: 'power2.inOut' }, 4.3);
 heroTl.to({}, { duration: 0.4 }); // Final hold
 

@@ -7,11 +7,13 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 import { products, getProductsByCategory, sortProducts } from './data.js';
-import { addToCart, initCartDrawer } from './cart.js';
+import { addToCart, initCartDrawer, isInCart, showAlreadyInBagModal } from './cart.js';
 import { initAuth } from './auth.js';
+
 import './analytics.js';
 
 initAuth();
+
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -51,7 +53,11 @@ function renderProducts(productList) {
 
   empty.style.display = 'none';
 
-  grid.innerHTML = productList.map((product, index) => `
+  grid.innerHTML = productList.map((product, index) => {
+    const hasPromo = product.originalPrice && product.originalPrice > product.price;
+    const discountPercent = hasPromo ? Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100) : 0;
+
+    return `
     <a href="/product.html?id=${product.id}" class="shop-card" data-index="${index}">
       <div class="shop-card__image-wrap">
         <img src="${product.images[0]}" alt="${product.name}" class="shop-card__image" loading="lazy" />
@@ -63,7 +69,7 @@ function renderProducts(productList) {
               <line x1="3" y1="6" x2="21" y2="6"></line>
               <path d="M16 10a4 4 0 01-8 0"></path>
             </svg>
-            <span>Add to Bag</span>
+            <span>Ajouter au Panier</span>
           </button>
         </div>
       </div>
@@ -84,25 +90,39 @@ function renderProducts(productList) {
           <span class="shop-card__color-name">${product.color}</span>
         </div>
         <div class="shop-card__price-row">
-          ${product.originalPrice ? `<span class="shop-card__price-old">${product.originalPrice} MAD</span>` : ''}
-          <span class="shop-card__price">${product.price} MAD</span>
+          ${hasPromo ? `<span class="shop-card__price-old">${product.originalPrice} MAD</span>` : ''}
+          <span class="shop-card__price ${hasPromo ? 'shop-card__price--sale' : ''}">${product.price} MAD</span>
+          ${hasPromo ? `<span class="shop-card__discount-tag">-${discountPercent}%</span>` : ''}
         </div>
+        ${hasPromo ? `<div class="shop-card__promo-label"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Offre limitée</div>` : ''}
       </div>
     </a>
-  `).join('');
+  `}).join('');
 
-  // Quick add buttons
+  // Quick add buttons — with duplicate check
   grid.querySelectorAll('.shop-card__quick-add').forEach(btn => {
     btn.addEventListener('click', (e) => {
       e.preventDefault();
       e.stopPropagation();
       const id = btn.dataset.id;
+      const existing = isInCart(id, 'M');
+
+      if (existing) {
+        const product = productList.find(p => p.id === id);
+        if (product) {
+          showAlreadyInBagModal(product, 'M', existing.quantity, () => {
+            addToCart(id, 'M', 1);
+          });
+        }
+        return;
+      }
+
       addToCart(id, 'M', 1);
 
       // Visual feedback
       const span = btn.querySelector('span');
       const original = span.textContent;
-      span.textContent = 'Added ✓';
+      span.textContent = 'Ajouté ✓';
       btn.classList.add('added');
       gsap.fromTo(btn, { scale: 0.9 }, { scale: 1, duration: 0.3, ease: 'back.out(2)' });
       setTimeout(() => {
@@ -112,14 +132,14 @@ function renderProducts(productList) {
     });
   });
 
-  // Animate cards in
+  // Animate cards in with blur reveal
   gsap.fromTo(grid.querySelectorAll('.shop-card'),
-    { opacity: 0, y: 40 },
+    { opacity: 0, y: 30, filter: 'blur(10px)' },
     {
-      opacity: 1, y: 0,
+      opacity: 1, y: 0, filter: 'blur(0px)',
       stagger: 0.06,
-      duration: 0.6,
-      ease: 'power2.out',
+      duration: 0.7,
+      ease: 'power3.out',
     }
   );
 }
@@ -148,15 +168,15 @@ function applyFilters() {
   renderProducts(filtered);
 }
 
-// --- Hero animation ---
+// --- Hero animation with blur ---
 gsap.from('.shop-hero__title', {
-  opacity: 0, y: 40, duration: 0.8, delay: 0.2, ease: 'power3.out'
+  opacity: 0, y: 40, filter: 'blur(10px)', duration: 0.9, delay: 0.2, ease: 'power3.out'
 });
 gsap.from('.shop-hero__desc', {
-  opacity: 0, y: 30, duration: 0.7, delay: 0.4, ease: 'power3.out'
+  opacity: 0, y: 30, filter: 'blur(8px)', duration: 0.8, delay: 0.4, ease: 'power3.out'
 });
 gsap.from('.section-tag', {
-  opacity: 0, x: -20, duration: 0.6, delay: 0.1, ease: 'power3.out'
+  opacity: 0, x: -20, filter: 'blur(6px)', duration: 0.7, delay: 0.1, ease: 'power3.out'
 });
 
 // --- Read category from URL ---

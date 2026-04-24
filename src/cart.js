@@ -66,6 +66,78 @@ export function addToCart(productId, size = 'M', quantity = 1) {
   saveCart();
   updateCartUI();
   animateCartBadge();
+  // Show toast notification
+  const product = getProductById(productId);
+  if (product) showCartToast(product, size, quantity);
+}
+
+export function isInCart(productId, size) {
+  return cart.find(item => item.id === productId && item.size === size) || null;
+}
+
+// --- Cart Toast Notification ---
+let toastTimer = null;
+function showCartToast(product, size, quantity) {
+  let toast = document.getElementById('cart-toast');
+  if (!toast) return;
+
+  const img = product.images?.[0] || product.image;
+  toast.querySelector('.cart-toast__image img').src = img;
+  toast.querySelector('.cart-toast__title').textContent = product.name;
+  toast.querySelector('.cart-toast__detail').textContent = `Taille ${size} · Qté ${quantity} · ${product.price * quantity} MAD`;
+
+  // Reset & animate in
+  if (toastTimer) { clearTimeout(toastTimer); gsap.killTweensOf(toast); }
+  const bar = toast.querySelector('.cart-toast__progress-bar');
+  gsap.set(bar, { scaleX: 1 });
+  gsap.to(toast, { top: '16px', duration: 0.5, ease: 'back.out(1.4)' });
+  gsap.to(bar, { scaleX: 0, duration: 4, ease: 'none' });
+
+  toastTimer = setTimeout(() => {
+    gsap.to(toast, { top: '-100%', duration: 0.35, ease: 'power2.in' });
+  }, 4000);
+}
+
+function dismissToast() {
+  const toast = document.getElementById('cart-toast');
+  if (!toast) return;
+  if (toastTimer) clearTimeout(toastTimer);
+  gsap.to(toast, { top: '-100%', duration: 0.3, ease: 'power2.in' });
+}
+
+// --- Already In Bag Modal ---
+export function showAlreadyInBagModal(product, size, existingQty, onConfirm) {
+  let modal = document.getElementById('already-in-bag-modal');
+  if (!modal) return;
+
+  const img = product.images?.[0] || product.image;
+  modal.querySelector('.already-in-bag-modal__product-img img').src = img;
+  modal.querySelector('.already-in-bag-modal__product-name').textContent = product.name;
+  modal.querySelector('.already-in-bag-modal__product-meta').textContent = `Taille ${size} · ${product.price} MAD`;
+  modal.querySelector('.already-in-bag-modal__qty-display').textContent = `×${existingQty} dans le panier`;
+
+  modal.classList.add('active');
+  document.body.style.overflow = 'hidden';
+
+  // Wire up buttons
+  const addBtn = modal.querySelector('.already-in-bag-modal__add-btn');
+  const viewBtn = modal.querySelector('.already-in-bag-modal__view-btn');
+  const cancelBtn = modal.querySelector('.already-in-bag-modal__cancel-btn');
+  const overlay = modal.querySelector('.already-in-bag-modal__overlay');
+
+  function close() {
+    modal.classList.remove('active');
+    document.body.style.overflow = '';
+    addBtn.replaceWith(addBtn.cloneNode(true));
+    viewBtn.replaceWith(viewBtn.cloneNode(true));
+    cancelBtn.replaceWith(cancelBtn.cloneNode(true));
+    overlay.replaceWith(overlay.cloneNode(true));
+  }
+
+  addBtn.addEventListener('click', () => { close(); onConfirm(); });
+  viewBtn.addEventListener('click', () => { close(); toggleCart(); });
+  cancelBtn.addEventListener('click', close);
+  overlay.addEventListener('click', close);
 }
 
 export function removeFromCart(productId, size) {
@@ -240,7 +312,7 @@ export function initCartDrawer() {
     <div class="cart-overlay" id="cart-overlay"></div>
     <aside class="cart-drawer" id="cart-drawer">
       <div class="cart-drawer__header">
-        <h3 class="cart-drawer__title">Your Bag</h3>
+        <h3 class="cart-drawer__title">Votre Panier</h3>
         <span class="cart-drawer__count">${getCartCount()} items</span>
         <button class="cart-drawer__close" id="cart-close-btn" aria-label="Close cart">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -256,8 +328,8 @@ export function initCartDrawer() {
             <line x1="3" y1="6" x2="21" y2="6"></line>
             <path d="M16 10a4 4 0 01-8 0"></path>
           </svg>
-          <p>Your bag is empty</p>
-          <a href="/shop.html" class="btn btn--primary btn--sm">Shop Now</a>
+          <p>Votre panier est vide</p>
+          <a href="/shop.html" class="btn btn--primary btn--sm">Acheter</a>
         </div>
         <div class="cart-items" id="cart-items"></div>
       </div>
@@ -266,18 +338,76 @@ export function initCartDrawer() {
           <span>Subtotal</span>
           <span class="cart-drawer__total" id="cart-total-price">${getCartTotal()} MAD</span>
         </div>
-        <p class="cart-drawer__shipping">Free shipping on orders over 200 MAD</p>
-        <a href="/checkout.html" class="btn btn--primary cart-drawer__checkout-btn">Checkout</a>
-        <a href="/shop.html" class="cart-drawer__continue">Continue Shopping</a>
+        <p class="cart-drawer__shipping">Livraison offerte dès 200 MAD</p>
+        <a href="/checkout.html" class="btn btn--primary cart-drawer__checkout-btn">Passer la Commande</a>
+        <a href="/shop.html" class="cart-drawer__continue">Continuer mes Achats</a>
       </div>
     </aside>
   `;
 
+  // Toast notification
+  const toastHTML = `
+    <div class="cart-toast" id="cart-toast">
+      <div class="cart-toast__progress"><div class="cart-toast__progress-bar"></div></div>
+      <div class="cart-toast__body">
+        <div class="cart-toast__check">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+        </div>
+        <div class="cart-toast__image"><img src="" alt="" /></div>
+        <div class="cart-toast__info">
+          <div class="cart-toast__title"></div>
+          <div class="cart-toast__detail"></div>
+        </div>
+      </div>
+      <div class="cart-toast__actions">
+        <button class="cart-toast__view-btn" id="toast-view-bag">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+          Voir le Panier
+        </button>
+        <button class="cart-toast__continue-btn" id="toast-continue">Continuer</button>
+      </div>
+    </div>
+  `;
+
+  // Already-in-bag modal
+  const modalHTML = `
+    <div class="already-in-bag-modal" id="already-in-bag-modal">
+      <div class="already-in-bag-modal__overlay"></div>
+      <div class="already-in-bag-modal__card">
+        <div class="already-in-bag-modal__accent"></div>
+        <div class="already-in-bag-modal__content">
+          <div class="already-in-bag-modal__icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+          </div>
+          <h3 class="already-in-bag-modal__title">Déjà dans votre Panier</h3>
+          <p class="already-in-bag-modal__desc">Cet article est déjà dans votre panier. Souhaitez-vous en ajouter un autre ?</p>
+          <div class="already-in-bag-modal__product-info">
+            <div class="already-in-bag-modal__product-img"><img src="" alt="" /></div>
+            <div class="already-in-bag-modal__product-details">
+              <div class="already-in-bag-modal__product-name"></div>
+              <div class="already-in-bag-modal__product-meta"></div>
+            </div>
+            <div class="already-in-bag-modal__qty-display"></div>
+          </div>
+          <div class="already-in-bag-modal__actions">
+            <button class="already-in-bag-modal__add-btn">Oui, Ajouter</button>
+            <button class="already-in-bag-modal__view-btn">Voir mon Panier</button>
+            <button class="already-in-bag-modal__cancel-btn">Annuler</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+
   document.body.insertAdjacentHTML('beforeend', drawerHTML);
+  document.body.insertAdjacentHTML('beforeend', toastHTML);
+  document.body.insertAdjacentHTML('beforeend', modalHTML);
 
   // Event listeners
   document.getElementById('cart-close-btn').addEventListener('click', toggleCart);
   document.getElementById('cart-overlay').addEventListener('click', toggleCart);
+  document.getElementById('toast-view-bag').addEventListener('click', () => { dismissToast(); toggleCart(); });
+  document.getElementById('toast-continue').addEventListener('click', dismissToast);
 
   // Cart button(s)
   document.querySelectorAll('#cart-btn, .nav__cart').forEach(btn => {

@@ -7,11 +7,13 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 import { products, getProductById } from './data.js';
-import { addToCart, initCartDrawer } from './cart.js';
+import { addToCart, initCartDrawer, isInCart, showAlreadyInBagModal } from './cart.js';
 import { initAuth } from './auth.js';
+
 import './analytics.js';
 
 initAuth();
+
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -102,17 +104,48 @@ function populatePage() {
   document.getElementById('pdp-review-count').textContent = `${product.rating} (${product.reviews} reviews)`;
 
   // Price
-  document.getElementById('pdp-price').textContent = `${product.price} MAD`;
+  const hasPromo = product.originalPrice && product.originalPrice > product.price;
+  const priceEl = document.getElementById('pdp-price');
+  priceEl.textContent = `${product.price} MAD`;
+  if (hasPromo) priceEl.classList.add('pdp__price--sale');
+
   const oldPrice = document.getElementById('pdp-price-old');
   const savedEl = document.getElementById('pdp-price-saved');
-  if (product.originalPrice) {
+  if (hasPromo) {
     oldPrice.textContent = `${product.originalPrice} MAD`;
     oldPrice.style.display = 'inline';
     const savings = product.originalPrice - product.price;
+    const discountPercent = Math.round((savings / product.originalPrice) * 100);
     if (savedEl && savings > 0) {
       savedEl.textContent = `SAVE ${savings} MAD`;
       savedEl.style.display = 'inline-block';
     }
+    // Discount badge
+    const priceRow = document.getElementById('pdp-price-row');
+    const badge = document.createElement('span');
+    badge.className = 'pdp__discount-badge';
+    badge.innerHTML = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> -${discountPercent}% OFF`;
+    priceRow.appendChild(badge);
+
+    // Urgency bar
+    const urgencyBar = document.createElement('div');
+    urgencyBar.className = 'pdp__urgency-bar';
+    urgencyBar.innerHTML = `
+      <div class="pdp__urgency-icon">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      </div>
+      <div class="pdp__urgency-content">
+        <div class="pdp__urgency-text">Dépêchez-vous ! La promo se termine bientôt</div>
+        <div class="pdp__urgency-subtext">Était ${product.originalPrice} MAD — Économisez ${savings} MAD aujourd'hui</div>
+      </div>
+      <div class="pdp__urgency-countdown" id="pdp-countdown">
+        <div class="pdp__countdown-unit"><span class="pdp__countdown-num" id="cd-hrs">00</span><span class="pdp__countdown-label">Hrs</span></div>
+        <div class="pdp__countdown-unit"><span class="pdp__countdown-num" id="cd-min">00</span><span class="pdp__countdown-label">Min</span></div>
+        <div class="pdp__countdown-unit"><span class="pdp__countdown-num" id="cd-sec">00</span><span class="pdp__countdown-label">Sec</span></div>
+      </div>
+    `;
+    priceRow.appendChild(urgencyBar);
+    startCountdown();
   } else {
     oldPrice.style.display = 'none';
     if (savedEl) savedEl.style.display = 'none';
@@ -176,20 +209,55 @@ document.getElementById('qty-increase').addEventListener('click', () => {
   updateShippingProgress();
 });
 
-// --- Add to bag ---
-document.getElementById('pdp-add-btn').addEventListener('click', () => {
-  addToCart(product.id, selectedSize, quantity);
+// --- Countdown timer for urgency ---
+function startCountdown() {
+  // Set end to midnight tonight
+  function tick() {
+    const now = new Date();
+    const end = new Date(now);
+    end.setHours(23, 59, 59, 999);
+    const diff = Math.max(0, end - now);
+    const h = Math.floor(diff / 3600000);
+    const m = Math.floor((diff % 3600000) / 60000);
+    const s = Math.floor((diff % 60000) / 1000);
+    const hEl = document.getElementById('cd-hrs');
+    const mEl = document.getElementById('cd-min');
+    const sEl = document.getElementById('cd-sec');
+    if (hEl) hEl.textContent = String(h).padStart(2, '0');
+    if (mEl) mEl.textContent = String(m).padStart(2, '0');
+    if (sEl) sEl.textContent = String(s).padStart(2, '0');
+  }
+  tick();
+  setInterval(tick, 1000);
+}
 
+// --- Add to bag (with duplicate check) ---
+document.getElementById('pdp-add-btn').addEventListener('click', () => {
+  const existing = isInCart(product.id, selectedSize);
+
+  if (existing) {
+    showAlreadyInBagModal(product, selectedSize, existing.quantity, () => {
+      addToCart(product.id, selectedSize, quantity);
+      showAddedFeedback();
+    });
+    return;
+  }
+
+  addToCart(product.id, selectedSize, quantity);
+  showAddedFeedback();
+});
+
+function showAddedFeedback() {
   const btn = document.getElementById('pdp-add-btn');
-  btn.innerHTML = 'Added to Bag ✓';
+  btn.innerHTML = 'Ajouté au Panier ✓';
   btn.classList.add('added');
   gsap.fromTo(btn, { scale: 0.95 }, { scale: 1, duration: 0.3, ease: 'back.out(2)' });
 
   setTimeout(() => {
-    btn.innerHTML = `Add to Bag — <span id="pdp-add-price">${product.price * quantity} MAD</span>`;
+    btn.innerHTML = `Ajouter au Panier — <span id="pdp-add-price">${product.price * quantity} MAD</span>`;
     btn.classList.remove('added');
   }, 2000);
-});
+}
 
 // --- Accordions ---
 document.querySelectorAll('.pdp__accordion-trigger').forEach(trigger => {
@@ -295,16 +363,25 @@ function renderRelated() {
 function renderBundle() {
   const bundleItems = document.getElementById('bundle-items');
   const bundleSummary = document.getElementById('bundle-summary');
+  const bundleCard = document.getElementById('bundle-card');
   if (!bundleItems || !bundleSummary) return;
 
-  // Pick a complementary product (different category preferred)
   const complementary = products.find(p => p.id !== product.id && p.category !== product.category)
     || products.find(p => p.id !== product.id);
   if (!complementary) return;
 
   const bundleTotal = product.price + complementary.price;
-  const bundleDiscount = Math.round(bundleTotal * 0.1); // 10% bundle discount
+  const bundleDiscount = Math.round(bundleTotal * 0.1);
   const bundleFinal = bundleTotal - bundleDiscount;
+  const bundleDiscountPercent = Math.round((bundleDiscount / bundleTotal) * 100);
+
+  // Add ribbon
+  if (bundleCard) {
+    const ribbon = document.createElement('div');
+    ribbon.className = 'upsell-bundle__ribbon';
+    ribbon.textContent = `SAVE ${bundleDiscountPercent}%`;
+    bundleCard.appendChild(ribbon);
+  }
 
   bundleItems.innerHTML = `
     <a href="/product.html?id=${product.id}" class="upsell-bundle__product">
@@ -336,26 +413,24 @@ function renderBundle() {
         <span class="upsell-bundle__total-old">${bundleTotal} MAD</span>
       </div>
     </div>
-    <span class="upsell-bundle__savings">SAVE ${bundleDiscount} MAD</span>
+    <span class="upsell-bundle__savings">ÉCONOMISEZ ${bundleDiscount} MAD · ${bundleDiscountPercent}% DE RÉDUCTION</span>
     <button class="upsell-bundle__add-btn" id="bundle-add-btn">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
-      Add Both to Bag
+      Ajouter les Deux
     </button>
   `;
 
-  // Bundle add-to-bag
   document.getElementById('bundle-add-btn').addEventListener('click', () => {
     addToCart(product.id, selectedSize, 1);
     addToCart(complementary.id, complementary.sizes[Math.floor(complementary.sizes.length / 2)], 1);
     const btn = document.getElementById('bundle-add-btn');
-    btn.innerHTML = 'Added Both ✓';
+    btn.innerHTML = 'Les Deux Ajoutés ✓';
     gsap.fromTo(btn, { scale: 0.95 }, { scale: 1, duration: 0.3, ease: 'back.out(2)' });
     setTimeout(() => {
-      btn.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg> Add Both to Bag`;
+      btn.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg> Ajouter les Deux`;
     }, 2000);
   });
 
-  // Animate bundle
   gsap.from('#upsell-bundle', {
     opacity: 0, y: 30, duration: 0.7,
     scrollTrigger: { trigger: '#upsell-bundle', start: 'top 85%' }
@@ -386,41 +461,58 @@ function renderAddons() {
   const track = document.getElementById('addon-track');
   if (!track) return;
 
-  // Pick 4 products from different categories
   const addons = products
     .filter(p => p.id !== product.id)
     .sort(() => Math.random() - 0.5)
     .slice(0, 5);
 
-  track.innerHTML = addons.map(p => `
+  track.innerHTML = addons.map(p => {
+    const hasPromo = p.originalPrice && p.originalPrice > p.price;
+    return `
     <div class="addon-card">
       <a href="/product.html?id=${p.id}" class="addon-card__image">
         <img src="${p.images[0]}" alt="${p.name}" loading="lazy" />
       </a>
       <div class="addon-card__info">
         <div class="addon-card__name">${p.name}</div>
-        <div class="addon-card__price">${p.price} MAD</div>
-        <button class="addon-card__add" data-id="${p.id}" data-size="${p.sizes[Math.floor(p.sizes.length / 2)]}">+ Add to Bag</button>
+        <div class="addon-card__price">
+          ${hasPromo ? `<span style="text-decoration:line-through;color:var(--text-dim);font-size:0.75rem;margin-right:6px">${p.originalPrice} MAD</span>` : ''}
+          <span ${hasPromo ? 'style="color:var(--accent);font-weight:600"' : ''}>${p.price} MAD</span>
+        </div>
+        <button class="addon-card__add" data-id="${p.id}" data-size="${p.sizes[Math.floor(p.sizes.length / 2)]}">+ Ajouter</button>
       </div>
     </div>
-  `).join('');
+  `}).join('');
 
-  // Addon add-to-bag
+  // Addon add-to-bag with duplicate check
   track.querySelectorAll('.addon-card__add').forEach(btn => {
     btn.addEventListener('click', (e) => {
       e.preventDefault();
-      addToCart(btn.dataset.id, btn.dataset.size, 1);
-      btn.textContent = 'Added ✓';
+      const addonId = btn.dataset.id;
+      const addonSize = btn.dataset.size;
+      const existing = isInCart(addonId, addonSize);
+
+      if (existing) {
+        const addonProduct = products.find(pp => pp.id === addonId);
+        if (addonProduct) {
+          showAlreadyInBagModal(addonProduct, addonSize, existing.quantity, () => {
+            addToCart(addonId, addonSize, 1);
+          });
+        }
+        return;
+      }
+
+      addToCart(addonId, addonSize, 1);
+      btn.textContent = 'Ajouté ✓';
       btn.classList.add('added');
       gsap.fromTo(btn, { scale: 0.9 }, { scale: 1, duration: 0.25, ease: 'back.out(2)' });
       setTimeout(() => {
-        btn.textContent = '+ Add to Bag';
+        btn.textContent = '+ Ajouter';
         btn.classList.remove('added');
       }, 1800);
     });
   });
 
-  // Animate addons
   gsap.from('.addon-card', {
     opacity: 0, y: 20, stagger: 0.08, duration: 0.6,
     scrollTrigger: { trigger: '#upsell-addons', start: 'top 80%' }

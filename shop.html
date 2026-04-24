@@ -1,14 +1,31 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Shop — Herabella</title>
-  <meta name="description" content="Browse our curated collection of luxury pyjamas. Silk, satin, cotton, linen and cashmere — handcrafted for the perfect night's rest." />
+  <title>Boutique — Herabella</title>
+  <meta name="description" content="Parcourez notre collection de pyjamas de luxe. Soie, satin, coton, lin et cachemire — confectionnés à la main pour le repos parfait." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/src/style.css" />
+  <!-- Meta Pixel Code -->
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '1694809945005887');
+  fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=1694809945005887&ev=PageView&noscript=1"
+  /></noscript>
+  <!-- End Meta Pixel Code -->
 </head>
 <body>
   <!-- Navigation -->
@@ -16,9 +33,9 @@
     <div class="nav__inner">
       <a href="/" class="nav__logo">HERABELLA</a>
       <div class="nav__links">
-        <a href="/shop.html" class="nav__link nav__link--active">Shop</a>
-        <a href="/#story" class="nav__link">Our Story</a>
-        <a href="/#testimonials" class="nav__link">Reviews</a>
+        <a href="/shop.html" class="nav__link nav__link--active">Boutique</a>
+        <a href="/#story" class="nav__link">Notre Histoire</a>
+        <a href="/#testimonials" class="nav__link">Avis</a>
         <a href="/#contact" class="nav__link">Contact</a>
       </div>
       <div class="nav__actions">
@@ -46,18 +63,18 @@
 
   <!-- Mobile Menu -->
   <div class="mobile-menu" id="mobile-menu">
-    <a href="/shop.html" class="mobile-menu__link">Shop</a>
-    <a href="/#story" class="mobile-menu__link">Our Story</a>
-    <a href="/#testimonials" class="mobile-menu__link">Reviews</a>
+    <a href="/shop.html" class="mobile-menu__link">Boutique</a>
+    <a href="/#story" class="mobile-menu__link">Notre Histoire</a>
+    <a href="/#testimonials" class="mobile-menu__link">Avis</a>
     <a href="/#contact" class="mobile-menu__link">Contact</a>
   </div>
 
   <!-- Shop Header -->
   <section class="shop-hero" id="shop-hero">
     <div class="shop-hero__inner">
-      <span class="section-tag">THE COLLECTION</span>
-      <h1 class="shop-hero__title">Our<br><em>Collection</em></h1>
-      <p class="shop-hero__desc">Each piece is designed to transform your nighttime ritual into an experience of pure indulgence. Browse our curated selection of luxury sleepwear.</p>
+      <span class="section-tag">LA COLLECTION</span>
+      <h1 class="shop-hero__title">Notre<br><em>Collection</em></h1>
+      <p class="shop-hero__desc">Chaque pièce est conçue pour transformer votre rituel nocturne en une expérience de pur plaisir. Parcourez notre sélection de vêtements de nuit de luxe.</p>
     </div>
   </section>
 
@@ -65,22 +82,22 @@
   <section class="shop-controls" id="shop-controls">
     <div class="shop-controls__inner">
       <div class="shop-filters" id="shop-filters">
-        <button class="shop-filter active" data-category="All">All</button>
-        <button class="shop-filter" data-category="Silk">Silk</button>
+        <button class="shop-filter active" data-category="All">Tout</button>
+        <button class="shop-filter" data-category="Silk">Soie</button>
         <button class="shop-filter" data-category="Satin">Satin</button>
-        <button class="shop-filter" data-category="Cotton">Cotton</button>
-        <button class="shop-filter" data-category="Linen">Linen</button>
-        <button class="shop-filter" data-category="Bamboo">Bamboo</button>
-        <button class="shop-filter" data-category="Cashmere">Cashmere</button>
+        <button class="shop-filter" data-category="Cotton">Coton</button>
+        <button class="shop-filter" data-category="Linen">Lin</button>
+        <button class="shop-filter" data-category="Bamboo">Bambou</button>
+        <button class="shop-filter" data-category="Cashmere">Cachemire</button>
       </div>
       <div class="shop-sort">
-        <label class="shop-sort__label" for="sort-select">Sort by</label>
+        <label class="shop-sort__label" for="sort-select">Trier par</label>
         <div class="shop-sort__select-wrap">
           <select class="shop-sort__select" id="sort-select">
-            <option value="featured">Featured</option>
-            <option value="price-low">Price: Low to High</option>
-            <option value="price-high">Price: High to Low</option>
-            <option value="rating">Highest Rated</option>
+            <option value="featured">En vedette</option>
+            <option value="price-low">Prix : croissant</option>
+            <option value="price-high">Prix : décroissant</option>
+            <option value="rating">Mieux notés</option>
           </select>
           <svg class="shop-sort__icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <polyline points="6 9 12 15 18 9"></polyline>
@@ -96,7 +113,7 @@
       <!-- Products injected by JS -->
     </div>
     <div class="shop-empty" id="shop-empty" style="display: none;">
-      <p>No products found in this category.</p>
+      <p>Aucun produit trouvé dans cette catégorie.</p>
     </div>
   </section>
 
@@ -106,33 +123,33 @@
       <div class="footer__top">
         <div class="footer__brand">
           <a href="/" class="footer__logo">HERABELLA</a>
-          <p class="footer__tagline">Luxury You Sleep In</p>
+          <p class="footer__tagline">Le Luxe que Vous Portez pour Dormir</p>
         </div>
         <div class="footer__columns">
           <div class="footer__col">
-            <h4 class="footer__col-title">Shop</h4>
-            <a href="/shop.html" class="footer__link">All Products</a>
-            <a href="/shop.html" class="footer__link">Silk Collection</a>
-            <a href="/shop.html" class="footer__link">Cotton Collection</a>
-            <a href="/shop.html" class="footer__link">Linen Collection</a>
+            <h4 class="footer__col-title">Boutique</h4>
+            <a href="/shop.html" class="footer__link">Tous les Produits</a>
+            <a href="/shop.html" class="footer__link">Collection Soie</a>
+            <a href="/shop.html" class="footer__link">Collection Coton</a>
+            <a href="/shop.html" class="footer__link">Collection Lin</a>
           </div>
           <div class="footer__col">
-            <h4 class="footer__col-title">Company</h4>
-            <a href="/#story" class="footer__link">About Us</a>
-            <a href="#" class="footer__link">Sustainability</a>
-            <a href="#" class="footer__link">Careers</a>
+            <h4 class="footer__col-title">Entreprise</h4>
+            <a href="/#story" class="footer__link">À Propos</a>
+            <a href="#" class="footer__link">Durabilité</a>
+            <a href="#" class="footer__link">Carrières</a>
           </div>
           <div class="footer__col">
-            <h4 class="footer__col-title">Support</h4>
+            <h4 class="footer__col-title">Aide</h4>
             <a href="#" class="footer__link">FAQ</a>
-            <a href="#" class="footer__link">Shipping</a>
-            <a href="#" class="footer__link">Returns</a>
-            <a href="#" class="footer__link">Size Guide</a>
+            <a href="#" class="footer__link">Livraison</a>
+            <a href="#" class="footer__link">Retours</a>
+            <a href="#" class="footer__link">Guide des Tailles</a>
           </div>
         </div>
       </div>
       <div class="footer__bottom">
-        <p class="footer__copy">&copy; 2024 HERABELLA. All rights reserved.</p>
+        <p class="footer__copy">&copy; 2024 HERABELLA. Tous droits réservés.</p>
         <div class="footer__socials">
           <a href="#" class="footer__social" aria-label="Instagram">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
