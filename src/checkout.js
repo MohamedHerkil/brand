@@ -512,7 +512,7 @@ async function placeOrder() {
 
       // WhatsApp 3-second Popup Modal
       setTimeout(() => {
-        const waPhone = '212631123578';
+        const waPhone = '212657365555';
         const waMsg = `Bonjour, je viens de passer une commande sur Herabella.\n\n` +
           `📦 Réf: *${orderId}*\n` +
           `👤 Nom: ${first} ${last}\n` +
