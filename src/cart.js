@@ -185,7 +185,7 @@ function renderCartDrawer() {
               <span class="cart-item__qty-value">${item.quantity}</span>
               <button class="cart-item__qty-btn" data-action="increase" aria-label="Increase quantity">+</button>
             </div>
-            <span class="cart-item__price">$${product.price * item.quantity}</span>
+            <span class="cart-item__price">${product.price * item.quantity} MAD</span>
           </div>
         </div>
         <button class="cart-item__remove" data-action="remove" aria-label="Remove item">
@@ -199,7 +199,7 @@ function renderCartDrawer() {
   }).join('');
 
   if (totalEl) {
-    totalEl.textContent = `$${getCartTotal()}`;
+    totalEl.textContent = `${getCartTotal()} MAD`;
   }
 
   // Attach event listeners
@@ -264,9 +264,9 @@ export function initCartDrawer() {
       <div class="cart-drawer__footer" id="cart-footer" style="display: ${cart.length > 0 ? 'block' : 'none'};">
         <div class="cart-drawer__subtotal">
           <span>Subtotal</span>
-          <span class="cart-drawer__total" id="cart-total-price">$${getCartTotal()}</span>
+          <span class="cart-drawer__total" id="cart-total-price">${getCartTotal()} MAD</span>
         </div>
-        <p class="cart-drawer__shipping">Free shipping on orders over $200</p>
+        <p class="cart-drawer__shipping">Free shipping on orders over 200 MAD</p>
         <a href="/checkout.html" class="btn btn--primary cart-drawer__checkout-btn">Checkout</a>
         <a href="/shop.html" class="cart-drawer__continue">Continue Shopping</a>
       </div>

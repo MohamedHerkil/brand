@@ -124,8 +124,8 @@ function renderProductCard(product) {
         </div>
         <h3 class="shop-card__name">${product.name}</h3>
         <div class="shop-card__price-row">
-          ${product.originalPrice ? `<span class="shop-card__price-old">$${product.originalPrice}</span>` : ''}
-          <span class="shop-card__price">$${product.price}</span>
+          ${product.originalPrice ? `<span class="shop-card__price-old">${product.originalPrice} MAD</span>` : ''}
+          <span class="shop-card__price">${product.price} MAD</span>
         </div>
       </div>
     </a>

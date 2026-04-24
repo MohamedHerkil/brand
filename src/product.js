@@ -102,15 +102,15 @@ function populatePage() {
   document.getElementById('pdp-review-count').textContent = `${product.rating} (${product.reviews} reviews)`;
 
   // Price
-  document.getElementById('pdp-price').textContent = `$${product.price}`;
+  document.getElementById('pdp-price').textContent = `${product.price} MAD`;
   const oldPrice = document.getElementById('pdp-price-old');
   const savedEl = document.getElementById('pdp-price-saved');
   if (product.originalPrice) {
-    oldPrice.textContent = `$${product.originalPrice}`;
+    oldPrice.textContent = `${product.originalPrice} MAD`;
     oldPrice.style.display = 'inline';
     const savings = product.originalPrice - product.price;
     if (savedEl && savings > 0) {
-      savedEl.textContent = `SAVE $${savings}`;
+      savedEl.textContent = `SAVE ${savings} MAD`;
       savedEl.style.display = 'inline-block';
     }
   } else {
@@ -146,7 +146,7 @@ function populatePage() {
 }
 
 function updateAddButtonPrice() {
-  document.getElementById('pdp-add-price').textContent = `$${product.price * quantity}`;
+  document.getElementById('pdp-add-price').textContent = `${product.price * quantity} MAD`;
 }
 
 // --- Size selector ---
@@ -186,7 +186,7 @@ document.getElementById('pdp-add-btn').addEventListener('click', () => {
   gsap.fromTo(btn, { scale: 0.95 }, { scale: 1, duration: 0.3, ease: 'back.out(2)' });
 
   setTimeout(() => {
-    btn.innerHTML = `Add to Bag — <span id="pdp-add-price">$${product.price * quantity}</span>`;
+    btn.innerHTML = `Add to Bag — <span id="pdp-add-price">${product.price * quantity} MAD</span>`;
     btn.classList.remove('added');
   }, 2000);
 });
@@ -270,8 +270,8 @@ function renderRelated() {
         </div>
         <h3 class="shop-card__name">${p.name}</h3>
         <div class="shop-card__price-row">
-          ${p.originalPrice ? `<span class="shop-card__price-old">$${p.originalPrice}</span>` : ''}
-          <span class="shop-card__price">$${p.price}</span>
+          ${p.originalPrice ? `<span class="shop-card__price-old">${p.originalPrice} MAD</span>` : ''}
+          <span class="shop-card__price">${p.price} MAD</span>
         </div>
       </div>
     </a>
@@ -313,7 +313,7 @@ function renderBundle() {
       </div>
       <div>
         <div class="upsell-bundle__product-name">${product.name}</div>
-        <div class="upsell-bundle__product-price">$${product.price}</div>
+        <div class="upsell-bundle__product-price">${product.price} MAD</div>
       </div>
     </a>
     <div class="upsell-bundle__plus">+</div>
@@ -323,7 +323,7 @@ function renderBundle() {
       </div>
       <div>
         <div class="upsell-bundle__product-name">${complementary.name}</div>
-        <div class="upsell-bundle__product-price">$${complementary.price}</div>
+        <div class="upsell-bundle__product-price">${complementary.price} MAD</div>
       </div>
     </a>
   `;
@@ -332,11 +332,11 @@ function renderBundle() {
     <div class="upsell-bundle__total">
       <div class="upsell-bundle__total-label">Bundle Price</div>
       <div>
-        <span class="upsell-bundle__total-price">$${bundleFinal}</span>
-        <span class="upsell-bundle__total-old">$${bundleTotal}</span>
+        <span class="upsell-bundle__total-price">${bundleFinal} MAD</span>
+        <span class="upsell-bundle__total-old">${bundleTotal} MAD</span>
       </div>
     </div>
-    <span class="upsell-bundle__savings">SAVE $${bundleDiscount}</span>
+    <span class="upsell-bundle__savings">SAVE ${bundleDiscount} MAD</span>
     <button class="upsell-bundle__add-btn" id="bundle-add-btn">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
       Add Both to Bag
@@ -376,7 +376,7 @@ function updateShippingProgress() {
   if (remaining <= 0) {
     msgEl.innerHTML = `🎉 You've unlocked <strong>FREE shipping!</strong>`;
   } else {
-    msgEl.innerHTML = `Add <strong>$${remaining}</strong> more for <strong>FREE shipping</strong>`;
+    msgEl.innerHTML = `Add <strong>${remaining} MAD</strong> more for <strong>FREE shipping</strong>`;
   }
   fillEl.style.width = `${percent}%`;
 }
@@ -399,7 +399,7 @@ function renderAddons() {
       </a>
       <div class="addon-card__info">
         <div class="addon-card__name">${p.name}</div>
-        <div class="addon-card__price">$${p.price}</div>
+        <div class="addon-card__price">${p.price} MAD</div>
         <button class="addon-card__add" data-id="${p.id}" data-size="${p.sizes[Math.floor(p.sizes.length / 2)]}">+ Add to Bag</button>
       </div>
     </div>
