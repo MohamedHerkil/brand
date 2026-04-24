@@ -50,15 +50,15 @@ VALUES
   4.6, 56, 'Sale', '100% Cotton', 'Machine wash cold, tumble dry low'),
 
 ('leopard-print-satin-set', 'Leopard Print Satin Set', 'Satin', 130, NULL, '/images/g.png',
-  ARRAY['/images/g.png'],
+  ARRAY['/images/g.png', '/images/j.png'],
   'Leopard', '#c59b6d',
   'Unleash your wild side with our luxurious leopard print satin short set. Glossy, smooth, and incredibly comfortable.',
   ARRAY['Silky Smooth Finish', 'Leopard Print', 'Black Piping Details', 'Comfortable Fit'],
   ARRAY['S', 'M', 'L', 'XL'],
   4.9, 142, 'Trending', '95% Polyester, 5% Spandex', 'Hand wash recommended'),
 
-('lavender-botanicals-pant-set', 'Lavender Botanicals Pant Set', 'Cotton', 115, NULL, '/images/j.png',
-  ARRAY['/images/j.png', '/images/l.png'],
+('lavender-botanicals-pant-set', 'Lavender Botanicals Pant Set', 'Cotton', 115, NULL, '/images/l.png',
+  ARRAY['/images/l.png'],
   'White/Lavender', '#e6e6fa',
   'Breathe in the calm with this delicate lavender botanical print. Designed with long pants and short sleeves for the perfect transitional weather set.',
   ARRAY['Botanical Print', 'Soft Cotton Weave', 'Relaxed Trousers', 'Chest Pocket'],
