@@ -547,7 +547,7 @@ async function placeOrder() {
           modalClose.addEventListener('click', closeModal);
           modalBtn.addEventListener('click', closeModal); // close modal when they click the link
         }
-      }, 3000);
+      }, 1000);
     }
   });
 }
