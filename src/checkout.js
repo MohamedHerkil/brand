@@ -512,19 +512,30 @@ async function placeOrder() {
     }
   });
 
-  // Auto-open WhatsApp for the customer
-  const waPhone = '212631123578';
-  const waMsg = `Bonjour, je viens de passer une commande sur Herabella.\n\n` +
-    `📦 Réf: *${orderId}*\n` +
-    `👤 Nom: ${first} ${last}\n` +
-    `📞 Tél: ${phone}\n` +
-    `📍 Ville: ${city}\n\n` +
-    `💰 Total: *${total} MAD*\n\n` +
-    `Merci de confirmer ma commande.`;
-  
-  const waUrl = `https://api.whatsapp.com/send/?phone=${waPhone}&text=${encodeURIComponent(waMsg)}&type=phone_number&app_absent=0`;
-  // Open in new tab (happens concurrently with the fade out animation)
-  window.open(waUrl, '_blank', 'noopener,noreferrer');
+  // Background Automated WhatsApp via CallMeBot
+  // Get API key and phone from environment variables (see instructions below)
+  const botPhone = import.meta.env.VITE_CALLMEBOT_PHONE;
+  const botApiKey = import.meta.env.VITE_CALLMEBOT_APIKEY;
+
+  if (botPhone && botApiKey) {
+    const waMsg = `🛍️ *Nouvelle Commande !*\n\n` +
+      `📦 Réf: *${orderId}*\n` +
+      `👤 Nom: ${first} ${last}\n` +
+      `📞 Tél: ${phone}\n` +
+      `📍 Ville: ${city}\n\n` +
+      `💰 Total: *${total} MAD*`;
+    
+    // CallMeBot requires URL encoding
+    const encodedMsg = encodeURIComponent(waMsg);
+    const url = `https://api.callmebot.com/whatsapp.php?phone=${botPhone}&text=${encodedMsg}&apikey=${botApiKey}`;
+    
+    // Send request in the background. no-cors avoids frontend cross-origin blocks.
+    fetch(url, { mode: 'no-cors' })
+      .then(() => console.log('Background WhatsApp sent successfully'))
+      .catch(e => console.error('Background WhatsApp failed:', e));
+  } else {
+    console.log('CallMeBot credentials missing. Background WhatsApp not sent.');
+  }
 }
 
 // ============================================
