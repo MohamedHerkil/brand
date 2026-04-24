@@ -453,77 +453,78 @@ async function placeOrder() {
 
   if (orderError) {
     console.error('Order save error:', orderError.message, orderError);
-  } else {
-    console.log('Order saved successfully:', orderId);
-    
-    // Auto-open WhatsApp for the customer
-    const waPhone = '212631123578';
-    const waMsg = `Bonjour, je viens de passer une commande sur Herabella.\n\n` +
-      `📦 Réf: *${orderId}*\n` +
-      `👤 Nom: ${first} ${last}\n` +
-      `📞 Tél: ${phone}\n` +
-      `📍 Ville: ${city}\n\n` +
-      `💰 Total: *${total} MAD*\n\n` +
-      `Merci de confirmer ma commande.`;
-    
-    const waUrl = `https://api.whatsapp.com/send/?phone=${waPhone}&text=${encodeURIComponent(waMsg)}&type=phone_number&app_absent=0`;
-    // Open in new tab (might be blocked by popup blocker, but usually allowed after a click event)
-    window.open(waUrl, '_blank', 'noopener,noreferrer');
+    btn.disabled = false;
+    btn.innerHTML = 'Confirmer la commande';
+    return;
   }
 
-  // Show success after brief delay for UX feel
-  setTimeout(() => {
-    const stepper = document.getElementById('checkout-stepper');
+  console.log('Order saved successfully:', orderId);
+    
+  // Show success immediately (no delay)
+  const stepper = document.getElementById('checkout-stepper');
 
-    gsap.to([...panels, stepper], {
-      opacity: 0, y: -20, duration: 0.3, ease: 'power2.in',
-      onComplete: () => {
-        panels.forEach(p => p.style.display = 'none');
-        stepper.style.display = 'none';
-        summaryEl.style.display = 'none';
+  gsap.to([...panels, stepper], {
+    opacity: 0, y: -20, duration: 0.3, ease: 'power2.in',
+    onComplete: () => {
+      panels.forEach(p => p.style.display = 'none');
+      stepper.style.display = 'none';
+      summaryEl.style.display = 'none';
 
-        // Populate success data
-        document.getElementById('success-phone').textContent = phone;
-        document.getElementById('success-order-id').textContent = '#' + orderId;
+      // Populate success data
+      document.getElementById('success-phone').textContent = phone;
+      document.getElementById('success-order-id').textContent = '#' + orderId;
 
-        // Estimated delivery date
-        const isExpress = selectedShipping === 'express';
-        const deliveryDays = isExpress ? 2 : 5;
-        const deliveryDate = new Date();
-        deliveryDate.setDate(deliveryDate.getDate() + deliveryDays);
-        const options = { weekday: 'long', day: 'numeric', month: 'long' };
-        const deliveryEl = document.getElementById('success-delivery');
-        if (deliveryEl) {
-          deliveryEl.textContent = deliveryDate.toLocaleDateString('fr-FR', options);
-        }
-
-        successEl.style.display = 'flex';
-        launchConfetti();
-
-        const badge = successEl.querySelector('.checkout__success-badge');
-        gsap.fromTo(badge,
-          { scale: 0, rotation: -180 },
-          { scale: 1, rotation: 0, duration: 0.7, ease: 'back.out(1.5)', delay: 0.1 }
-        );
-
-        const elements = successEl.querySelectorAll(
-          '.checkout__success-tag, .checkout__success-title, .checkout__success-desc, .checkout__success-cards, .checkout__success-order-badge, .checkout__success-divider, .checkout__success-actions'
-        );
-        gsap.fromTo(elements,
-          { opacity: 0, y: 24 },
-          { opacity: 1, y: 0, stagger: 0.08, duration: 0.5, ease: 'power3.out', delay: 0.4 }
-        );
-
-        const cards = successEl.querySelectorAll('.checkout__success-card');
-        gsap.fromTo(cards,
-          { opacity: 0, y: 16, scale: 0.95 },
-          { opacity: 1, y: 0, scale: 1, stagger: 0.1, duration: 0.4, ease: 'power2.out', delay: 0.7 }
-        );
-
-        localStorage.removeItem('herabella-cart');
+      // Estimated delivery date
+      const isExpress = selectedShipping === 'express';
+      const deliveryDays = isExpress ? 2 : 5;
+      const deliveryDate = new Date();
+      deliveryDate.setDate(deliveryDate.getDate() + deliveryDays);
+      const options = { weekday: 'long', day: 'numeric', month: 'long' };
+      const deliveryEl = document.getElementById('success-delivery');
+      if (deliveryEl) {
+        deliveryEl.textContent = deliveryDate.toLocaleDateString('fr-FR', options);
       }
-    });
-  }, 1500);
+
+      successEl.style.display = 'flex';
+      launchConfetti();
+
+      const badge = successEl.querySelector('.checkout__success-badge');
+      gsap.fromTo(badge,
+        { scale: 0, rotation: -180 },
+        { scale: 1, rotation: 0, duration: 0.7, ease: 'back.out(1.5)', delay: 0.1 }
+      );
+
+      const elements = successEl.querySelectorAll(
+        '.checkout__success-tag, .checkout__success-title, .checkout__success-desc, .checkout__success-cards, .checkout__success-order-badge, .checkout__success-divider, .checkout__success-actions'
+      );
+      gsap.fromTo(elements,
+        { opacity: 0, y: 24 },
+        { opacity: 1, y: 0, stagger: 0.08, duration: 0.5, ease: 'power3.out', delay: 0.4 }
+      );
+
+      const cards = successEl.querySelectorAll('.checkout__success-card');
+      gsap.fromTo(cards,
+        { opacity: 0, y: 16, scale: 0.95 },
+        { opacity: 1, y: 0, scale: 1, stagger: 0.1, duration: 0.4, ease: 'power2.out', delay: 0.7 }
+      );
+
+      localStorage.removeItem('herabella-cart');
+    }
+  });
+
+  // Auto-open WhatsApp for the customer
+  const waPhone = '212631123578';
+  const waMsg = `Bonjour, je viens de passer une commande sur Herabella.\n\n` +
+    `📦 Réf: *${orderId}*\n` +
+    `👤 Nom: ${first} ${last}\n` +
+    `📞 Tél: ${phone}\n` +
+    `📍 Ville: ${city}\n\n` +
+    `💰 Total: *${total} MAD*\n\n` +
+    `Merci de confirmer ma commande.`;
+  
+  const waUrl = `https://api.whatsapp.com/send/?phone=${waPhone}&text=${encodeURIComponent(waMsg)}&type=phone_number&app_absent=0`;
+  // Open in new tab (happens concurrently with the fade out animation)
+  window.open(waUrl, '_blank', 'noopener,noreferrer');
 }
 
 // ============================================
