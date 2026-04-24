@@ -510,7 +510,7 @@ async function placeOrder() {
 
       localStorage.removeItem('herabella-cart');
 
-      // WhatsApp 6-second Popup Modal
+      // WhatsApp 3-second Popup Modal
       setTimeout(() => {
         const waPhone = '212631123578';
         const waMsg = `Bonjour, je viens de passer une commande sur Herabella.\n\n` +
@@ -530,6 +530,7 @@ async function placeOrder() {
         if (modal && modalBtn && modalClose) {
           modalBtn.href = waUrl;
           modal.style.display = 'flex';
+          modal.style.pointerEvents = 'auto';
           
           gsap.to(modal, { opacity: 1, duration: 0.3, ease: 'power2.out' });
           gsap.to(modal.querySelector('.checkout__wa-modal'), { 
@@ -538,6 +539,7 @@ async function placeOrder() {
 
           // Close handlers
           const closeModal = () => {
+            modal.style.pointerEvents = 'none';
             gsap.to(modal, { opacity: 0, duration: 0.3, onComplete: () => modal.style.display = 'none' });
             gsap.to(modal.querySelector('.checkout__wa-modal'), { y: 20, scale: 0.95, duration: 0.3 });
           };
@@ -545,7 +547,7 @@ async function placeOrder() {
           modalClose.addEventListener('click', closeModal);
           modalBtn.addEventListener('click', closeModal); // close modal when they click the link
         }
-      }, 6000);
+      }, 3000);
     }
   });
 }
