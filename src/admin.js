@@ -309,7 +309,11 @@ function sendWhatsAppConfirmation(order) {
     day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit'
   });
   const items = (order.items || [])
-    .map(i => `  - ${i.name} (${i.color}, T.${i.size}) x${i.quantity} = ${Number(i.price) * Number(i.quantity)} MAD`)
+    .map(i => {
+      const imgUrl = i.image?.startsWith('http') ? i.image : `https://herabella.store${i.image?.startsWith('/') ? '' : '/'}${i.image || ''}`;
+      const colorText = i.color ? ` - ${i.color}` : '';
+      return `  ▪ *${i.name}*${colorText}\n    📏 Taille: *${i.size}*\n    📦 Quantité: *${i.quantity}* pcs = ${Number(i.price) * Number(i.quantity)} MAD\n    🖼️ Image: ${imgUrl}`;
+    })
     .join('\n');
   const shipping = order.shipping_method === 'express' ? 'Express (24-48h)' : 'Standard (3-5 jours)';
 

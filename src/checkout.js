@@ -512,12 +512,20 @@ async function placeOrder() {
 
       // WhatsApp 3-second Popup Modal
       setTimeout(() => {
-        const waPhone = '212657365555';
+        const waPhone = '212610700090';
+
+        const productsText = items.map(item => {
+          const imgUrl = item.image.startsWith('http') ? item.image : `https://herabella.store${item.image.startsWith('/') ? '' : '/'}${item.image}`;
+          const colorText = item.color ? ` - ${item.color}` : '';
+          return `▪ *${item.name}*${colorText}\n  📏 Taille: *${item.size}*\n  📦 Quantité: *${item.quantity}* pcs\n  🖼️ Image: ${imgUrl}`;
+        }).join('\n');
+
         const waMsg = `Bonjour, je viens de passer une commande sur Herabella.\n\n` +
           `📦 Réf: *${orderId}*\n` +
           `👤 Nom: ${first} ${last}\n` +
           `📞 Tél: ${phone}\n` +
           `📍 Ville: ${city}\n\n` +
+          `🛍️ *Articles*:\n${productsText}\n\n` +
           `💰 Total: *${total} MAD*\n\n` +
           `Merci de confirmer ma commande.`;
         
