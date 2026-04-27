@@ -153,21 +153,21 @@ VALUES
   ARRAY['One Size Fits Most'],
   4.9, 260, 'Popular', 'Polar Fleece', 'Spot clean only'),
 
-('premium-set-add1', 'Premium Set Add 1', 'Silk', 499, NULL, '/images/add1.png',
+('premium-set-add1', 'Premium Set Add 1', 'Silk', 499, 750, '/images/add1.png',
   ARRAY['/images/add1.png'],
   'Multi', '#000000',
   'Exclusive premium pyjama set.',
   ARRAY['Premium Quality', 'Comfortable Fit'],
   ARRAY['S', 'M', 'L', 'XL'],
-  5.0, 10, 'New', 'Silk', 'Dry clean only'),
+  5.0, 10, 'Sale', 'Silk', 'Dry clean only'),
 
-('premium-set-add2', 'Premium Set Add 2', 'Silk', 499, NULL, '/images/add2.png',
+('premium-set-add2', 'Premium Set Add 2', 'Silk', 499, 750, '/images/add2.png',
   ARRAY['/images/add2.png'],
   'Multi', '#000000',
   'Exclusive premium pyjama set.',
   ARRAY['Premium Quality', 'Comfortable Fit'],
   ARRAY['S', 'M', 'L', 'XL'],
-  5.0, 10, 'New', 'Silk', 'Dry clean only')
+  5.0, 10, 'Sale', 'Silk', 'Dry clean only')
 
 ON CONFLICT (id) DO UPDATE SET
   name = EXCLUDED.name,
