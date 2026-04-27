@@ -6,8 +6,8 @@ import './style.css';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
-import { getCart, getCartTotal, getCartCount, initCartDrawer } from './cart.js';
-import { getProductById } from './data.js';
+import { getCart, getCartTotal, getCartCount, initCartDrawer, addToCart } from './cart.js';
+import { getProductById, products } from './data.js';
 import { supabase } from './supabase.js';
 import { escapeHTML } from './security.js';
 import './analytics.js';
@@ -68,8 +68,66 @@ function init() {
   }
 
   renderSummary();
+  renderUpsell();
   setupFormListeners();
   animateEntrance();
+}
+
+// ============================================
+//  CHECKOUT UPSELL
+// ============================================
+function renderUpsell() {
+  const cart = getCart();
+  const upsellContainer = document.getElementById('checkout-upsell');
+  if (!upsellContainer) return;
+
+  // Find a product not in the cart
+  const availableUpsells = products.filter(p => !cart.some(item => item.id === p.id));
+  
+  if (availableUpsells.length === 0) {
+    upsellContainer.style.display = 'none';
+    return;
+  }
+
+  // Pick a random upsell (or just the first one)
+  const upsell = availableUpsells[Math.floor(Math.random() * availableUpsells.length)];
+
+  upsellContainer.innerHTML = `
+    <div class="checkout__upsell-header">
+      <h4>Complétez votre commande</h4>
+    </div>
+    <div class="checkout__upsell-item">
+      <img src="${upsell.images[0]}" alt="${upsell.name}" class="checkout__upsell-img" />
+      <div class="checkout__upsell-info">
+        <span class="checkout__upsell-name">${upsell.name}</span>
+        <span class="checkout__upsell-price">${upsell.price} MAD</span>
+      </div>
+      <button class="checkout__upsell-add-btn" data-id="${upsell.id}" data-size="${upsell.sizes[Math.floor(upsell.sizes.length/2)]}">Ajouter</button>
+    </div>
+  `;
+  upsellContainer.style.display = 'block';
+
+  // Attach event listener
+  const addBtn = upsellContainer.querySelector('.checkout__upsell-add-btn');
+  addBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    const id = addBtn.dataset.id;
+    const size = addBtn.dataset.size;
+    
+    // Add to cart
+    addToCart(id, size, 1);
+    
+    // Button animation
+    addBtn.textContent = 'Ajouté ✓';
+    gsap.fromTo(addBtn, { scale: 0.9 }, { scale: 1, duration: 0.3, ease: 'back.out(2)' });
+    
+    // Update summary and render a new upsell
+    setTimeout(() => {
+      renderSummary();
+      renderUpsell();
+      gsap.from(upsellContainer, { opacity: 0, y: 10, duration: 0.4 });
+    }, 800);
+  });
 }
 
 // ============================================

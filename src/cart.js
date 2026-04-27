@@ -187,6 +187,23 @@ export function toggleCart() {
     document.body.style.overflow = 'hidden';
     gsap.fromTo(drawer, { x: '100%' }, { x: '0%', duration: 0.4, ease: 'power3.out' });
     gsap.fromTo(overlay, { opacity: 0 }, { opacity: 1, duration: 0.3 });
+
+    // Staggered animated entrance for cart items
+    const items = drawer.querySelectorAll('.cart-item');
+    if (items.length > 0) {
+      // Animate item containers
+      gsap.fromTo(items, 
+        { x: 30, opacity: 0 }, 
+        { x: 0, opacity: 1, duration: 0.5, stagger: 0.1, delay: 0.2, ease: 'power2.out' }
+      );
+      
+      // Animate item images with a popping effect
+      const images = drawer.querySelectorAll('.cart-item__image');
+      gsap.fromTo(images, 
+        { scale: 0 }, 
+        { scale: 1, duration: 0.6, stagger: 0.1, delay: 0.2, ease: 'back.out(1.7)' }
+      );
+    }
   } else {
     gsap.to(drawer, {
       x: '100%', duration: 0.3, ease: 'power2.in',

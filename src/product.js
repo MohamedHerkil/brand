@@ -246,14 +246,56 @@ document.getElementById('pdp-add-btn').addEventListener('click', () => {
 
 function showAddedFeedback() {
   const btn = document.getElementById('pdp-add-btn');
-  btn.innerHTML = 'Ajouté au Panier ✓';
+  if (btn.classList.contains('added')) return;
+  
+  const originalWidth = btn.offsetWidth;
+  const originalHeight = btn.offsetHeight;
+  
+  // Set fixed width to allow GSAP to animate it, and remove flex-grow
+  gsap.set(btn, { width: originalWidth, flexGrow: 0 });
   btn.classList.add('added');
-  gsap.fromTo(btn, { scale: 0.95 }, { scale: 1, duration: 0.3, ease: 'back.out(2)' });
+  
+  // Replace text with SVG checkmark
+  btn.innerHTML = `
+    <svg class="morph-check-svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="20 6 9 17 4 12"></polyline>
+    </svg>
+  `;
+  
+  const checkSvg = btn.querySelector('.morph-check-svg polyline');
+  const length = 22; // rough length of the polyline
+  gsap.set(checkSvg, { strokeDasharray: length, strokeDashoffset: length });
+
+  // Morph into a circle
+  gsap.to(btn, {
+    width: originalHeight,
+    padding: 0,
+    duration: 0.6,
+    ease: "power4.inOut",
+    onComplete: () => {
+      // Draw the checkmark
+      gsap.to(checkSvg, { strokeDashoffset: 0, duration: 0.4, ease: "power2.out" });
+    }
+  });
 
   setTimeout(() => {
-    btn.innerHTML = `Ajouter au Panier — <span id="pdp-add-price">${product.price * quantity} MAD</span>`;
-    btn.classList.remove('added');
-  }, 2000);
+    // Reverse checkmark
+    gsap.to(checkSvg, { strokeDashoffset: length, duration: 0.2 });
+    
+    // Morph back to pill shape
+    gsap.to(btn, {
+      width: originalWidth,
+      padding: '0 24px',
+      duration: 0.6,
+      delay: 0.2,
+      ease: "power4.inOut",
+      onComplete: () => {
+        btn.innerHTML = `Ajouter au Panier — <span id="pdp-add-price">${product.price * quantity} MAD</span>`;
+        btn.classList.remove('added');
+        gsap.set(btn, { width: '', flexGrow: '', padding: '' }); // Clear inline styles
+      }
+    });
+  }, 2500);
 }
 
 // --- Accordions ---
