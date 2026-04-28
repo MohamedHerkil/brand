@@ -199,6 +199,38 @@ VALUES
   'Exclusive new Milano collection.',
   ARRAY['Premium Quality', 'Comfortable Fit'],
   ARRAY['S', 'M', 'L', 'XL'],
+  5.0, 10, 'New', 'Cotton', 'Machine wash cold'),
+
+('o-collection', 'Olympia Silk Set', 'Silk', 250, NULL, '/images/o.png',
+  ARRAY['/images/o.png'],
+  'Multi', '#000000',
+  'Exclusive new Olympia collection.',
+  ARRAY['Premium Quality', 'Comfortable Fit'],
+  ARRAY['S', 'M', 'L', 'XL'],
+  5.0, 10, 'New', 'Silk', 'Dry clean only'),
+
+('tt-collection', 'Treviso Silk Sleepwear', 'Silk', 280, NULL, '/images/tt.png',
+  ARRAY['/images/tt.png'],
+  'Multi', '#000000',
+  'Exclusive new Treviso collection.',
+  ARRAY['Premium Quality', 'Comfortable Fit'],
+  ARRAY['S', 'M', 'L', 'XL'],
+  5.0, 10, 'New', 'Silk', 'Dry clean only'),
+
+('u-collection', 'Umbria Classic Lounge', 'Cotton', 250, NULL, '/images/u.png',
+  ARRAY['/images/u.png'],
+  'Multi', '#000000',
+  'Exclusive new Umbria collection.',
+  ARRAY['Premium Quality', 'Comfortable Fit'],
+  ARRAY['S', 'M', 'L', 'XL'],
+  5.0, 10, 'New', 'Cotton', 'Machine wash cold'),
+
+('i-collection', 'Imperia Elegance Set', 'Cotton', 290, NULL, '/images/i.png',
+  ARRAY['/images/i.png'],
+  'Multi', '#000000',
+  'Exclusive new Imperia collection.',
+  ARRAY['Premium Quality', 'Comfortable Fit'],
+  ARRAY['S', 'M', 'L', 'XL'],
   5.0, 10, 'New', 'Cotton', 'Machine wash cold')
 
 ON CONFLICT (id) DO UPDATE SET

@@ -179,7 +179,11 @@ const newArrivalsData = [
   { id: 't-collection', name: 'Toscana Lounge Set', category: 'Cotton', price: 280, image: '/images/t.jpg', rating: 5.0, reviews: 10, badge: 'New' },
   { id: 's-collection', name: 'Sorrento Sleep Set', category: 'Cotton', price: 250, image: '/images/s.jpg', rating: 5.0, reviews: 10, badge: 'New' },
   { id: 'y-collection', name: 'Verona Cotton Set', category: 'Cotton', price: 250, image: '/images/y.jpg', rating: 5.0, reviews: 10, badge: 'New' },
-  { id: 'q-collection', name: 'Milano Classic Set', category: 'Cotton', price: 250, image: '/images/q.jpg', rating: 5.0, reviews: 10, badge: 'New' }
+  { id: 'q-collection', name: 'Milano Classic Set', category: 'Cotton', price: 250, image: '/images/q.jpg', rating: 5.0, reviews: 10, badge: 'New' },
+  { id: 'o-collection', name: 'Olympia Silk Set', category: 'Silk', price: 250, image: '/images/o.png', rating: 5.0, reviews: 10, badge: 'New' },
+  { id: 'tt-collection', name: 'Treviso Silk Sleepwear', category: 'Silk', price: 280, image: '/images/tt.png', rating: 5.0, reviews: 10, badge: 'New' },
+  { id: 'u-collection', name: 'Umbria Classic Lounge', category: 'Cotton', price: 250, image: '/images/u.png', rating: 5.0, reviews: 10, badge: 'New' },
+  { id: 'i-collection', name: 'Imperia Elegance Set', category: 'Cotton', price: 290, image: '/images/i.png', rating: 5.0, reviews: 10, badge: 'New' }
 ];
 
 // Ensure they exist in the global products array for the cart logic to work
