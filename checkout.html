@@ -34,7 +34,7 @@
       <a href="/" class="nav__logo">HERABELLA</a>
       <div class="nav__links">
         <a href="/shop.html" class="nav__link">Shop</a>
-        <a href="/#story" class="nav__link">Our Story</a>
+
         <a href="/#testimonials" class="nav__link">Reviews</a>
         <a href="/#contact" class="nav__link">Contact</a>
       </div>
@@ -64,7 +64,7 @@
   <!-- Mobile Menu -->
   <div class="mobile-menu" id="mobile-menu">
     <a href="/shop.html" class="mobile-menu__link">Shop</a>
-    <a href="/#story" class="mobile-menu__link">Our Story</a>
+
     <a href="/#testimonials" class="mobile-menu__link">Reviews</a>
     <a href="/#contact" class="mobile-menu__link">Contact</a>
   </div>
@@ -186,27 +186,17 @@
               </label>
             </div>
 
-            <!-- Shipping -->
+            <!-- Shipping Info (city-based) -->
             <div class="checkout__shipping-methods">
               <h3 class="checkout__sub-heading">Livraison</h3>
-              <label class="checkout__radio-card active" data-method="standard">
-                <input type="radio" name="shipping-method" value="standard" checked />
-                <div class="checkout__radio-dot"></div>
+              <div class="checkout__radio-card active" style="pointer-events:none;">
+                <div class="checkout__radio-dot" style="background:var(--accent);border-color:var(--accent);"></div>
                 <div class="checkout__radio-info">
-                  <span class="checkout__radio-title">Livraison Standard</span>
-                  <span class="checkout__radio-meta">3–5 jours ouvrables</span>
+                  <span class="checkout__radio-title">Livraison à domicile</span>
+                  <span class="checkout__radio-meta">Casablanca : 30 MAD · Autres villes : 50 MAD · Gratuit dès 550 MAD</span>
                 </div>
-                <span class="checkout__radio-price">Gratuit</span>
-              </label>
-              <label class="checkout__radio-card" data-method="express">
-                <input type="radio" name="shipping-method" value="express" />
-                <div class="checkout__radio-dot"></div>
-                <div class="checkout__radio-info">
-                  <span class="checkout__radio-title">Livraison Express</span>
-                  <span class="checkout__radio-meta">24–48 heures</span>
-                </div>
-                <span class="checkout__radio-price">30 MAD</span>
-              </label>
+                <span class="checkout__radio-price" id="shipping-price-display">50 MAD</span>
+              </div>
             </div>
 
             <div class="checkout__nav-buttons">

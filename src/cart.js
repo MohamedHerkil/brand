@@ -355,7 +355,7 @@ export function initCartDrawer() {
           <span>Subtotal</span>
           <span class="cart-drawer__total" id="cart-total-price">${getCartTotal()} MAD</span>
         </div>
-        <p class="cart-drawer__shipping">Livraison offerte dès 200 MAD</p>
+        <p class="cart-drawer__shipping">Livraison offerte dès 550 MAD</p>
         <a href="/checkout.html" class="btn btn--primary cart-drawer__checkout-btn">Passer la Commande</a>
         <a href="/shop.html" class="cart-drawer__continue">Continuer mes Achats</a>
       </div>

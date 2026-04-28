@@ -38,8 +38,11 @@ menuBtn.addEventListener('click', () => {
 //  STATE
 // ============================================
 let currentStep = 1;
-const SHIPPING_COSTS = { standard: 0, express: 30 };
-let selectedShipping = 'standard';
+const SHIPPING_CASABLANCA = 30;
+const SHIPPING_OTHER = 50;
+const FREE_SHIPPING_THRESHOLD = 550;
+let shippingCost = SHIPPING_OTHER; // default until city is selected
+let selectedCity = ''; // track selected city for recalculation
 
 // ============================================
 //  ELEMENTS
@@ -82,7 +85,7 @@ function renderUpsell() {
   if (!upsellContainer) return;
 
   // Find a product not in the cart
-  const availableUpsells = products.filter(p => !cart.some(item => item.id === p.id));
+  const availableUpsells = products.filter(p => !cart.some(item => item.id === p.id) && p.price > 0);
   
   if (availableUpsells.length === 0) {
     upsellContainer.style.display = 'none';
@@ -125,6 +128,9 @@ function renderUpsell() {
     setTimeout(() => {
       renderSummary();
       renderUpsell();
+      // Update shipping price badge in case free shipping threshold was reached
+      const priceDisplay = document.getElementById('shipping-price-display');
+      if (priceDisplay) priceDisplay.textContent = shippingCost === 0 ? 'Gratuit' : `${shippingCost} MAD`;
       gsap.from(upsellContainer, { opacity: 0, y: 10, duration: 0.4 });
     }, 800);
   });
@@ -160,7 +166,13 @@ function renderSummary() {
 
 function updateTotals() {
   const subtotal = getCartTotal();
-  const shipping = SHIPPING_COSTS[selectedShipping];
+  // Free shipping if subtotal >= threshold
+  if (subtotal >= FREE_SHIPPING_THRESHOLD) {
+    shippingCost = 0;
+  } else {
+    shippingCost = selectedCity === 'Casablanca' ? SHIPPING_CASABLANCA : SHIPPING_OTHER;
+  }
+  const shipping = shippingCost;
   const total = subtotal + shipping;
 
   const subtotalEl = document.getElementById('summary-subtotal');
@@ -297,18 +309,7 @@ function setupFormListeners() {
     });
   });
 
-  // Shipping method radios
-  document.querySelectorAll('.checkout__radio-card[data-method="standard"], .checkout__radio-card[data-method="express"]').forEach(card => {
-    card.addEventListener('click', () => {
-      document.querySelectorAll('.checkout__radio-card[data-method="standard"], .checkout__radio-card[data-method="express"]').forEach(c => c.classList.remove('active'));
-      card.classList.add('active');
-      selectedShipping = card.dataset.method;
-      card.querySelector('input[type="radio"]').checked = true;
-      updateTotals();
-    });
-  });
-
-  // "Autre" city toggle
+  // City change → update shipping cost
   const citySelect = document.getElementById('ship-city');
   const otherField = document.getElementById('field-other-city');
   citySelect.addEventListener('change', () => {
@@ -317,6 +318,11 @@ function setupFormListeners() {
     } else {
       otherField.style.display = 'none';
     }
+    selectedCity = citySelect.value === 'Casablanca' ? 'Casablanca' : 'other';
+    updateTotals();
+    // Update visible shipping price badge
+    const priceDisplay = document.getElementById('shipping-price-display');
+    if (priceDisplay) priceDisplay.textContent = shippingCost === 0 ? 'Gratuit' : `${shippingCost} MAD`;
   });
 
   // Promo code
@@ -364,10 +370,7 @@ function populateReview() {
     ? document.getElementById('ship-other-city').value
     : citySelect.value;
 
-  const methodEl = document.querySelector('.checkout__radio-card[data-method="standard"].active, .checkout__radio-card[data-method="express"].active');
-  const shippingMethod = methodEl
-    ? methodEl.querySelector('.checkout__radio-title').textContent
-    : 'Livraison Standard';
+  const shippingMethod = city === 'Casablanca' ? 'Livraison Casablanca (30 MAD)' : `Livraison Hors Casablanca (50 MAD)`;
 
   document.getElementById('review-shipping').innerHTML = `
     <p><strong>${escapeHTML(first)} ${escapeHTML(last)}</strong></p>
@@ -475,7 +478,6 @@ async function placeOrder() {
 
   const cart = getCart();
   const subtotal = getCartTotal();
-  const shippingCost = SHIPPING_COSTS[selectedShipping];
   const total = subtotal + shippingCost;
   const orderId = 'HB-' + Math.random().toString(36).substring(2, 8).toUpperCase();
 
@@ -500,7 +502,7 @@ async function placeOrder() {
     phone: phone,
     address: address,
     city: city,
-    shipping_method: selectedShipping,
+    shipping_method: city === 'Casablanca' ? 'casablanca' : 'hors-casablanca',
     payment_method: 'cod',
     items: items,
     subtotal: subtotal,
@@ -533,7 +535,7 @@ async function placeOrder() {
       document.getElementById('success-order-id').textContent = '#' + orderId;
 
       // Estimated delivery date
-      const isExpress = selectedShipping === 'express';
+      const isExpress = false;
       const deliveryDays = isExpress ? 2 : 5;
       const deliveryDate = new Date();
       deliveryDate.setDate(deliveryDate.getDate() + deliveryDays);

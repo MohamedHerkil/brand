@@ -405,8 +405,8 @@ function renderBundle() {
   const bundleCard = document.getElementById('bundle-card');
   if (!bundleItems || !bundleSummary) return;
 
-  const complementary = products.find(p => p.id !== product.id && p.category !== product.category)
-    || products.find(p => p.id !== product.id);
+  const complementary = products.find(p => p.id !== product.id && p.price > 0 && p.category !== product.category)
+    || products.find(p => p.id !== product.id && p.price > 0);
   if (!complementary) return;
 
   const bundleTotal = product.price + complementary.price;
@@ -478,7 +478,7 @@ function renderBundle() {
 
 // --- Free Shipping Progress ---
 function updateShippingProgress() {
-  const threshold = 200;
+  const threshold = 550;
   const currentTotal = product.price * quantity;
   const remaining = Math.max(0, threshold - currentTotal);
   const percent = Math.min(100, (currentTotal / threshold) * 100);
@@ -488,9 +488,9 @@ function updateShippingProgress() {
   if (!msgEl || !fillEl) return;
 
   if (remaining <= 0) {
-    msgEl.innerHTML = `🎉 You've unlocked <strong>FREE shipping!</strong>`;
+    msgEl.innerHTML = `🎉 Vous avez débloqué la <strong>livraison GRATUITE !</strong>`;
   } else {
-    msgEl.innerHTML = `Add <strong>${remaining} MAD</strong> more for <strong>FREE shipping</strong>`;
+    msgEl.innerHTML = `Ajoutez <strong>${remaining} MAD</strong> pour la <strong>livraison GRATUITE</strong>`;
   }
   fillEl.style.width = `${percent}%`;
 }
@@ -501,7 +501,7 @@ function renderAddons() {
   if (!track) return;
 
   const addons = products
-    .filter(p => p.id !== product.id)
+    .filter(p => p.id !== product.id && p.price > 0)
     .sort(() => Math.random() - 0.5)
     .slice(0, 5);
 

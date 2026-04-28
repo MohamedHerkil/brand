@@ -629,18 +629,18 @@ button {
 }
 
 .manifesto__bg-image--1 {
-  background-image: url("/images/a.png");
+  background-image: url("/images/t.jpg");
   z-index: 1;
 }
 
 .manifesto__bg-image--2 {
-  background-image: url("/images/g.png");
+  background-image: url("/images/s.jpg");
   z-index: 2;
   opacity: 0;
 }
 
 .manifesto__bg-image--3 {
-  background-image: url("/images/yy.png");
+  background-image: url("/images/o.png");
   z-index: 3;
   opacity: 0;
 }
