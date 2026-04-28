@@ -174,10 +174,22 @@ function attachQuickAddListeners(container) {
   });
 }
 
-// New Arrivals — products with badge "New", "Exclusive", or last 4
-const newArrivals = products.filter(p => ['New', 'Exclusive', 'Sale'].includes(p.badge)).concat(
-  products.filter(p => !['New', 'Exclusive', 'Sale'].includes(p.badge))
-).slice(0, 4);
+// New Arrivals — custom manual collections
+const newArrivalsData = [
+  { id: 't-collection', name: 'Toscana Lounge Set', category: 'Cotton', price: 280, image: '/images/t.jpg', rating: 5.0, reviews: 10, badge: 'New' },
+  { id: 's-collection', name: 'Sorrento Sleep Set', category: 'Cotton', price: 250, image: '/images/s.jpg', rating: 5.0, reviews: 10, badge: 'New' },
+  { id: 'y-collection', name: 'Verona Cotton Set', category: 'Cotton', price: 250, image: '/images/y.jpg', rating: 5.0, reviews: 10, badge: 'New' },
+  { id: 'q-collection', name: 'Milano Classic Set', category: 'Cotton', price: 250, image: '/images/q.jpg', rating: 5.0, reviews: 10, badge: 'New' }
+];
+
+// Ensure they exist in the global products array for the cart logic to work
+newArrivalsData.forEach(item => {
+  if (!products.find(p => p.id === item.id)) {
+    products.push(item);
+  }
+});
+
+const newArrivals = newArrivalsData;
 
 const newArrivalsGrid = document.getElementById('new-arrivals-grid');
 newArrivalsGrid.innerHTML = newArrivals.map(renderProductCard).join('');
