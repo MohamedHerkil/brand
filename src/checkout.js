@@ -521,8 +521,8 @@ async function placeOrder() {
   console.log('Order saved successfully:', orderId);
 
   // --- Facebook Pixel: Purchase Event ---
-  if (typeof fbq === 'function') {
-    fbq('track', 'Purchase', {
+  if (typeof window.fbq === 'function') {
+    window.fbq('track', 'Purchase', {
       value: total,
       currency: 'MAD',
       contents: items.map(item => ({
