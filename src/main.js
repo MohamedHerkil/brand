@@ -100,7 +100,8 @@ document.querySelectorAll('.nav__link').forEach(link => {
 // ============================================
 
 function renderProductCard(product) {
-  const priceDisplay = product.price > 0 ? `${product.price} MAD` : 'Bientôt Disponible';
+  const isZeroPrice = !product.price || product.price <= 0;
+  const priceDisplay = isZeroPrice ? 'Contactez-nous sur WhatsApp' : `${product.price} MAD`;
   const hasPromo = product.originalPrice && product.originalPrice > product.price && product.price > 0;
   const discountPercent = hasPromo ? Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100) : 0;
 
@@ -109,7 +110,7 @@ function renderProductCard(product) {
       <div class="shop-card__image-wrap">
         <img src="${product.image}" alt="${product.name}" class="shop-card__image" loading="lazy" />
         ${product.badge ? `<span class="shop-card__badge shop-card__badge--${product.badge.toLowerCase().replace(/\s+/g, '-')}">${product.badge}</span>` : ''}
-        ${product.price > 0 ? `<div class="shop-card__actions">
+        ${!isZeroPrice ? `<div class="shop-card__actions">
           <button class="shop-card__quick-add" data-id="${product.id}" aria-label="Add ${product.name} to bag">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
               <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"></path>
@@ -132,10 +133,11 @@ function renderProductCard(product) {
         <h3 class="shop-card__name">${product.name}</h3>
         <div class="shop-card__price-row">
           ${hasPromo ? `<span class="shop-card__price-old">${product.originalPrice} MAD</span>` : ''}
-          <span class="shop-card__price ${hasPromo ? 'shop-card__price--sale' : ''}">${priceDisplay}</span>
+          <span class="shop-card__price ${hasPromo ? 'shop-card__price--sale' : ''} ${isZeroPrice ? 'shop-card__price--whatsapp' : ''}">${priceDisplay}</span>
           ${hasPromo ? `<span class="shop-card__discount-tag">-${discountPercent}%</span>` : ''}
         </div>
-                ${hasPromo ? `<div class="shop-card__promo-label"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Offre limitée</div>` : ''}
+        ${isZeroPrice ? `<div class="shop-card__whatsapp-note"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.5.5 0 00.612.638l4.72-1.264A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.24 0-4.31-.726-5.993-1.956l-.418-.312-2.838.76.772-2.822-.343-.544A9.95 9.95 0 012 12C2 6.486 6.486 2 12 2s10 4.486 10 10-4.486 10-10 10z"/></svg> Prix & disponibilité via WhatsApp</div>` : ''}
+        ${hasPromo ? `<div class="shop-card__promo-label"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Offre limitée</div>` : ''}
       </div>
     </a>
   `;

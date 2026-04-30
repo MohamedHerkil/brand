@@ -8446,7 +8446,52 @@ button {
   flex-shrink: 0;
 }
 
-/* --- PDP Promo Enhancements --- */
+/* --- WhatsApp Note for 0 MAD products --- */
+.shop-card__price--whatsapp {
+  font-size: 0.68rem;
+  color: #25d366;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.shop-card__whatsapp-note {
+  width: 100%;
+  font-size: 0.6rem;
+  font-weight: 500;
+  color: #25d366;
+  letter-spacing: 0.03em;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 3px;
+  opacity: 0.9;
+}
+
+.shop-card__whatsapp-note svg {
+  flex-shrink: 0;
+  opacity: 0.85;
+}
+
+.pdp__price--whatsapp {
+  font-size: 1rem !important;
+  color: #25d366 !important;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.pdp__add-btn--whatsapp {
+  background: linear-gradient(135deg, #25d366, #128c7e) !important;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pdp__add-btn--whatsapp:hover {
+  background: linear-gradient(135deg, #20bd5a, #0e7a6e) !important;
+  box-shadow: 0 8px 28px rgba(37, 211, 102, 0.3);
+}
+
+
 .pdp__price--sale {
   color: var(--accent);
 }
