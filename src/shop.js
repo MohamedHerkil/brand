@@ -6,7 +6,7 @@ import './style.css';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
-import { products, getProductsByCategory, sortProducts } from './data.js';
+import { products, collections, getCollectionProducts, sortProducts } from './data.js';
 import { addToCart, initCartDrawer, isInCart, showAlreadyInBagModal } from './cart.js';
 
 import './analytics.js';
@@ -34,27 +34,15 @@ menuBtn.addEventListener('click', () => {
 });
 
 // --- State ---
-let currentCategory = 'All';
+let currentCollection = 'all';
 let currentSort = 'featured';
 
-// --- Render product grid ---
-function renderProducts(productList) {
-  const grid = document.getElementById('shop-grid');
-  const empty = document.getElementById('shop-empty');
+// --- Render a single product card ---
+function renderCard(product, index) {
+  const hasPromo = product.originalPrice && product.originalPrice > product.price;
+  const discountPercent = hasPromo ? Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100) : 0;
 
-  if (productList.length === 0) {
-    grid.innerHTML = '';
-    empty.style.display = 'flex';
-    return;
-  }
-
-  empty.style.display = 'none';
-
-  grid.innerHTML = productList.map((product, index) => {
-    const hasPromo = product.originalPrice && product.originalPrice > product.price;
-    const discountPercent = hasPromo ? Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100) : 0;
-
-    return `
+  return `
     <a href="/product.html?id=${product.id}" class="shop-card" data-index="${index}">
       <div class="shop-card__image-wrap">
         <img src="${product.images[0]}" alt="${product.name}" class="shop-card__image" loading="lazy" />
@@ -97,10 +85,78 @@ function renderProducts(productList) {
         ${hasPromo ? `<div class="shop-card__promo-label"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Offre limitée</div>` : ''}
       </div>
     </a>
-  `}).join('');
+  `;
+}
 
-  // Quick add buttons — with duplicate check
-  grid.querySelectorAll('.shop-card__quick-add').forEach(btn => {
+// --- Render a single collection section ---
+function renderCollectionSection(collection, productList) {
+  return `
+    <div class="shop-collection" id="collection-${collection.id}">
+      <div class="shop-collection__header">
+        <div class="shop-collection__header-text">
+          <span class="shop-collection__subtitle">${collection.subtitle}</span>
+          <h2 class="shop-collection__title">${collection.name}</h2>
+          <p class="shop-collection__desc">${collection.description}</p>
+        </div>
+        <span class="shop-collection__count">${productList.length} produit${productList.length > 1 ? 's' : ''}</span>
+      </div>
+      <div class="shop-collection__divider"></div>
+      <div class="shop-grid">
+        ${productList.map((p, i) => renderCard(p, i)).join('')}
+      </div>
+    </div>
+  `;
+}
+
+// --- Main render ---
+function renderCollections() {
+  const container = document.getElementById('shop-collections');
+  const empty = document.getElementById('shop-empty');
+
+  // Kill existing ScrollTriggers for shop cards before re-rendering
+  ScrollTrigger.getAll().forEach(st => {
+    if (st.vars && st.vars.trigger && typeof st.vars.trigger === 'string' && st.vars.trigger.startsWith('#collection-')) {
+      st.kill();
+    }
+  });
+
+  let html = '';
+  let hasProducts = false;
+
+  if (currentCollection === 'all') {
+    // Show all collections
+    collections.forEach(col => {
+      let colProducts = getCollectionProducts(col.id);
+      colProducts = sortProducts(colProducts, currentSort);
+      if (colProducts.length > 0) {
+        html += renderCollectionSection(col, colProducts);
+        hasProducts = true;
+      }
+    });
+  } else {
+    // Show single collection
+    const col = collections.find(c => c.id === currentCollection);
+    if (col) {
+      let colProducts = getCollectionProducts(col.id);
+      colProducts = sortProducts(colProducts, currentSort);
+      if (colProducts.length > 0) {
+        html += renderCollectionSection(col, colProducts);
+        hasProducts = true;
+      }
+    }
+  }
+
+  if (!hasProducts) {
+    container.innerHTML = '';
+    empty.style.display = 'flex';
+    return;
+  }
+
+  empty.style.display = 'none';
+  container.innerHTML = html;
+
+  // --- Attach quick-add handlers ---
+  container.querySelectorAll('.shop-card__quick-add').forEach(btn => {
     btn.addEventListener('click', (e) => {
       e.preventDefault();
       e.stopPropagation();
@@ -108,7 +164,7 @@ function renderProducts(productList) {
       const existing = isInCart(id, 'M');
 
       if (existing) {
-        const product = productList.find(p => p.id === id);
+        const product = products.find(p => p.id === id);
         if (product) {
           showAlreadyInBagModal(product, 'M', existing.quantity, () => {
             addToCart(id, 'M', 1);
@@ -132,26 +188,70 @@ function renderProducts(productList) {
     });
   });
 
-  // Animate cards in with blur reveal
-  gsap.fromTo(grid.querySelectorAll('.shop-card'),
-    { opacity: 0, y: 30, filter: 'blur(10px)' },
-    {
-      opacity: 1, y: 0, filter: 'blur(0px)',
-      stagger: 0.06,
-      duration: 0.7,
-      ease: 'power3.out',
-    }
-  );
+  // --- Animate collection headers ---
+  container.querySelectorAll('.shop-collection__header').forEach(header => {
+    gsap.fromTo(header,
+      { opacity: 0, y: 30, filter: 'blur(6px)' },
+      {
+        opacity: 1, y: 0, filter: 'blur(0px)',
+        duration: 0.7,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: header,
+          start: 'top 85%',
+        }
+      }
+    );
+  });
+
+  // --- Animate dividers ---
+  container.querySelectorAll('.shop-collection__divider').forEach(div => {
+    gsap.fromTo(div,
+      { scaleX: 0 },
+      {
+        scaleX: 1,
+        duration: 0.8,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: div,
+          start: 'top 90%',
+        }
+      }
+    );
+  });
+
+  // --- Animate cards in with stagger per collection ---
+  container.querySelectorAll('.shop-collection').forEach(section => {
+    const cards = section.querySelectorAll('.shop-card');
+    gsap.fromTo(cards,
+      { opacity: 0, y: 30, filter: 'blur(10px)' },
+      {
+        opacity: 1, y: 0, filter: 'blur(0px)',
+        stagger: 0.06,
+        duration: 0.7,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: section.querySelector('.shop-grid'),
+          start: 'top 85%',
+        }
+      }
+    );
+  });
+
+  ScrollTrigger.refresh();
 }
 
-// --- Filter buttons ---
-const filterBtns = document.querySelectorAll('.shop-filter');
-filterBtns.forEach(btn => {
+// --- Collection tab buttons ---
+const tabBtns = document.querySelectorAll('.shop-collections-tab');
+tabBtns.forEach(btn => {
   btn.addEventListener('click', () => {
-    filterBtns.forEach(b => b.classList.remove('active'));
+    tabBtns.forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
-    currentCategory = btn.dataset.category;
-    applyFilters();
+    currentCollection = btn.dataset.collection;
+    renderCollections();
+
+    // Smooth scroll to top of collections
+    lenis.scrollTo('#shop-collections-nav', { offset: -80 });
   });
 });
 
@@ -159,14 +259,8 @@ filterBtns.forEach(btn => {
 const sortSelect = document.getElementById('sort-select');
 sortSelect.addEventListener('change', () => {
   currentSort = sortSelect.value;
-  applyFilters();
+  renderCollections();
 });
-
-function applyFilters() {
-  let filtered = getProductsByCategory(currentCategory);
-  filtered = sortProducts(filtered, currentSort);
-  renderProducts(filtered);
-}
 
 // --- Hero animation with blur ---
 gsap.from('.shop-hero__title', {
@@ -179,18 +273,26 @@ gsap.from('.section-tag', {
   opacity: 0, x: -20, filter: 'blur(6px)', duration: 0.7, delay: 0.1, ease: 'power3.out'
 });
 
-// --- Read category from URL ---
+// --- Read collection from URL ---
 const urlParams = new URLSearchParams(window.location.search);
+const urlCollection = urlParams.get('collection');
+if (urlCollection) {
+  currentCollection = urlCollection;
+  tabBtns.forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.collection === urlCollection);
+  });
+}
+// Also support ?category for backwards compatibility
 const urlCategory = urlParams.get('category');
-if (urlCategory) {
-  currentCategory = urlCategory;
-  filterBtns.forEach(btn => {
-    btn.classList.toggle('active', btn.dataset.category === urlCategory);
+if (urlCategory === 'Kids') {
+  currentCollection = 'kids';
+  tabBtns.forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.collection === 'kids');
   });
 }
 
 // --- Initial render ---
-applyFilters();
+renderCollections();
 
 // Refresh ScrollTrigger
 window.addEventListener('load', () => ScrollTrigger.refresh());

@@ -87,18 +87,15 @@
     </div>
   </section>
 
-  <!-- Shop Controls -->
-  <section class="shop-controls" id="shop-controls">
-    <div class="shop-controls__inner">
-      <div class="shop-filters" id="shop-filters">
-        <button class="shop-filter active" data-category="All">Tout</button>
-        <button class="shop-filter" data-category="Silk">Soie</button>
-        <button class="shop-filter" data-category="Satin">Satin</button>
-        <button class="shop-filter" data-category="Cotton">Coton</button>
-        <button class="shop-filter" data-category="Linen">Lin</button>
-        <button class="shop-filter" data-category="Bamboo">Bambou</button>
-        <button class="shop-filter" data-category="Cashmere">Cachemire</button>
-        <button class="shop-filter" data-category="Kids">Enfants</button>
+  <!-- Collection Navigation -->
+  <section class="shop-collections-nav" id="shop-collections-nav">
+    <div class="shop-collections-nav__inner">
+      <div class="shop-collections-tabs" id="shop-collections-tabs">
+        <button class="shop-collections-tab active" data-collection="all">Tout Voir</button>
+        <button class="shop-collections-tab" data-collection="pyjamas">Pyjamas</button>
+        <button class="shop-collections-tab" data-collection="nuisettes">Nuisettes</button>
+        <button class="shop-collections-tab" data-collection="pantoufles">Pantoufles</button>
+        <button class="shop-collections-tab" data-collection="kids">Enfants</button>
       </div>
       <div class="shop-sort">
         <label class="shop-sort__label" for="sort-select">Trier par</label>
@@ -117,15 +114,14 @@
     </div>
   </section>
 
-  <!-- Product Grid -->
-  <section class="shop-grid-section" id="shop-grid-section">
-    <div class="shop-grid" id="shop-grid">
-      <!-- Products injected by JS -->
-    </div>
-    <div class="shop-empty" id="shop-empty" style="display: none;">
-      <p>Aucun produit trouvé dans cette catégorie.</p>
-    </div>
+  <!-- Collections Container -->
+  <section class="shop-collections" id="shop-collections">
+    <!-- Collections injected by JS -->
   </section>
+
+  <div class="shop-empty" id="shop-empty" style="display: none;">
+    <p>Aucun produit trouvé dans cette catégorie.</p>
+  </div>
 
   <!-- Footer -->
   <footer class="footer" id="footer">

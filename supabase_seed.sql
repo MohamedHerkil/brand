@@ -261,7 +261,7 @@ VALUES
 -- KIDS COLLECTION
 -- =============================================
 
-('kids-check-pocket-tee', 'Kids Check Pocket T-Shirt', 'Kids', 0, NULL, '/images/Kids1.png',
+('kids-check-pocket-tee', 'Kids Check Pocket T-Shirt', 'Kids', 129, NULL, '/images/Kids1.png',
   ARRAY['/images/Kids1.png'],
   'Teal', '#008080',
   'Confort quotidien, style sans effort. Un t-shirt parfait pour les petits avec sa poche à carreaux tendance. Doux, respirant et facile à entretenir.',
@@ -269,7 +269,7 @@ VALUES
   ARRAY['2-3Y', '4-5Y', '6-7Y', '8-9Y'],
   4.8, 45, 'New', '100% Cotton', 'Machine wash cold'),
 
-('kids-polka-dot-marine-tee', 'Kids Polka Dot Marine T-Shirt', 'Kids', 0, NULL, '/images/kids2.png',
+('kids-polka-dot-marine-tee', 'Kids Polka Dot Marine T-Shirt', 'Kids', 129, NULL, '/images/kids2.png',
   ARRAY['/images/kids2.png'],
   'Navy Blue', '#1a2744',
   'Un mélange ludique de pois et de charme marin. Parfait pour le style quotidien et le confort des petits aventuriers.',
@@ -277,7 +277,7 @@ VALUES
   ARRAY['2-3Y', '4-5Y', '6-7Y', '8-9Y'],
   4.9, 62, 'New', '100% Cotton', 'Machine wash cold'),
 
-('kids-bunny-floral-nightdress', 'Kids Bunny Floral Nightdress', 'Kids', 0, NULL, '/images/kids3.png',
+('kids-bunny-floral-nightdress', 'Kids Bunny Floral Nightdress', 'Kids', 129, NULL, '/images/kids3.png',
   ARRAY['/images/kids3.png'],
   'Rose Pink', '#e8a0b0',
   'Mignon, confortable et irrésistible. Une chemise de nuit douce en coton avec un imprimé lapin et fleurs pour des nuits douces et des rêves enchantés.',
@@ -285,7 +285,7 @@ VALUES
   ARRAY['2-3Y', '4-5Y', '6-7Y', '8-9Y'],
   4.9, 78, 'Popular', '100% Cotton', 'Machine wash cold'),
 
-('kids-autumn-fox-tee', 'Kids Autumn Fox T-Shirt', 'Kids', 0, NULL, '/images/kids4.png',
+('kids-autumn-fox-tee', 'Kids Autumn Fox T-Shirt', 'Kids', 129, NULL, '/images/kids4.png',
   ARRAY['/images/kids4.png'],
   'Sky Blue', '#a8d8e8',
   'La Collection Renard d''Automne. Un t-shirt adorable avec des petits renards, parfait pour les aventuriers en herbe. Doux, durable et plein de charme.',

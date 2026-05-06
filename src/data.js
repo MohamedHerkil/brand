@@ -26,6 +26,61 @@ export const sortOptions = [
   { value: 'newest', label: 'Newest' },
 ];
 
+/* ============================================
+   COLLECTIONS — organise products into groups
+   ============================================ */
+export const collections = [
+  {
+    id: 'pyjamas',
+    name: 'Pyjamas',
+    subtitle: 'Confort & Élégance',
+    description: 'Nos ensembles de nuit raffinés, confectionnés dans les plus belles matières pour des nuits luxueuses.',
+    productIds: [
+      'pink-striped-satin-set', 'flamingo-print-cotton-set', 'cactus-desert-short-set',
+      'crimson-triangles-pant-set', 'leopard-print-satin-set', 'lavender-botanicals-pant-set',
+      'casablanca-silk-pant-set', 'sage-leaf-bamboo-set', 'sky-blue-leaf-bamboo-set',
+      'amethyst-arrows-short-set', 'blush-satin-sleep-set', 'premium-set-add1',
+      't-collection', 's-collection', 'y-collection', 'q-collection',
+      'o-collection', 'tt-collection', 'u-collection', 'i-collection',
+    ],
+  },
+  {
+    id: 'nuisettes',
+    name: 'Nuisettes',
+    subtitle: 'Séduction & Raffinement',
+    description: 'Des pièces délicates et sensuelles, alliant dentelle et soie pour des moments d\'exception.',
+    productIds: [
+      'midnight-lace-sheer-dress', 'midnight-satin-robe-set',
+      'under-c-collection', 'under-d-collection', 'under-n-collection', 'under-r-collection',
+    ],
+  },
+  {
+    id: 'pantoufles',
+    name: 'Pantoufles',
+    subtitle: 'Douceur à Chaque Pas',
+    description: 'Des pantoufles ultra-douces pour un confort absolu à la maison.',
+    productIds: [
+      'warm-steps-grey-slippers', 'premium-charcoal-slippers', 'polar-fleece-beige-slippers',
+    ],
+  },
+  {
+    id: 'kids',
+    name: 'Enfants',
+    subtitle: 'Petits Rêveurs',
+    description: 'Une collection adorable et confortable pour les plus petits. Doux, coloré et plein de charme.',
+    productIds: [
+      'kids-check-pocket-tee', 'kids-polka-dot-marine-tee',
+      'kids-bunny-floral-nightdress', 'kids-autumn-fox-tee',
+    ],
+  },
+];
+
+export function getCollectionProducts(collectionId) {
+  const col = collections.find(c => c.id === collectionId);
+  if (!col) return [];
+  return col.productIds.map(pid => products.find(p => p.id === pid)).filter(Boolean);
+}
+
 export function getProductById(id) {
   return products.find(p => p.id === id);
 }
