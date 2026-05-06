@@ -49,9 +49,9 @@ function renderCard(product, index) {
         ${product.badge ? `<span class="shop-card__badge shop-card__badge--${product.badge.toLowerCase()}">${product.badge}</span>` : ''}
         <div class="shop-card__actions">
           ${product.badge === 'Épuisé' ? `
-            <button class="shop-card__quick-add" disabled style="opacity:0.5;cursor:not-allowed;">
+            <div class="shop-card__quick-add" style="opacity:0.5;cursor:not-allowed;" onclick="event.preventDefault(); event.stopPropagation();">
               <span>Rupture de Stock</span>
-            </button>
+            </div>
           ` : `
             <button class="shop-card__quick-add" data-id="${product.id}" aria-label="Add ${product.name} to bag">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">

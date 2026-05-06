@@ -112,9 +112,9 @@ function renderProductCard(product) {
         ${product.badge ? `<span class="shop-card__badge shop-card__badge--${product.badge.toLowerCase().replace(/\s+/g, '-')}">${product.badge}</span>` : ''}
         ${!isZeroPrice ? `<div class="shop-card__actions">
           ${product.badge === 'Épuisé' ? `
-            <button class="shop-card__quick-add" disabled style="opacity:0.5;cursor:not-allowed;">
+            <div class="shop-card__quick-add" style="opacity:0.5;cursor:not-allowed;" onclick="event.preventDefault(); event.stopPropagation();">
               <span>Rupture de Stock</span>
-            </button>
+            </div>
           ` : `
             <button class="shop-card__quick-add" data-id="${product.id}" aria-label="Add ${product.name} to bag">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -192,7 +192,7 @@ const newArrivalsData = [
   { id: 'o-collection', name: 'Olympia Silk Set', category: 'Silk', price: 250, image: '/images/o.png', rating: 5.0, reviews: 10, badge: 'New' },
   { id: 'tt-collection', name: 'Treviso Silk Sleepwear', category: 'Silk', price: 280, image: '/images/tt.png', rating: 5.0, reviews: 10, badge: 'New' },
   { id: 'u-collection', name: 'Umbria Classic Lounge', category: 'Cotton', price: 250, image: '/images/u.png', rating: 5.0, reviews: 10, badge: 'New' },
-  { id: 'i-collection', name: 'Imperia Elegance Set', category: 'Cotton', price: 290, image: '/images/i.png', rating: 5.0, reviews: 10, badge: 'New' }
+  { id: 'i-collection', name: 'Imperia Elegance Set', category: 'Cotton', price: 290, image: '/images/i.png', rating: 5.0, reviews: 10, badge: 'Épuisé' }
 ];
 
 // Ensure they exist in the global products array for the cart logic to work
