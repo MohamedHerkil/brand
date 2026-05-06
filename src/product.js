@@ -434,11 +434,20 @@ function renderBundle() {
   const bundleItems = document.getElementById('bundle-items');
   const bundleSummary = document.getElementById('bundle-summary');
   const bundleCard = document.getElementById('bundle-card');
+  const bundleSection = document.getElementById('upsell-bundle');
   if (!bundleItems || !bundleSummary) return;
 
-  const complementary = products.find(p => p.id !== product.id && p.price > 0 && p.category !== product.category)
-    || products.find(p => p.id !== product.id && p.price > 0);
-  if (!complementary) return;
+  if (product.badge === 'Épuisé') {
+    if (bundleSection) bundleSection.style.display = 'none';
+    return;
+  }
+
+  const complementary = products.find(p => p.id !== product.id && p.price > 0 && p.badge !== 'Épuisé' && p.category !== product.category)
+    || products.find(p => p.id !== product.id && p.price > 0 && p.badge !== 'Épuisé');
+  if (!complementary) {
+    if (bundleSection) bundleSection.style.display = 'none';
+    return;
+  }
 
   const bundleTotal = product.price + complementary.price;
   const bundleDiscount = Math.round(bundleTotal * 0.1);
@@ -532,7 +541,7 @@ function renderAddons() {
   if (!track) return;
 
   const addons = products
-    .filter(p => p.id !== product.id && p.price > 0)
+    .filter(p => p.id !== product.id && p.price > 0 && p.badge !== 'Épuisé')
     .sort(() => Math.random() - 0.5)
     .slice(0, 5);
 

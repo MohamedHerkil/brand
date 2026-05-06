@@ -111,14 +111,20 @@ function renderProductCard(product) {
         <img src="${product.image}" alt="${product.name}" class="shop-card__image" loading="lazy" />
         ${product.badge ? `<span class="shop-card__badge shop-card__badge--${product.badge.toLowerCase().replace(/\s+/g, '-')}">${product.badge}</span>` : ''}
         ${!isZeroPrice ? `<div class="shop-card__actions">
-          <button class="shop-card__quick-add" data-id="${product.id}" aria-label="Add ${product.name} to bag">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-              <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"></path>
-              <line x1="3" y1="6" x2="21" y2="6"></line>
-              <path d="M16 10a4 4 0 01-8 0"></path>
-            </svg>
-            <span>Ajouter au Panier</span>
-          </button>
+          ${product.badge === 'Épuisé' ? `
+            <button class="shop-card__quick-add" disabled style="opacity:0.5;cursor:not-allowed;">
+              <span>Rupture de Stock</span>
+            </button>
+          ` : `
+            <button class="shop-card__quick-add" data-id="${product.id}" aria-label="Add ${product.name} to bag">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"></path>
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <path d="M16 10a4 4 0 01-8 0"></path>
+              </svg>
+              <span>Ajouter au Panier</span>
+            </button>
+          `}
         </div>` : ''}
       </div>
       <div class="shop-card__info">
@@ -150,6 +156,7 @@ function attachQuickAddListeners(container) {
       e.preventDefault();
       e.stopPropagation();
       const id = btn.dataset.id;
+      if (!id) return;
       const existing = isInCart(id, 'M');
 
       if (existing) {

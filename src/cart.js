@@ -56,6 +56,12 @@ supabase.auth.onAuthStateChange(async (event, session) => {
 
 // Cart operations
 export function addToCart(productId, size = 'M', quantity = 1) {
+  const product = getProductById(productId);
+  if (product && product.badge === 'Épuisé') {
+    alert("Désolé, ce produit est en rupture de stock.");
+    return false;
+  }
+  
   quantity = clampQuantity(quantity);
   const existing = cart.find(item => item.id === productId && item.size === size);
   if (existing) {
