@@ -42,7 +42,7 @@ const newProducts = [
     sizes: ["XS", "S", "M", "L", "XL"],
     rating: 4.9,
     reviews: 210,
-    badge: "Popular",
+    badge: "Épuisé",
     material: "100% Cotton",
     care: "Machine wash warm, tumble dry low"
   },
@@ -61,7 +61,7 @@ const newProducts = [
     sizes: ["S", "M", "L"],
     rating: 4.7,
     reviews: 88,
-    badge: "New",
+    badge: "Épuisé",
     material: "100% Cotton",
     care: "Machine wash cold"
   },
@@ -80,7 +80,7 @@ const newProducts = [
     sizes: ["XS", "S", "M", "L"],
     rating: 4.6,
     reviews: 56,
-    badge: "Sale",
+    badge: "Épuisé",
     material: "100% Cotton",
     care: "Machine wash cold, tumble dry low"
   },
@@ -164,7 +164,7 @@ const newProducts = [
     id: "sky-blue-leaf-bamboo-set",
     name: "Sky Blue Leaf Short Set",
     category: "Bamboo",
-    price: 105,
+    price: 250,
     originalPrice: null,
     image: "/images/v.jpeg",
     images: ["/images/v.jpeg"],
@@ -194,7 +194,7 @@ const newProducts = [
     sizes: ["S", "M", "L"],
     rating: 4.5,
     reviews: 64,
-    badge: null,
+    badge: "Épuisé",
     material: "100% Cotton",
     care: "Machine wash warm"
   },

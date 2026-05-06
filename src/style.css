@@ -3518,6 +3518,11 @@ button {
   color: #fff;
 }
 
+.shop-card__badge--épuisé {
+  background: #36454f;
+  color: #fff;
+}
+
 .shop-card__actions {
   position: absolute;
   bottom: 14px;
@@ -3778,6 +3783,7 @@ button {
 .pdp__badge--new { background: #7dab8e; color: #fff; }
 .pdp__badge--exclusive { background: linear-gradient(135deg, #a882b5, #cdb4d6); color: #fff; }
 .pdp__badge--premium { background: linear-gradient(135deg, #c4929b, #e0c4c8); color: #fff; }
+.pdp__badge--épuisé { background: #36454f; color: #fff; }
 
 /* --- Info Column --- */
 .pdp__info {

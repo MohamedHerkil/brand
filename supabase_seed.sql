@@ -31,7 +31,7 @@ VALUES
   'A fun and playful pink flamingo print set. Made from soft, breathable cotton, perfect for warm nights and lazy weekend lounging.',
   ARRAY['100% Breathable Cotton', 'Playful Print', 'Relaxed Fit', 'Short Sleeves'],
   ARRAY['XS', 'S', 'M', 'L', 'XL'],
-  4.9, 210, 'Popular', '100% Cotton', 'Machine wash warm, tumble dry low'),
+  4.9, 210, 'Épuisé', '100% Cotton', 'Machine wash warm, tumble dry low'),
 
 ('cactus-desert-short-set', 'Cactus Desert Short Set', 'Cotton', 279, NULL, '/images/d.png',
   ARRAY['/images/d.png', '/images/d2.jpeg', '/images/d3.jpeg', '/images/d4.png'],
@@ -39,7 +39,7 @@ VALUES
   'Stay cool with our quirky cactus and floral print short set. Lightweight and breezy, designed for maximum comfort during the warmer seasons.',
   ARRAY['Lightweight Cotton Blend', 'Desert Print', 'Adjustable Drawstring', 'V-Neck Collar'],
   ARRAY['S', 'M', 'L'],
-  4.7, 88, 'New', '100% Cotton', 'Machine wash cold'),
+  4.7, 88, 'Épuisé', '100% Cotton', 'Machine wash cold'),
 
 ('crimson-triangles-pant-set', 'Crimson Triangles Pant Set', 'Cotton', 180, NULL, '/images/f.png',
   ARRAY['/images/f.png'],
@@ -47,7 +47,7 @@ VALUES
   'A modern geometric take on classic pajamas. This soft pink set features a dark red triangle pattern, bringing a touch of contemporary style to your sleepwear.',
   ARRAY['Soft Touch Cotton', 'Geometric Pattern', 'Full-length Pants', 'Notched Collar'],
   ARRAY['XS', 'S', 'M', 'L'],
-  4.6, 56, 'Sale', '100% Cotton', 'Machine wash cold, tumble dry low'),
+  4.6, 56, 'Épuisé', '100% Cotton', 'Machine wash cold, tumble dry low'),
 
 ('leopard-print-satin-set', 'Leopard Print Satin Set', 'Satin', 199, NULL, '/images/g.png',
   ARRAY['/images/g.png', '/images/j.png'],
@@ -81,7 +81,7 @@ VALUES
   ARRAY['XS', 'S', 'M', 'L', 'XL'],
   4.7, 118, NULL, '95% Bamboo Viscose, 5% Spandex', 'Machine wash cold'),
 
-('sky-blue-leaf-bamboo-set', 'Sky Blue Leaf Short Set', 'Bamboo', 180, NULL, '/images/v.jpeg',
+('sky-blue-leaf-bamboo-set', 'Sky Blue Leaf Short Set', 'Bamboo', 250, NULL, '/images/v.jpeg',
   ARRAY['/images/v.jpeg'],
   'Sky Blue', '#a8c0d8',
   'A serene sky blue variant of our cooling bamboo short set, featuring a delicate white leaf pattern.',
@@ -95,7 +95,7 @@ VALUES
   'Crisp white cotton accented with light purple arrow motifs and matching purple piping. Simple, fresh, and comfortable.',
   ARRAY['Crisp Cotton', 'Purple Piping', 'Short Sleeves', 'Lightweight'],
   ARRAY['S', 'M', 'L'],
-  4.5, 64, NULL, '100% Cotton', 'Machine wash warm'),
+  4.5, 64, 'Épuisé', '100% Cotton', 'Machine wash warm'),
 
 ('blush-satin-sleep-set', 'Blush Satin Sleep Set', 'Satin', 599, NULL, '/images/yy.png',
   ARRAY['/images/yy.png'],
@@ -255,7 +255,7 @@ VALUES
   'Exclusive new Imperia collection.',
   ARRAY['Premium Quality', 'Comfortable Fit'],
   ARRAY['S', 'M', 'L', 'XL'],
-  5.0, 10, 'New', 'Cotton', 'Machine wash cold'),
+  5.0, 10, 'Épuisé', 'Cotton', 'Machine wash cold'),
 
 -- =============================================
 -- KIDS COLLECTION
