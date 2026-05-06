@@ -87,9 +87,12 @@ function renderProducts(productList) {
           <span class="shop-card__color-name">${product.color}</span>
         </div>
         <div class="shop-card__price-row">
-          ${hasPromo ? `<span class="shop-card__price-old">${product.originalPrice} MAD</span>` : ''}
-          <span class="shop-card__price ${hasPromo ? 'shop-card__price--sale' : ''}">${product.price} MAD</span>
-          ${hasPromo ? `<span class="shop-card__discount-tag">-${discountPercent}%</span>` : ''}
+          ${product.price <= 0
+            ? `<span class="shop-card__price shop-card__price--inquiry">Prix sur demande</span>`
+            : `${hasPromo ? `<span class="shop-card__price-old">${product.originalPrice} MAD</span>` : ''}
+               <span class="shop-card__price ${hasPromo ? 'shop-card__price--sale' : ''}">${product.price} MAD</span>
+               ${hasPromo ? `<span class="shop-card__discount-tag">-${discountPercent}%</span>` : ''}`
+          }
         </div>
         ${hasPromo ? `<div class="shop-card__promo-label"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Offre limitée</div>` : ''}
       </div>

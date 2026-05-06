@@ -397,8 +397,11 @@ function renderRelated() {
         </div>
         <h3 class="shop-card__name">${p.name}</h3>
         <div class="shop-card__price-row">
-          ${p.originalPrice ? `<span class="shop-card__price-old">${p.originalPrice} MAD</span>` : ''}
-          <span class="shop-card__price">${p.price} MAD</span>
+          ${p.price <= 0
+            ? `<span class="shop-card__price shop-card__price--inquiry">Prix sur demande</span>`
+            : `${p.originalPrice ? `<span class="shop-card__price-old">${p.originalPrice} MAD</span>` : ''}
+               <span class="shop-card__price">${p.price} MAD</span>`
+          }
         </div>
       </div>
     </a>

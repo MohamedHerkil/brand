@@ -16,7 +16,7 @@ if (error) {
   }));
 }
 
-export const categories = ['All', 'Silk', 'Satin', 'Cotton', 'Linen', 'Bamboo', 'Cashmere'];
+export const categories = ['All', 'Silk', 'Satin', 'Cotton', 'Linen', 'Bamboo', 'Cashmere', 'Kids'];
 
 export const sortOptions = [
   { value: 'featured', label: 'Featured' },
