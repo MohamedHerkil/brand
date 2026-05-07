@@ -42,6 +42,7 @@ export const collections = [
       'amethyst-arrows-short-set', 'blush-satin-sleep-set', 'premium-set-add1',
       't-collection', 's-collection', 'y-collection', 'q-collection',
       'o-collection', 'tt-collection', 'u-collection', 'i-collection',
+      'n-collection', 'n2-collection', 'n3-collection',
     ],
   },
   {

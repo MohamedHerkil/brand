@@ -257,6 +257,30 @@ VALUES
   ARRAY['S', 'M', 'L', 'XL'],
   5.0, 10, 'Épuisé', 'Cotton', 'Machine wash cold'),
 
+('n-collection', 'Napoli Satin Lounge Set', 'Satin', 399, NULL, '/images/n.png',
+  ARRAY['/images/n.png'],
+  'Multi', '#000000',
+  'Raffinement à l''italienne. Un ensemble lounge en satin doux et fluide, inspiré de l''élégance napolitaine pour des nuits inoubliables.',
+  ARRAY['Satin Premium', 'Coupe Fluide', 'Confort Absolu', 'Finitions Soignées'],
+  ARRAY['S', 'M', 'L', 'XL'],
+  5.0, 10, 'New', 'Satin', 'Machine wash delicate'),
+
+('n2-collection', 'Novara Silk Dream Set', 'Silk', 399, NULL, '/images/n2.png',
+  ARRAY['/images/n2.png'],
+  'Multi', '#000000',
+  'L''art du sommeil luxueux. Un ensemble en soie soyeuse inspiré de la douceur de Novara, pour celles qui ne font aucun compromis sur le style.',
+  ARRAY['Soie Luxueuse', 'Toucher Soyeux', 'Design Exclusif', 'Confort Premium'],
+  ARRAY['S', 'M', 'L', 'XL'],
+  5.0, 10, 'New', 'Silk', 'Hand wash cold'),
+
+('n3-collection', 'Nizza Cotton Comfort Set', 'Cotton', 399, NULL, '/images/n3.png',
+  ARRAY['/images/n3.png'],
+  'Multi', '#000000',
+  'Douceur méditerranéenne. Un ensemble en coton ultra-doux qui allie confort et élégance, inspiré du charme côtier de Nice.',
+  ARRAY['Coton Ultra-Doux', 'Respirant', 'Coupe Relaxée', 'Style Méditerranéen'],
+  ARRAY['S', 'M', 'L', 'XL'],
+  5.0, 10, 'New', 'Cotton', 'Machine wash cold'),
+
 -- =============================================
 -- KIDS COLLECTION
 -- =============================================

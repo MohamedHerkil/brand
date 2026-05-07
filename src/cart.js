@@ -73,7 +73,6 @@ export function addToCart(productId, size = 'M', quantity = 1) {
   updateCartUI();
   animateCartBadge();
   // Show toast notification
-  const product = getProductById(productId);
   if (product) showCartToast(product, size, quantity);
 }
 

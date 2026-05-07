@@ -85,7 +85,7 @@ function renderUpsell() {
   if (!upsellContainer) return;
 
   // Find a product not in the cart
-  const availableUpsells = products.filter(p => !cart.some(item => item.id === p.id) && p.price > 0);
+  const availableUpsells = products.filter(p => !cart.some(item => item.id === p.id) && p.price > 0 && p.badge !== 'Épuisé');
   
   if (availableUpsells.length === 0) {
     upsellContainer.style.display = 'none';
