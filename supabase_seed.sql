@@ -63,7 +63,7 @@ VALUES
   'Breathe in the calm with this delicate lavender botanical print. Designed with long pants and short sleeves for the perfect transitional weather set.',
   ARRAY['Botanical Print', 'Soft Cotton Weave', 'Relaxed Trousers', 'Chest Pocket'],
   ARRAY['XS', 'S', 'M', 'L'],
-  4.8, 95, NULL, '100% Cotton', 'Machine wash warm'),
+  4.8, 95, 'Épuisé', '100% Cotton', 'Machine wash warm'),
 
 ('casablanca-silk-pant-set', 'Casablanca Silk Pant Set', 'Silk', 250, NULL, '/images/p1.jpeg',
   ARRAY['/images/p1.jpeg', '/images/p2.jpeg', '/images/p3.jpeg', '/images/p4.jpeg', '/images/p5.jpeg', '/images/p6.jpeg', '/images/p7.jpeg'],
@@ -255,7 +255,7 @@ VALUES
   'Exclusive new Imperia collection.',
   ARRAY['Premium Quality', 'Comfortable Fit'],
   ARRAY['S', 'M', 'L', 'XL'],
-  5.0, 10, 'Épuisé', 'Cotton', 'Machine wash cold'),
+  5.0, 10, 'New', 'Cotton', 'Machine wash cold'),
 
 ('n-collection', 'Napoli Satin Lounge Set', 'Satin', 399, NULL, '/images/n.png',
   ARRAY['/images/n.png'],

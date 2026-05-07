@@ -192,7 +192,7 @@ const newArrivalsData = [
   { id: 'o-collection', name: 'Olympia Silk Set', category: 'Silk', price: 250, image: '/images/o.png', rating: 5.0, reviews: 10, badge: 'New' },
   { id: 'tt-collection', name: 'Treviso Silk Sleepwear', category: 'Silk', price: 280, image: '/images/tt.png', rating: 5.0, reviews: 10, badge: 'New' },
   { id: 'u-collection', name: 'Umbria Classic Lounge', category: 'Cotton', price: 250, image: '/images/u.png', rating: 5.0, reviews: 10, badge: 'New' },
-  { id: 'i-collection', name: 'Imperia Elegance Set', category: 'Cotton', price: 290, image: '/images/i.png', rating: 5.0, reviews: 10, badge: 'Épuisé' }
+  { id: 'i-collection', name: 'Imperia Elegance Set', category: 'Cotton', price: 290, image: '/images/i.png', rating: 5.0, reviews: 10, badge: 'New' }
 ];
 
 // Ensure they exist in the global products array for the cart logic to work
