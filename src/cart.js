@@ -1,5 +1,5 @@
 /* ============================================
-   HERABELLA — Cart Module (Shared)
+   WA RIIIDER — Cart Module (Shared)
    ============================================ */
 
 import gsap from 'gsap';
@@ -13,7 +13,7 @@ let cartOpen = false;
 
 function loadCart() {
   try {
-    const saved = localStorage.getItem('herabella-cart');
+    const saved = localStorage.getItem('wariiider-cart');
     if (saved) {
       const parsed = JSON.parse(saved);
       cart = Array.isArray(parsed) ? parsed.filter(isValidCartItem) : [];
@@ -23,7 +23,7 @@ function loadCart() {
 }
 
 async function saveCart() {
-  localStorage.setItem('herabella-cart', JSON.stringify(cart));
+  localStorage.setItem('wariiider-cart', JSON.stringify(cart));
 
   const { data: { session } } = await supabase.auth.getSession();
   if (session && session.user) {
@@ -44,12 +44,12 @@ supabase.auth.onAuthStateChange(async (event, session) => {
     const { data, error } = await supabase.from('carts').select('*').eq('user_id', session.user.id).single();
     if (data && data.items && data.items.length > 0) {
       cart = data.items;
-      localStorage.setItem('herabella-cart', JSON.stringify(cart));
+      localStorage.setItem('wariiider-cart', JSON.stringify(cart));
       if (typeof updateCartUI !== 'undefined') updateCartUI(); // May not be hoisted, so wait for it to be defined
     }
   } else if (event === 'SIGNED_OUT') {
     cart = [];
-    localStorage.removeItem('herabella-cart');
+    localStorage.removeItem('wariiider-cart');
     if (typeof updateCartUI !== 'undefined') updateCartUI();
   }
 });
@@ -89,7 +89,7 @@ function showCartToast(product, size, quantity) {
   const img = product.images?.[0] || product.image;
   toast.querySelector('.cart-toast__image img').src = img;
   toast.querySelector('.cart-toast__title').textContent = product.name;
-  toast.querySelector('.cart-toast__detail').textContent = `Taille ${size} · Qté ${quantity} · ${product.price * quantity} MAD`;
+  toast.querySelector('.cart-toast__detail').textContent = `Size ${size} · Qté ${quantity} · ${product.price * quantity} MAD`;
 
   // Reset & animate in
   if (toastTimer) { clearTimeout(toastTimer); gsap.killTweensOf(toast); }
@@ -118,7 +118,7 @@ export function showAlreadyInBagModal(product, size, existingQty, onConfirm) {
   const img = product.images?.[0] || product.image;
   modal.querySelector('.already-in-bag-modal__product-img img').src = img;
   modal.querySelector('.already-in-bag-modal__product-name').textContent = product.name;
-  modal.querySelector('.already-in-bag-modal__product-meta').textContent = `Taille ${size} · ${product.price} MAD`;
+  modal.querySelector('.already-in-bag-modal__product-meta').textContent = `Size ${size} · ${product.price} MAD`;
   modal.querySelector('.already-in-bag-modal__qty-display').textContent = `×${existingQty} dans le panier`;
 
   modal.classList.add('active');
@@ -334,7 +334,7 @@ export function initCartDrawer() {
     <div class="cart-overlay" id="cart-overlay"></div>
     <aside class="cart-drawer" id="cart-drawer">
       <div class="cart-drawer__header">
-        <h3 class="cart-drawer__title">Votre Panier</h3>
+        <h3 class="cart-drawer__title">Your Bag</h3>
         <span class="cart-drawer__count">${getCartCount()} items</span>
         <button class="cart-drawer__close" id="cart-close-btn" aria-label="Close cart">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">

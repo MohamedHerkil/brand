@@ -1,5 +1,5 @@
 /* ============================================
-   HERABELLA — Shop Page JS
+   WA RIIIDER — Shop Page JS
    ============================================ */
 
 import './style.css';
@@ -59,7 +59,7 @@ function renderCard(product, index) {
                 <line x1="3" y1="6" x2="21" y2="6"></line>
                 <path d="M16 10a4 4 0 01-8 0"></path>
               </svg>
-              <span>Ajouter au Panier</span>
+              <span>Add to Bag</span>
             </button>
           `}
         </div>
@@ -185,7 +185,7 @@ function renderCollections() {
       // Visual feedback
       const span = btn.querySelector('span');
       const original = span.textContent;
-      span.textContent = 'Ajouté ✓';
+      span.textContent = 'Added ✓';
       btn.classList.add('added');
       gsap.fromTo(btn, { scale: 0.9 }, { scale: 1, duration: 0.3, ease: 'back.out(2)' });
       setTimeout(() => {

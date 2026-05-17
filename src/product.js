@@ -1,5 +1,5 @@
 /* ============================================
-   HERABELLA — Product Detail Page JS
+   WA RIIIDER — Product Detail Page JS
    ============================================ */
 
 import './style.css';
@@ -50,7 +50,7 @@ let isAnimating = false;
 
 // --- Populate page ---
 function populatePage() {
-  document.title = `${product.name} — Herabella`;
+  document.title = `${product.name} — WA RIIIDER`;
 
   // Breadcrumb
   document.getElementById('breadcrumb-name').textContent = product.name;
@@ -105,7 +105,7 @@ function populatePage() {
   const hasPromo = product.originalPrice && product.originalPrice > product.price && product.price > 0;
   const priceEl = document.getElementById('pdp-price');
   if (isZeroPrice) {
-    priceEl.textContent = 'Contactez-nous sur WhatsApp';
+    priceEl.textContent = 'Contact us on WhatsApp';
     priceEl.classList.add('pdp__price--whatsapp');
   } else {
     priceEl.textContent = `${product.price} MAD`;
@@ -138,8 +138,8 @@ function populatePage() {
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
       </div>
       <div class="pdp__urgency-content">
-        <div class="pdp__urgency-text">Dépêchez-vous ! La promo se termine bientôt</div>
-        <div class="pdp__urgency-subtext">Était ${product.originalPrice} MAD — Économisez ${savings} MAD aujourd'hui</div>
+        <div class="pdp__urgency-text">Hurry! This deal ends soon</div>
+        <div class="pdp__urgency-subtext">Was ${product.originalPrice} MAD — Save ${savings} MAD today</div>
       </div>
       <div class="pdp__urgency-countdown" id="pdp-countdown">
         <div class="pdp__countdown-unit"><span class="pdp__countdown-num" id="cd-hrs">00</span><span class="pdp__countdown-label">Hrs</span></div>
@@ -185,21 +185,21 @@ function updateAddButtonPrice() {
   const addBtn = document.getElementById('pdp-add-btn');
   const addPriceEl = document.getElementById('pdp-add-price');
   const isZeroPrice = !product.price || product.price <= 0;
-  const isOutOfStock = product.badge === 'Épuisé';
+  const isOutOfStock = product.badge === 'Sold Out';
 
   if (isOutOfStock) {
-    addBtn.innerHTML = `Rupture de Stock`;
+    addBtn.innerHTML = `Out of Stock`;
     addBtn.style.opacity = '0.5';
     addBtn.style.cursor = 'not-allowed';
     addBtn.disabled = true;
     addBtn.removeAttribute('id');
   } else if (isZeroPrice) {
-    addBtn.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.5.5 0 00.612.638l4.72-1.264A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.24 0-4.31-.726-5.993-1.956l-.418-.312-2.838.76.772-2.822-.343-.544A9.95 9.95 0 012 12C2 6.486 6.486 2 12 2s10 4.486 10 10-4.486 10-10 10z"/></svg> Demander le Prix sur WhatsApp`;
+    addBtn.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.5.5 0 00.612.638l4.72-1.264A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.24 0-4.31-.726-5.993-1.956l-.418-.312-2.838.76.772-2.822-.343-.544A9.95 9.95 0 012 12C2 6.486 6.486 2 12 2s10 4.486 10 10-4.486 10-10 10z"/></svg> Ask Price on WhatsApp`;
     addBtn.classList.add('pdp__add-btn--whatsapp');
     // Override click to open WhatsApp
     addBtn.removeAttribute('id');
     addBtn.addEventListener('click', () => {
-      const msg = encodeURIComponent(`Bonjour, je suis intéressé(e) par le produit "${product.name}". Pourriez-vous me communiquer le prix et la disponibilité ?`);
+      const msg = encodeURIComponent(`Hi, I'm interested in the product "${product.name}". Could you share the price and availability?`);
       window.open(`https://wa.me/212610700090?text=${msg}`, '_blank');
     });
   } else if (addPriceEl) {
@@ -318,7 +318,7 @@ function showAddedFeedback() {
       delay: 0.2,
       ease: "power4.inOut",
       onComplete: () => {
-        btn.innerHTML = `Ajouter au Panier — <span id="pdp-add-price">${product.price * quantity} MAD</span>`;
+        btn.innerHTML = `Add to Bag — <span id="pdp-add-price">${product.price * quantity} MAD</span>`;
         btn.classList.remove('added');
         gsap.set(btn, { width: '', flexGrow: '', padding: '' }); // Clear inline styles
       }
@@ -406,7 +406,7 @@ function renderRelated() {
         <h3 class="shop-card__name">${p.name}</h3>
         <div class="shop-card__price-row">
           ${p.price <= 0
-            ? `<span class="shop-card__price shop-card__price--inquiry">Prix sur demande</span>`
+            ? `<span class="shop-card__price shop-card__price--inquiry">Price on request</span>`
             : `${p.originalPrice ? `<span class="shop-card__price-old">${p.originalPrice} MAD</span>` : ''}
                <span class="shop-card__price">${p.price} MAD</span>`
           }
@@ -437,13 +437,13 @@ function renderBundle() {
   const bundleSection = document.getElementById('upsell-bundle');
   if (!bundleItems || !bundleSummary) return;
 
-  if (product.badge === 'Épuisé') {
+  if (product.badge === 'Sold Out') {
     if (bundleSection) bundleSection.style.display = 'none';
     return;
   }
 
-  const complementary = products.find(p => p.id !== product.id && p.price > 0 && p.badge !== 'Épuisé' && p.category !== product.category)
-    || products.find(p => p.id !== product.id && p.price > 0 && p.badge !== 'Épuisé');
+  const complementary = products.find(p => p.id !== product.id && p.price > 0 && p.badge !== 'Sold Out' && p.category !== product.category)
+    || products.find(p => p.id !== product.id && p.price > 0 && p.badge !== 'Sold Out');
   if (!complementary) {
     if (bundleSection) bundleSection.style.display = 'none';
     return;
@@ -492,10 +492,10 @@ function renderBundle() {
         <span class="upsell-bundle__total-old">${bundleTotal} MAD</span>
       </div>
     </div>
-    <span class="upsell-bundle__savings">ÉCONOMISEZ ${bundleDiscount} MAD · ${bundleDiscountPercent}% DE RÉDUCTION</span>
+    <span class="upsell-bundle__savings">SAVE ${bundleDiscount} MAD · ${bundleDiscountPercent}% OFF</span>
     <button class="upsell-bundle__add-btn" id="bundle-add-btn">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
-      Ajouter les Deux
+      Add Both to Bag
     </button>
   `;
 
@@ -503,10 +503,10 @@ function renderBundle() {
     addToCart(product.id, selectedSize, 1);
     addToCart(complementary.id, complementary.sizes[Math.floor(complementary.sizes.length / 2)], 1);
     const btn = document.getElementById('bundle-add-btn');
-    btn.innerHTML = 'Les Deux Ajoutés ✓';
+    btn.innerHTML = 'Both Added ✓';
     gsap.fromTo(btn, { scale: 0.95 }, { scale: 1, duration: 0.3, ease: 'back.out(2)' });
     setTimeout(() => {
-      btn.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg> Ajouter les Deux`;
+      btn.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg> Add Both to Bag`;
     }, 2000);
   });
 
@@ -528,9 +528,9 @@ function updateShippingProgress() {
   if (!msgEl || !fillEl) return;
 
   if (remaining <= 0) {
-    msgEl.innerHTML = `🎉 Vous avez débloqué la <strong>livraison GRATUITE !</strong>`;
+    msgEl.innerHTML = `🎉 You've unlocked <strong>FREE shipping!</strong>`;
   } else {
-    msgEl.innerHTML = `Ajoutez <strong>${remaining} MAD</strong> pour la <strong>livraison GRATUITE</strong>`;
+    msgEl.innerHTML = `Add <strong>${remaining} MAD</strong> more for <strong>FREE shipping</strong>`;
   }
   fillEl.style.width = `${percent}%`;
 }
@@ -541,7 +541,7 @@ function renderAddons() {
   if (!track) return;
 
   const addons = products
-    .filter(p => p.id !== product.id && p.price > 0 && p.badge !== 'Épuisé')
+    .filter(p => p.id !== product.id && p.price > 0 && p.badge !== 'Sold Out')
     .sort(() => Math.random() - 0.5)
     .slice(0, 5);
 
@@ -558,7 +558,7 @@ function renderAddons() {
           ${hasPromo ? `<span style="text-decoration:line-through;color:var(--text-dim);font-size:0.75rem;margin-right:6px">${p.originalPrice} MAD</span>` : ''}
           <span ${hasPromo ? 'style="color:var(--accent);font-weight:600"' : ''}>${p.price} MAD</span>
         </div>
-        <button class="addon-card__add" data-id="${p.id}" data-size="${p.sizes[Math.floor(p.sizes.length / 2)]}">+ Ajouter</button>
+        <button class="addon-card__add" data-id="${p.id}" data-size="${p.sizes[Math.floor(p.sizes.length / 2)]}">+ Add</button>
       </div>
     </div>
   `}).join('');
@@ -582,11 +582,11 @@ function renderAddons() {
       }
 
       addToCart(addonId, addonSize, 1);
-      btn.textContent = 'Ajouté ✓';
+      btn.textContent = 'Added ✓';
       btn.classList.add('added');
       gsap.fromTo(btn, { scale: 0.9 }, { scale: 1, duration: 0.25, ease: 'back.out(2)' });
       setTimeout(() => {
-        btn.textContent = '+ Ajouter';
+        btn.textContent = '+ Add';
         btn.classList.remove('added');
       }, 1800);
     });
@@ -598,13 +598,43 @@ function renderAddons() {
   });
 }
 
-// --- Entry animations ---
-gsap.from('#pdp-images', {
-  opacity: 0, x: -40, duration: 0.8, delay: 0.2, ease: 'power3.out'
-});
-gsap.from('#pdp-info', {
-  opacity: 0, x: 40, duration: 0.8, delay: 0.3, ease: 'power3.out'
-});
+// --- Entry animations — Premium staggered reveal ---
+const entryTl = gsap.timeline({ delay: 0.15 });
+
+// Image gallery — scale up from slightly smaller with a Ken Burns vibe
+entryTl.from('#pdp-images', {
+  opacity: 0, scale: 0.95, y: 30,
+  duration: 1.0, ease: 'power3.out',
+}, 0);
+
+// Info column elements cascade in with stagger
+entryTl.from('#pdp-info .pdp__category', {
+  opacity: 0, y: 20, duration: 0.5, ease: 'power3.out',
+}, 0.2);
+entryTl.from('#pdp-info .pdp__name', {
+  opacity: 0, y: 30, duration: 0.6, ease: 'power3.out',
+}, 0.3);
+entryTl.from('#pdp-info .pdp__rating', {
+  opacity: 0, y: 15, duration: 0.4, ease: 'power3.out',
+}, 0.4);
+entryTl.from('#pdp-info .pdp__price-row', {
+  opacity: 0, y: 15, duration: 0.4, ease: 'power3.out',
+}, 0.45);
+entryTl.from('#pdp-info .pdp__description', {
+  opacity: 0, y: 15, duration: 0.4, ease: 'power3.out',
+}, 0.5);
+entryTl.from('#pdp-info .pdp__option', {
+  opacity: 0, y: 15, stagger: 0.08, duration: 0.4, ease: 'power3.out',
+}, 0.55);
+entryTl.from('#pdp-info .pdp__add-row', {
+  opacity: 0, y: 20, duration: 0.5, ease: 'power3.out',
+}, 0.65);
+entryTl.from('#pdp-info .pdp__trust-row', {
+  opacity: 0, y: 15, duration: 0.4, ease: 'power3.out',
+}, 0.75);
+entryTl.from('#pdp-info .pdp__features-wrap, #pdp-info .pdp__accordions', {
+  opacity: 0, y: 15, stagger: 0.08, duration: 0.4, ease: 'power3.out',
+}, 0.8);
 
 // --- Init ---
 populatePage();

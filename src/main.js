@@ -1,5 +1,5 @@
 /* ============================================
-   HERABELLA — Store Homepage JS
+   WA RIIIDER — Store Homepage JS
    ============================================ */
 
 import './style.css';
@@ -101,7 +101,7 @@ document.querySelectorAll('.nav__link').forEach(link => {
 
 function renderProductCard(product) {
   const isZeroPrice = !product.price || product.price <= 0;
-  const priceDisplay = isZeroPrice ? 'Contactez-nous sur WhatsApp' : `${product.price} MAD`;
+  const priceDisplay = isZeroPrice ? 'Contact us on WhatsApp' : `${product.price} MAD`;
   const hasPromo = product.originalPrice && product.originalPrice > product.price && product.price > 0;
   const discountPercent = hasPromo ? Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100) : 0;
 
@@ -111,9 +111,9 @@ function renderProductCard(product) {
         <img src="${product.image}" alt="${product.name}" class="shop-card__image" loading="lazy" />
         ${product.badge ? `<span class="shop-card__badge shop-card__badge--${product.badge.toLowerCase().replace(/\s+/g, '-')}">${product.badge}</span>` : ''}
         ${!isZeroPrice ? `<div class="shop-card__actions">
-          ${product.badge === 'Épuisé' ? `
+          ${product.badge === 'Sold Out' ? `
             <div class="shop-card__quick-add" style="opacity:0.5;cursor:not-allowed;" onclick="event.preventDefault(); event.stopPropagation();">
-              <span>Rupture de Stock</span>
+              <span>Out of Stock</span>
             </div>
           ` : `
             <button class="shop-card__quick-add" data-id="${product.id}" aria-label="Add ${product.name} to bag">
@@ -122,7 +122,7 @@ function renderProductCard(product) {
                 <line x1="3" y1="6" x2="21" y2="6"></line>
                 <path d="M16 10a4 4 0 01-8 0"></path>
               </svg>
-              <span>Ajouter au Panier</span>
+              <span>Add to Bag</span>
             </button>
           `}
         </div>` : ''}
@@ -142,8 +142,8 @@ function renderProductCard(product) {
           <span class="shop-card__price ${hasPromo ? 'shop-card__price--sale' : ''} ${isZeroPrice ? 'shop-card__price--whatsapp' : ''}">${priceDisplay}</span>
           ${hasPromo ? `<span class="shop-card__discount-tag">-${discountPercent}%</span>` : ''}
         </div>
-        ${isZeroPrice ? `<div class="shop-card__whatsapp-note"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.5.5 0 00.612.638l4.72-1.264A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.24 0-4.31-.726-5.993-1.956l-.418-.312-2.838.76.772-2.822-.343-.544A9.95 9.95 0 012 12C2 6.486 6.486 2 12 2s10 4.486 10 10-4.486 10-10 10z"/></svg> Prix & disponibilité via WhatsApp</div>` : ''}
-        ${hasPromo ? `<div class="shop-card__promo-label"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Offre limitée</div>` : ''}
+        ${isZeroPrice ? `<div class="shop-card__whatsapp-note"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.5.5 0 00.612.638l4.72-1.264A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.24 0-4.31-.726-5.993-1.956l-.418-.312-2.838.76.772-2.822-.343-.544A9.95 9.95 0 012 12C2 6.486 6.486 2 12 2s10 4.486 10 10-4.486 10-10 10z"/></svg> Price & availability via WhatsApp</div>` : ''}
+        ${hasPromo ? `<div class="shop-card__promo-label"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Limited offer</div>` : ''}
       </div>
     </a>
   `;
@@ -172,7 +172,7 @@ function attachQuickAddListeners(container) {
       addToCart(id, 'M', 1);
       const span = btn.querySelector('span');
       const original = span.textContent;
-      span.textContent = 'Ajouté ✓';
+      span.textContent = 'Added ✓';
       btn.classList.add('added');
       gsap.fromTo(btn, { scale: 0.9 }, { scale: 1, duration: 0.3, ease: 'back.out(2)' });
       setTimeout(() => {
@@ -185,14 +185,14 @@ function attachQuickAddListeners(container) {
 
 // New Arrivals — custom manual collections
 const newArrivalsData = [
-  { id: 't-collection', name: 'Toscana Lounge Set', category: 'Cotton', price: 280, image: '/images/t.jpg', rating: 5.0, reviews: 10, badge: 'New' },
-  { id: 's-collection', name: 'Sorrento Sleep Set', category: 'Cotton', price: 250, image: '/images/s.jpg', rating: 5.0, reviews: 10, badge: 'New' },
-  { id: 'y-collection', name: 'Verona Cotton Set', category: 'Cotton', price: 250, image: '/images/y.jpg', rating: 5.0, reviews: 10, badge: 'New' },
-  { id: 'q-collection', name: 'Milano Classic Set', category: 'Cotton', price: 250, image: '/images/q.jpg', rating: 5.0, reviews: 10, badge: 'New' },
-  { id: 'o-collection', name: 'Olympia Silk Set', category: 'Silk', price: 250, image: '/images/o.png', rating: 5.0, reviews: 10, badge: 'New' },
-  { id: 'tt-collection', name: 'Treviso Silk Sleepwear', category: 'Silk', price: 280, image: '/images/tt.png', rating: 5.0, reviews: 10, badge: 'New' },
-  { id: 'u-collection', name: 'Umbria Classic Lounge', category: 'Cotton', price: 250, image: '/images/u.png', rating: 5.0, reviews: 10, badge: 'New' },
-  { id: 'i-collection', name: 'Imperia Elegance Set', category: 'Cotton', price: 290, image: '/images/i.png', rating: 5.0, reviews: 10, badge: 'New' }
+  { id: 'wr-classic-black', name: 'Classic Black Tee', category: 'Tees', price: 280, image: '/images/wr-classic-black.png', rating: 5.0, reviews: 10, badge: 'New' },
+  { id: 'wr-smoke-tee', name: 'Smoke Edition Tee', category: 'Tees', price: 250, image: '/images/wr-smoke-tee.png', rating: 5.0, reviews: 10, badge: 'New' },
+  { id: 'wr-white-varsity', name: 'White Varsity Tee', category: 'Tees', price: 250, image: '/images/wr-white-lookbook.png', rating: 5.0, reviews: 10, badge: 'New' },
+  { id: 'wr-gym-tee', name: 'Gym Edition Tee', category: 'Tees', price: 250, image: '/images/wr-gym.png', rating: 5.0, reviews: 10, badge: 'New' },
+  { id: 'wr-duo-black', name: 'Duo Black Tee', category: 'Tees', price: 250, image: '/images/wr-duo-black.jpg', rating: 5.0, reviews: 10, badge: 'New' },
+  { id: 'wr-oversized-logo', name: 'Oversized Logo Tee', category: 'Tees', price: 280, image: '/images/wr-classic-black.png', rating: 5.0, reviews: 10, badge: 'New' },
+  { id: 'wr-street-black', name: 'Street Black Tee', category: 'Tees', price: 250, image: '/images/wr-smoke-tee.png', rating: 5.0, reviews: 10, badge: 'New' },
+  { id: 'wr-riders-tee', name: 'Riders Edition Tee', category: 'Tees', price: 290, image: '/images/wr-gym.png', rating: 5.0, reviews: 10, badge: 'New' }
 ];
 
 // Ensure they exist in the global products array for the cart logic to work
@@ -235,14 +235,12 @@ const blurTargets = [
   '.reviews__header',
   '.reviews__featured',
   '.review-card',
-  '.store-location__header',
-  '.store-location__info',
   '.new-footer .footer-reveal',
 ].join(', ');
 
 document.querySelectorAll(blurTargets).forEach(el => {
-  // Skip elements inside the manifesto (it has its own animation)
-  if (el.closest('#manifesto-trigger')) return;
+  // Skip elements inside the hero-split (it has its own animation)
+  if (el.closest('#hero-split-trigger')) return;
   el.classList.add('blur-reveal');
 });
 
@@ -265,149 +263,189 @@ ScrollTrigger.batch('.blur-reveal', {
 
 
 // ============================================
-// HERO — Italian Manifesto Scroll Animation
+// HERO — Kinetic Split Scroll Animation
 // ============================================
 
-const mMask = document.getElementById('manifesto-mask');
-const mImage1 = document.getElementById('manifesto-bg-1');
-const mImage2 = document.getElementById('manifesto-bg-2');
-const mImage3 = document.getElementById('manifesto-bg-3');
-const mOverlay = document.getElementById('manifesto-bg-overlay');
-const mPhrase1 = document.getElementById('m-phrase1');
-const mPhrase2 = document.getElementById('m-phrase2');
-const mPhrase3 = document.getElementById('m-phrase3');
-const mExitText = document.getElementById('m-exit-text');
-const mUl1 = document.getElementById('underline-1');
-const mUl2 = document.getElementById('underline-2');
-const mUl3 = document.getElementById('underline-3');
+const heroLineTop = document.getElementById('hero-line-top');
+const heroLineBottom = document.getElementById('hero-line-bottom');
+const heroCharsTop = heroLineTop?.querySelectorAll('[data-char]');
+const heroCharsBottom = heroLineBottom?.querySelectorAll('[data-char]');
+const heroGlow = document.getElementById('hero-glow');
+const heroImage = document.getElementById('hero-image');
+const heroTagline = document.getElementById('hero-tagline');
+const heroCta = document.getElementById('hero-cta');
+const heroScroll = document.getElementById('hero-scroll');
+const heroStars = [
+  document.getElementById('hero-star-1'),
+  document.getElementById('hero-star-2'),
+  document.getElementById('hero-star-3'),
+  document.getElementById('hero-star-4'),
+].filter(Boolean);
 
-const mWords1 = mPhrase1?.querySelectorAll('[data-word]');
-const mWords2 = mPhrase2?.querySelectorAll('[data-word]');
-const mWords3 = mPhrase3?.querySelectorAll('[data-word]');
-const mCta = mPhrase3?.querySelector('[data-cta]');
-const mExitWords = mExitText?.querySelectorAll('[data-word]');
+const heroScrollDistance = isMobile ? 2000 : 3000;
 
-// Initial states — set all 3 images, show only #1
-const heroInitCircle = isMobile ? 'circle(5% at 50% 50%)' : 'circle(3% at 50% 50%)';
-const heroIntroLanded = isMobile ? 'circle(22% at 50% 50%)' : 'circle(15% at 50% 50%)';
-const heroScrollDistance = isMobile ? 2800 : 4000;
-const heroWordY = isMobile ? 40 : 60;
+// --- Initial States ---
+if (heroCharsTop) gsap.set(heroCharsTop, { y: 120, opacity: 0, rotateX: -45, scale: 0.8 });
+if (heroCharsBottom) gsap.set(heroCharsBottom, { y: 120, opacity: 0, rotateX: -45, scale: 0.8 });
+gsap.set(heroGlow, { width: 0, height: 0, opacity: 0 });
+gsap.set(heroImage, { opacity: 0, scale: 0.6, y: 40 });
+gsap.set(heroTagline, { opacity: 0, y: 30, scale: 0.9 });
+gsap.set(heroCta, { opacity: 0, y: 40 });
+gsap.set(heroStars, { opacity: 0, scale: 0, rotation: -180 });
 
-gsap.set(mMask, { clipPath: heroInitCircle });
-// Image 1 — active from the start, starts blurry
-gsap.set(mImage1, { scale: 1.3, filter: 'brightness(0.15) blur(16px)', opacity: 1 });
-// Image 2 & 3 — hidden, start blurry
-gsap.set(mImage2, { scale: 1.1, filter: 'brightness(0.45) blur(16px)', opacity: 0 });
-gsap.set(mImage3, { scale: 1.05, filter: 'brightness(0.35) blur(16px)', opacity: 0 });
-gsap.set(mOverlay, { opacity: 1 });
-if (mWords1) gsap.set(mWords1, { y: heroWordY, opacity: 0, rotateX: isMobile ? -8 : -15 });
-if (mWords2) gsap.set(mWords2, { y: heroWordY, opacity: 0, rotateX: isMobile ? -8 : -15 });
-if (mWords3) gsap.set(mWords3, { y: heroWordY, opacity: 0, rotateX: isMobile ? -8 : -15 });
-if (mCta) gsap.set(mCta, { y: 30, opacity: 0 });
-if (mExitWords) gsap.set(mExitWords, { y: 30, opacity: 0 });
-// DrawSVG Initial State (hidden)
-if (mUl1) gsap.set(mUl1, { drawSVG: "0%" });
-if (mUl2) gsap.set(mUl2, { drawSVG: "0%" });
-if (mUl3) gsap.set(mUl3, { drawSVG: "0%" });
-
-// ── AUTO-PLAY INTRO — Cinematic twixtor speed-ramp on page load ──
-// Runs BEFORE any scroll. Circle expands + Phrase 1 appears with ease ramp.
-const introTl = gsap.timeline({
-  delay: 0.3,
-  onComplete: () => {
-    // After intro lands, enable the scroll-driven timeline
-    ScrollTrigger.refresh();
-  }
+// --- AUTO-PLAY INTRO: Letters slam into position ---
+const heroIntro = gsap.timeline({
+  delay: 0.4,
+  onComplete: () => ScrollTrigger.refresh(),
 });
 
-// Circle mask: tiny → Phase 1 size with slow-to-fast-to-smooth ramp
-introTl.to(mMask, {
-  clipPath: heroIntroLanded,
-  duration: 2.0,
-  ease: 'power4.out',   // fast burst → smooth deceleration = twixtor feel
-}, 0);
-
-// Image 1 Ken Burns: zoom + brighten + unblur with the same ramp
-introTl.to(mImage1, {
-  scale: 1.08,
-  filter: 'brightness(0.45) blur(0px)',
-  duration: 2.2,
-  ease: 'power4.out',
-}, 0);
-
-// Phrase 1 words reveal — staggered pop-up after circle opens enough
-if (mWords1) {
-  introTl.to(mWords1, {
-    y: 0,
-    opacity: 1,
-    rotateX: 0,
-    stagger: 0.12,
-    duration: 0.9,
-    ease: 'power3.out',
-  }, 1.1);  // starts midway through circle expansion
+// "WA" letters slam in from below with stagger
+if (heroCharsTop) {
+  heroIntro.to(heroCharsTop, {
+    y: 0, opacity: 1, rotateX: 0, scale: 1,
+    stagger: 0.08,
+    duration: 1.0,
+    ease: 'power4.out',
+  }, 0);
 }
 
-// Underline 1 draws in after text lands
-if (mUl1) {
-  introTl.to(mUl1, { drawSVG: "100%", duration: 0.7, ease: 'power2.inOut' }, 1.8);
+// "RIIIDER" letters slam in with slightly more stagger
+if (heroCharsBottom) {
+  heroIntro.to(heroCharsBottom, {
+    y: 0, opacity: 1, rotateX: 0, scale: 1,
+    stagger: 0.05,
+    duration: 1.0,
+    ease: 'power4.out',
+  }, 0.15);
 }
 
-// ── SCROLL-DRIVEN TIMELINE — picks up from Phrase 1 exit ──
+// Subtle glow pulse on land
+heroIntro.to(heroGlow, {
+  width: '200px', height: '200px', opacity: 0.3,
+  duration: 0.8, ease: 'power2.out',
+}, 0.8);
+
+heroIntro.to(heroGlow, {
+  width: '80px', height: '80px', opacity: 0.1,
+  duration: 0.6, ease: 'power2.in',
+}, 1.6);
+
+// --- SCROLL-DRIVEN TIMELINE ---
 const heroTl = gsap.timeline({
   scrollTrigger: {
-    trigger: '#manifesto-trigger',
+    trigger: '#hero-split-trigger',
     start: 'top top',
     end: `+=${heroScrollDistance}`,
-    scrub: isMobile ? 0.4 : 0.6,
+    scrub: isMobile ? 0.3 : 0.5,
     pin: true,
     anticipatePin: 1,
     refreshPriority: 10,
   }
 });
 
-// ── PHASE 1 (scroll): Exit Phrase 1, begin expanding (0 → 1.3)
-if (mWords1) heroTl.to(mWords1, { y: -60, opacity: 0, stagger: 0.04, duration: 0.4, ease: 'power2.in' }, 0);
-if (mUl1) heroTl.to(mUl1, { drawSVG: "0%", duration: 0.3, ease: 'power2.in' }, 0);
+// ── PHASE 1: THE SPLIT (0 → 1.5)
+// "WA" moves up and slightly left
+heroTl.to(heroLineTop, {
+  yPercent: isMobile ? -120 : -160,
+  xPercent: isMobile ? -15 : -25,
+  duration: 1.5,
+  ease: 'power2.inOut',
+}, 0);
 
-// ── PHASE 2: Expand + Cross-Fade to Image 2 (0.4 → 2)
-heroTl.to(mMask, { clipPath: isMobile ? 'circle(50% at 50% 50%)' : 'circle(35% at 50% 50%)', duration: 0.8, ease: 'power2.inOut' }, 0.3);
-// Fade Image 2 in over Image 1 (cross-dissolve)
-heroTl.to(mImage2, { opacity: 1, duration: 0.7, ease: 'power2.inOut' }, 0.25);
-heroTl.to(mImage1, { scale: 1.15, filter: 'brightness(0.2) blur(12px)', duration: 0.7, ease: 'power2.in' }, 0.25);
-heroTl.to(mImage2, { scale: 1.04, filter: 'brightness(0.55) blur(0px)', duration: 1.2, ease: 'power2.out' }, 0.3);
-if (mWords2) heroTl.to(mWords2, { y: 0, opacity: 1, rotateX: 0, stagger: 0.08, duration: 0.5, ease: 'power3.out' }, 0.6);
-if (mUl2) {
-  heroTl.to(mUl2, { drawSVG: "100%", duration: 0.5, ease: 'power2.inOut' }, 0.9);
+// "RIIIDER" moves down and slightly right
+heroTl.to(heroLineBottom, {
+  yPercent: isMobile ? 120 : 160,
+  xPercent: isMobile ? 15 : 25,
+  duration: 1.5,
+  ease: 'power2.inOut',
+}, 0);
+
+// Individual chars get slight random rotation during split
+if (heroCharsTop) {
+  heroTl.to(heroCharsTop[0], { rotation: -8, duration: 1.5, ease: 'power2.inOut' }, 0);
+  heroTl.to(heroCharsTop[1], { rotation: 5, duration: 1.5, ease: 'power2.inOut' }, 0);
+}
+if (heroCharsBottom) {
+  heroCharsBottom.forEach((ch, i) => {
+    const rot = (i % 2 === 0) ? -3 + i : 4 - i;
+    heroTl.to(ch, { rotation: rot, duration: 1.5, ease: 'power2.inOut' }, 0);
+  });
 }
 
-// ── PHASE 3: Full Reveal + Cross-Fade to Image 3 (2 → 3.5)
-if (mWords2) heroTl.to(mWords2, { y: -60, opacity: 0, stagger: 0.04, duration: 0.4, ease: 'power2.in' }, 1.7);
-if (mUl2) heroTl.to(mUl2, { drawSVG: "0%", duration: 0.3, ease: 'power2.in' }, 1.7);
-heroTl.to(mMask, { clipPath: 'circle(100% at 50% 50%)', duration: 1, ease: 'power2.inOut' }, 1.8);
-// Fade Image 3 in over Image 2 (cross-dissolve) — warmest, most intimate shot
-heroTl.to(mImage3, { opacity: 1, duration: 0.8, ease: 'power2.inOut' }, 1.8);
-heroTl.to(mImage2, { scale: 1.12, filter: 'brightness(0.25) blur(12px)', duration: 0.8, ease: 'power2.in' }, 1.8);
-heroTl.to(mImage3, { scale: 1.0, filter: 'brightness(0.4) blur(0px)', duration: 1.0, ease: 'power2.out' }, 1.8);
-heroTl.to(mOverlay, { opacity: 0.3, duration: 0.8 }, 1.9);
-if (mWords3) heroTl.to(mWords3, { y: 0, opacity: 1, rotateX: 0, stagger: 0.1, duration: 0.6, ease: 'power3.out' }, 2.1);
-if (mUl3) {
-  heroTl.to(mUl3, { drawSVG: "100%", duration: 0.6, ease: 'power2.inOut' }, 2.4);
-}
-if (mCta) heroTl.to(mCta, { y: 0, opacity: 1, duration: 0.5, ease: 'power3.out' }, 2.5);
-heroTl.to({}, { duration: 0.4 }); // Hold
+// ── PHASE 2: REVEAL (0.3 → 2)
+// Purple glow expands from center
+heroTl.to(heroGlow, {
+  width: isMobile ? '300px' : '600px',
+  height: isMobile ? '300px' : '600px',
+  opacity: 0.6,
+  duration: 1.5,
+  ease: 'power2.out',
+}, 0.3);
 
-// ── PHASE 4: Exit — Reverse Circle Close (3.5 → 5)
-if (mCta) heroTl.to(mCta, { y: -30, opacity: 0, duration: 0.3, ease: 'power2.in' }, 3.1);
-if (mWords3) heroTl.to(mWords3, { y: -40, opacity: 0, stagger: 0.03, duration: 0.4, ease: 'power2.in' }, 3.2);
-if (mUl3) heroTl.to(mUl3, { drawSVG: "0%", duration: 0.4, ease: 'power2.in' }, 3.2);
-if (mExitWords) heroTl.to(mExitWords, { y: 0, opacity: 1, stagger: 0.1, duration: 0.5, ease: 'power3.out' }, 3.4);
-heroTl.to({}, { duration: 0.4 }); // Hold on exit text
-if (mExitWords) heroTl.to(mExitWords, { y: -30, opacity: 0, stagger: 0.05, duration: 0.4, ease: 'power2.in' }, 3.9);
-heroTl.to(mMask, { clipPath: isMobile ? 'circle(50% at 50% 50%)' : 'circle(35% at 50% 50%)', duration: 0.6, ease: 'power2.inOut' }, 4.1);
-heroTl.to(mMask, { clipPath: 'circle(0% at 50% 50%)', duration: 0.8, ease: 'power3.inOut' }, 4.5);
-heroTl.to(mImage3, { scale: 1.18, filter: 'brightness(0.15) blur(16px)', duration: 1.2, ease: 'power2.inOut' }, 4.1);
-heroTl.to(mOverlay, { opacity: 0.6, duration: 1, ease: 'power2.inOut' }, 4.3);
-heroTl.to({}, { duration: 0.4 }); // Final hold
+// Product image fades in and scales up
+heroTl.to(heroImage, {
+  opacity: 1, scale: 1, y: 0,
+  duration: 1.2,
+  ease: 'power3.out',
+}, 0.5);
+
+// Tagline slides up into view
+heroTl.to(heroTagline, {
+  opacity: 1, y: 0, scale: 1,
+  duration: 0.8,
+  ease: 'power3.out',
+}, 0.8);
+
+// CTA appears
+heroTl.to(heroCta, {
+  opacity: 1, y: 0,
+  duration: 0.6,
+  ease: 'power3.out',
+}, 1.0);
+
+// Floating stars spin in
+heroStars.forEach((star, i) => {
+  heroTl.to(star, {
+    opacity: 0.7, scale: 1, rotation: 0,
+    duration: 0.6,
+    ease: 'back.out(2)',
+  }, 0.6 + i * 0.1);
+});
+
+// Star continuous float (parallax-like on scrub)
+heroStars.forEach((star, i) => {
+  const dir = i % 2 === 0 ? 1 : -1;
+  heroTl.to(star, {
+    y: dir * (isMobile ? 20 : 40),
+    x: dir * (isMobile ? 10 : 20),
+    rotation: dir * 45,
+    duration: 2,
+    ease: 'none',
+  }, 0.8);
+});
+
+// Hide scroll indicator
+heroTl.to(heroScroll, { opacity: 0, y: 20, duration: 0.3 }, 0);
+
+// ── PHASE 3: HOLD (2 → 2.5)
+heroTl.to({}, { duration: 0.5 }); // hold for readability
+
+// ── PHASE 4: EXIT (2.5 → 3.5)
+// Everything fades out and scales down
+heroTl.to(heroImage, { opacity: 0, scale: 0.8, duration: 0.6, ease: 'power2.in' }, 2.5);
+heroTl.to(heroTagline, { opacity: 0, y: -20, duration: 0.4, ease: 'power2.in' }, 2.5);
+heroTl.to(heroCta, { opacity: 0, y: -20, duration: 0.4, ease: 'power2.in' }, 2.6);
+heroTl.to(heroGlow, { opacity: 0, width: '0px', height: '0px', duration: 0.8, ease: 'power2.in' }, 2.5);
+heroStars.forEach((star, i) => {
+  heroTl.to(star, { opacity: 0, scale: 0, duration: 0.4, ease: 'power2.in' }, 2.5 + i * 0.05);
+});
+
+// Text lines continue moving further out
+heroTl.to(heroLineTop, { yPercent: -250, opacity: 0, duration: 0.8, ease: 'power2.in' }, 2.7);
+heroTl.to(heroLineBottom, { yPercent: 250, opacity: 0, duration: 0.8, ease: 'power2.in' }, 2.7);
+heroTl.to({}, { duration: 0.3 }); // final hold
+
+
 
 // ============================================
 // TRUST BAR
@@ -485,13 +523,13 @@ gsap.from('.categories__header .section-tag, .categories__title, .categories__su
 // WARM CREAMY THEME SCRUB
 // ============================================
 gsap.to('html', {
-  '--bg-primary': '#efeae2',
-  '--bg-secondary': '#e6e0d6',
-  '--bg-card': '#f7f4ee',
-  '--text': '#36312e',
-  '--text-muted': '#8f8883',
-  '--border': 'rgba(54, 49, 46, 0.08)',
-  '--border-strong': 'rgba(196, 146, 155, 0.25)',
+  '--bg-primary': '#EFEAE4',
+  '--bg-secondary': '#E6E0D8',
+  '--bg-card': '#FAF8F5',
+  '--text': '#1D1D1F',
+  '--text-muted': '#6E6E73',
+  '--border': 'rgba(0, 0, 0, 0.06)',
+  '--border-strong': 'rgba(123, 47, 242, 0.15)',
   scrollTrigger: {
     trigger: '#new-arrivals',
     start: 'top 80%',
@@ -680,8 +718,8 @@ gsap.from('.last-chance__perk', {
 // ============================================
 // BRAND SECTION
 // ============================================
-const brandsRow1 = ['Brandeek', 'Binova', 'Masca', 'Bellagio', 'Opera', 'Sipario', 'Volare', 'Magistra'];
-const brandsRow2 = ['Erika', 'Bella', 'Licia', 'Ylenia', 'Aqua', 'Cover', 'Frame', 'Lab'];
+const brandsRow1 = ['WA RIIIDER', 'WARIIIDER', 'NO LIMITS', 'JUST RIDE', 'WA RIIIDER', 'WARIIIDER', 'NO LIMITS', 'JUST RIDE'];
+const brandsRow2 = ['RIDE', 'BOLD', 'STREET', 'URBAN', 'RIDE', 'BOLD', 'STREET', 'URBAN'];
 
 const renderBrands = (brands, variant) => {
   const repeated = [...brands, ...brands, ...brands];
@@ -879,59 +917,6 @@ gsap.from('.review-card', {
   }
 });
 
-
-// ============================================
-// STORE LOCATION
-// ============================================
-gsap.from('.store-location__header .section-tag, .store-location__header .section-title, .store-location__subtitle', {
-  opacity: 0,
-  y: 30,
-  stagger: 0.1,
-  duration: 0.8,
-  ease: 'power3.out',
-  scrollTrigger: {
-    trigger: '#location',
-    start: 'top 80%',
-    toggleActions: 'play none none reverse'
-  }
-});
-
-gsap.from('.store-location__detail', {
-  opacity: 0,
-  x: -20,
-  stagger: 0.1,
-  duration: 0.7,
-  ease: 'power3.out',
-  scrollTrigger: {
-    trigger: '#location-info',
-    start: 'top 80%',
-    toggleActions: 'play none none reverse'
-  }
-});
-
-gsap.from('.store-location__actions', {
-  opacity: 0,
-  y: 20,
-  duration: 0.6,
-  ease: 'power3.out',
-  scrollTrigger: {
-    trigger: '#location-info',
-    start: 'top 70%',
-    toggleActions: 'play none none reverse'
-  }
-});
-
-gsap.from('#location-map', {
-  opacity: 0,
-  scale: 0.96,
-  duration: 1.1,
-  ease: 'power3.out',
-  scrollTrigger: {
-    trigger: '#location',
-    start: 'top 70%',
-    toggleActions: 'play none none reverse'
-  }
-});
 
 
 // ============================================

@@ -1,5 +1,5 @@
 /* ============================================
-   HERABELLA — Admin Dashboard JS
+   WA RIIIDER — Admin Dashboard JS
    ============================================ */
 
 import './style.css';
@@ -310,7 +310,7 @@ function sendWhatsAppConfirmation(order) {
   });
   const items = (order.items || [])
     .map(i => {
-      const imgUrl = i.image?.startsWith('http') ? i.image : `https://herabella.store${i.image?.startsWith('/') ? '' : '/'}${i.image || ''}`;
+      const imgUrl = i.image?.startsWith('http') ? i.image : `https://wariiider.store${i.image?.startsWith('/') ? '' : '/'}${i.image || ''}`;
       const colorText = i.color ? ` - ${i.color}` : '';
       return `  ▪ *${i.name}*${colorText}\n    📏 Taille: *${i.size}*\n    📦 Quantité: *${i.quantity}* pcs = ${Number(i.price) * Number(i.quantity)} MAD\n    🖼️ Image: ${imgUrl}`;
     })
@@ -374,7 +374,7 @@ function exportCSV() {
   });
   const csv = [headers.join(','), ...rows].join('\n');
   const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
-  const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: `herabella-commandes-${new Date().toISOString().slice(0,10)}.csv` });
+  const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: `wariiider-commandes-${new Date().toISOString().slice(0,10)}.csv` });
   a.click();
   URL.revokeObjectURL(a.href);
   showToast('Export CSV téléchargé !', 'success');

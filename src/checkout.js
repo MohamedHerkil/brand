@@ -1,5 +1,5 @@
 /* ============================================
-   HERABELLA — Checkout Page JS (Morocco COD)
+   WA RIIIDER — Checkout Page JS (Morocco COD)
    ============================================ */
 
 import './style.css';
@@ -121,7 +121,7 @@ function renderUpsell() {
     addToCart(id, size, 1);
     
     // Button animation
-    addBtn.textContent = 'Ajouté ✓';
+    addBtn.textContent = 'Added ✓';
     gsap.fromTo(addBtn, { scale: 0.9 }, { scale: 1, duration: 0.3, ease: 'back.out(2)' });
     
     // Update summary and render a new upsell
@@ -154,7 +154,7 @@ function renderSummary() {
         </div>
         <div class="checkout__summary-item-info">
           <span class="checkout__summary-item-name">${product.name}</span>
-          <span class="checkout__summary-item-meta">${product.color} · Taille ${item.size}</span>
+          <span class="checkout__summary-item-meta">${product.color} · Size ${item.size}</span>
         </div>
         <span class="checkout__summary-item-price">${product.price * item.quantity} MAD</span>
       </div>
@@ -393,7 +393,7 @@ function populateReview() {
         <img src="${escapeHTML(product.images?.[0] || product.image)}" alt="${escapeHTML(product.name)}" />
         <div>
           <span class="checkout__review-item-name">${escapeHTML(product.name)}</span>
-          <span class="checkout__review-item-meta">${escapeHTML(product.color)} · Taille ${escapeHTML(item.size)} · Qté ${Number(item.quantity)}</span>
+          <span class="checkout__review-item-meta">${escapeHTML(product.color)} · Size ${escapeHTML(item.size)} · Qté ${Number(item.quantity)}</span>
         </div>
         <span class="checkout__review-item-price">${Number(product.price) * Number(item.quantity)} MAD</span>
       </div>
@@ -582,19 +582,19 @@ async function placeOrder() {
         { opacity: 1, y: 0, scale: 1, stagger: 0.1, duration: 0.4, ease: 'power2.out', delay: 0.7 }
       );
 
-      localStorage.removeItem('herabella-cart');
+      localStorage.removeItem('wariiider-cart');
 
       // WhatsApp 3-second Popup Modal
       setTimeout(() => {
         const waPhone = '212610700090';
 
         const productsText = items.map(item => {
-          const imgUrl = item.image.startsWith('http') ? item.image : `https://herabella.store${item.image.startsWith('/') ? '' : '/'}${item.image}`;
+          const imgUrl = item.image.startsWith('http') ? item.image : `https://wariiider.store${item.image.startsWith('/') ? '' : '/'}${item.image}`;
           const colorText = item.color ? ` - ${item.color}` : '';
-          return `▪ *${item.name}*${colorText}\n  📏 Taille: *${item.size}*\n  📦 Quantité: *${item.quantity}* pcs\n  🖼️ Image: ${imgUrl}`;
+          return `▪ *${item.name}*${colorText}\n  📏 Size: *${item.size}*\n  📦 Quantity: *${item.quantity}* pcs\n  🖼️ Image: ${imgUrl}`;
         }).join('\n');
 
-        const waMsg = `Bonjour, je viens de passer une commande sur Herabella.\n\n` +
+        const waMsg = `Hi, I just placed an order on WA RIIIDER.\n\n` +
           `📦 Réf: *${orderId}*\n` +
           `👤 Nom: ${first} ${last}\n` +
           `📞 Tél: ${phone}\n` +
